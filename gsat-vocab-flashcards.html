@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>學測詞彙題單字卡 110–115</title>
 <meta name="claude:search" content="A mobile flashcard page for English words that appeared as options in the vocabulary questions of the Taiwan GSAT English exam from 110 to 115 plus words predicted from 100–115 GSAT and AST past papers. Each card flips from the English word to its Chinese meanings, collocations and a B1–B2 example sentence. Learners filter by past options or predicted words, by year, or by answer versus distractor, mark known words, search a word list and track progress. Light blue, app-like design; also called 學測單字卡 or vocabulary flashcards.">
+<link rel="manifest" href="gsat-vocab.webmanifest">
+<meta name="theme-color" content="#2F86D6">
+<link rel="apple-touch-icon" href="gsat-vocab-icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="學測單字卡">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -143,6 +150,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card
 .seg{display:flex;background:var(--bg-2);border-radius:999px;padding:4px;gap:4px;margin:6px 0 14px}
 .seg button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;font-weight:800;cursor:pointer;font-size:.9rem}
 .seg button.on{background:var(--accent);color:var(--on-accent)}
+.install{background:var(--bg-2);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:.92rem;line-height:1.7}.install b{display:block;margin-bottom:4px}
 footer{text-align:center;color:var(--ink-soft);font-size:.8rem;padding:22px 0 8px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){.card,.prog>i,.sheet{transition:none}}
 </style>
@@ -232,6 +240,8 @@ function renderCards(){const p=document.getElementById('p0');p.innerHTML='';
   p.append(head('1',S('理解','Learn'),'翻卡練習','Flip and learn','看英文先想中文意思，點卡片翻面核對；記住的按「記住了」，之後可以只複習還不熟的字。','Say the meaning before you flip. Mark the words you know, then review only the rest.'));
   if(state.tip){const t=el('div',{class:'tip'},L('操作：點卡片或按空白鍵翻面，左右滑動或方向鍵換卡。','Tap or press Space to flip. Swipe or use arrow keys to move.'));
     t.append(el('div',null,el('button',{class:'btn',onclick:()=>{state.tip=false;store.set('tip',false);render();}},S('知道了','Got it'))));p.append(t);}
+  if(typeof APP!=='undefined'&&APP.host&&!APP.standalone&&!store.get('instHide',false)){const ib=el('div',{class:'tip'},L('可以把單字卡裝到手機主畫面，當 App 用，沒網路也能練。','You can install these cards as an app on your phone and use them offline.'));
+    ib.append(el('div',{class:'row2'},el('button',{class:'btn solid',onclick:openSheet},S('怎麼安裝','How to install')),el('button',{class:'btn',onclick:()=>{store.set('instHide',true);render();}},S('不用了','No thanks'))));p.append(ib);}
   p.append(chipRow(S('單字來源','Source'),[['all',S('全部','All')],['past',S('歷屆選項','Past options')],['pred',S('預測單字','Predicted')]],state.src,v=>{state.src=v;rebuild();save();render();}));
   if(state.src==='pred'){p.append(chipRow(S('詞性','Part of speech'),[['all',S('全部','All')],['名詞',S('名詞','Nouns')],['動詞',S('動詞','Verbs')],['形容詞',S('形容詞','Adjectives')],['副詞',S('副詞','Adverbs')]],state.cat,v=>{state.cat=v;rebuild();save();render();}));}
   else{p.append(chipRow(S('年度','Year'),[['all',S('全部','All')],...YEARS.map(y=>[y,String(y)])],state.year,v=>{state.year=v;rebuild();save();render();}));
@@ -304,8 +314,27 @@ function renderStats(){const p=document.getElementById('p2');p.innerHTML='';
   p.append(el('div',{style:'margin-top:14px'},el('button',{class:'btn',style:'width:100%',onclick:()=>{if(confirmReset()){known=new Set();save();render();}}},ic('reset'),S('清除所有「記住了」紀錄','Clear all progress'))));}
 let resetArm=0;function confirmReset(){const now=Date.now();if(now-resetArm<4000){resetArm=0;return true;}resetArm=now;const b=document.querySelector('#p2 .btn:last-child');if(b)b.lastChild.textContent=S('再按一次確認清除','Tap again to confirm');return false;}
 
+
+// ---- App（PWA）：離線快取與安裝 ----
+const APP={host:/github\.io$/.test(location.hostname)&&location.protocol==='https:',prompt:null,
+  standalone:(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})(),
+  ios:/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)};
+if(APP.host&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('gsat-vocab-sw.js',{scope:'./gsat-vocab-flashcards.html'}).catch(()=>{});}catch(e){}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e;});
+window.addEventListener('appinstalled',()=>{APP.prompt=null;APP.standalone=true;});
+function installBox(){
+  if(!APP.host)return null;
+  const box=el('div',{class:'install'});
+  box.append(el('b',null,S('安裝成 App','Install as an app')));
+  if(APP.standalone){box.append(L('已經是 App 模式了。沒有網路也能翻卡。','You are using the app. It works offline.'));return box;}
+  if(APP.prompt){box.append(L('裝到手機主畫面，之後點圖示就能全螢幕開啟，沒網路也能用。','Add it to your home screen. It opens full screen and works offline.'));
+    box.append(el('button',{class:'btn solid',style:'width:100%;margin-top:8px',onclick:async()=>{try{APP.prompt.prompt();await APP.prompt.userChoice;}catch(e){}APP.prompt=null;openSheet();}},S('安裝','Install')));return box;}
+  if(APP.ios){box.append(L('iPhone／iPad：用 Safari 開啟這頁，點下方的「分享」按鈕，再選「加入主畫面」。','On iPhone or iPad: open this page in Safari, tap Share, then "Add to Home Screen".'));return box;}
+  box.append(L('Android：用 Chrome 開啟這頁，點右上角「⋮」選單，再選「安裝應用程式」或「加到主畫面」。電腦版 Chrome／Edge 可點網址列右側的安裝圖示。','Android: open this page in Chrome, tap the menu, then "Install app" or "Add to Home screen". On a computer, use the install icon in the address bar.'));
+  return box;}
 function openSheet(){const s=document.getElementById('sheet');s.innerHTML='';
   s.append(el('h2',{id:'sheetT'},S('設定','Settings')));
+  const ib=installBox();if(ib)s.append(ib);
   s.append(el('div',{class:'flabel'},S('介面語言','Interface language')));
   const seg=el('div',{class:'seg'});[['zh','中文'],['bi','雙語'],['en','English']].forEach(([v,t])=>seg.append(el('button',{class:state.lang===v?'on':'','aria-pressed':String(state.lang===v),onclick:()=>{state.lang=v;save();renderAll();openSheet();}},t)));s.append(seg);
   s.append(el('div',{class:'flabel'},S('字級','Text size')));
