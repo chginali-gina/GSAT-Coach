@@ -1,5 +1,5 @@
 // 學測單字卡 App 的離線快取（只管 gsat-vocab-flashcards.html 這一頁）
-const CACHE = 'gsat-vocab-v1';
+const CACHE = 'gsat-vocab-v2';
 const CORE = ['./gsat-vocab-flashcards.html', './gsat-vocab.webmanifest',
   './gsat-vocab-icons/icon-192.png', './gsat-vocab-icons/icon-512.png', './gsat-vocab-icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {

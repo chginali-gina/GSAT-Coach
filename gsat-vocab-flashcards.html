@@ -241,7 +241,7 @@ function renderCards(){const p=document.getElementById('p0');p.innerHTML='';
   if(state.tip){const t=el('div',{class:'tip'},L('操作：點卡片或按空白鍵翻面，左右滑動或方向鍵換卡。','Tap or press Space to flip. Swipe or use arrow keys to move.'));
     t.append(el('div',null,el('button',{class:'btn',onclick:()=>{state.tip=false;store.set('tip',false);render();}},S('知道了','Got it'))));p.append(t);}
   if(typeof APP!=='undefined'&&APP.host&&!APP.standalone&&!store.get('instHide',false)){const ib=el('div',{class:'tip'},L('可以把單字卡裝到手機主畫面，當 App 用，沒網路也能練。','You can install these cards as an app on your phone and use them offline.'));
-    ib.append(el('div',{class:'row2'},el('button',{class:'btn solid',onclick:openSheet},S('怎麼安裝','How to install')),el('button',{class:'btn',onclick:()=>{store.set('instHide',true);render();}},S('不用了','No thanks'))));p.append(ib);}
+    ib.append(el('div',{class:'row2'},el('button',{class:'btn solid',onclick:openSheet},B('怎麼安裝','How to install')),el('button',{class:'btn',onclick:()=>{store.set('instHide',true);render();}},B('不用了','No thanks'))));p.append(ib);}
   p.append(chipRow(S('單字來源','Source'),[['all',S('全部','All')],['past',S('歷屆選項','Past options')],['pred',S('預測單字','Predicted')]],state.src,v=>{state.src=v;rebuild();save();render();}));
   if(state.src==='pred'){p.append(chipRow(S('詞性','Part of speech'),[['all',S('全部','All')],['名詞',S('名詞','Nouns')],['動詞',S('動詞','Verbs')],['形容詞',S('形容詞','Adjectives')],['副詞',S('副詞','Adverbs')]],state.cat,v=>{state.cat=v;rebuild();save();render();}));}
   else{p.append(chipRow(S('年度','Year'),[['all',S('全部','All')],...YEARS.map(y=>[y,String(y)])],state.year,v=>{state.year=v;rebuild();save();render();}));
