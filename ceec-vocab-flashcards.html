@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>大考中心單字卡 L3–L6</title>
+<meta name="claude:search" content="Flashcards for about 4,300 words in levels 3 to 6 of the CEEC high school English word list, with level selection, Chinese meanings, collocations and example sentences. Installable as an app and usable offline.">
+<link rel="manifest" href="ceec-vocab.webmanifest">
+<meta name="theme-color" content="#2F86D6">
+<link rel="apple-touch-icon" href="ceec-vocab-icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="大考單字卡">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F9FD; --bg-2:#EAF3FB; --card:#FFFFFF;
+  --accent:#2F86D6; --accent-deep:#1F6FB8; --accent-ink:#155A96; --tint:#DCEBFA;
+  --second:#0E9A9A; --second-tint:#D7F2F0;
+  --ink:#17324D; --ink-soft:#557089; --line:#D3E2EF; --on-accent:#FFFFFF;
+  --good:#3F7A3A; --good-tint:#E3EFDD; --bad:#A63D2A; --bad-tint:#F8E1DA;
+  --shadow:0 6px 22px rgba(31,111,184,.10);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0F1A26; --bg-2:#132233; --card:#182A3D;
+  --accent:#6CB4F0; --accent-deep:#4A9BE0; --accent-ink:#A6D2F8; --tint:#1C3550;
+  --second:#4FD1C5; --second-tint:#173A3A;
+  --ink:#E6EFF8; --ink-soft:#9FB3C8; --line:#26394D; --on-accent:#0F1A26;
+  --good:#8CC983; --good-tint:#22321F; --bad:#F09A84; --bad-tint:#3B231C;
+  --shadow:0 6px 22px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F1A26; --bg-2:#132233; --card:#182A3D;
+  --accent:#6CB4F0; --accent-deep:#4A9BE0; --accent-ink:#A6D2F8; --tint:#1C3550;
+  --second:#4FD1C5; --second-tint:#173A3A;
+  --ink:#E6EFF8; --ink-soft:#9FB3C8; --line:#26394D; --on-accent:#0F1A26;
+  --good:#8CC983; --good-tint:#22321F; --bad:#F09A84; --bad-tint:#3B231C;
+  --shadow:0 6px 22px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{font-size:106.25%;-webkit-text-size-adjust:100%}
+html.big{font-size:118.75%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;line-height:1.8}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+button{font:inherit;color:inherit}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.en{display:block;font-size:.86em;line-height:1.6;color:var(--ink-soft);margin-top:2px}
+.en.in{display:inline;margin-left:.45em;font-size:.82em}
+.btn .en,.on .en,.tab.on .en{color:inherit;opacity:.82}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.brand{flex:1;min-width:0}
+.brand b{font-weight:800;font-size:1.02rem;display:block;line-height:1.35}
+.brand .big-n{color:var(--accent);font-weight:800}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:.9rem}
+
+main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.page{display:none}.page.on{display:block}
+.phead{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px}
+.phead .n{font-size:2rem;font-weight:800;color:var(--accent);line-height:1}
+.phead .s{font-size:.82rem;color:var(--ink-soft);font-weight:700}
+.tagl{display:inline-block;background:var(--second-tint);color:var(--second);font-weight:800;font-size:.75rem;border-radius:999px;padding:1px 10px}
+h1{font-size:clamp(1.45rem,5.6vw,1.95rem);font-weight:800;margin:4px 0 2px;line-height:1.35;text-wrap:balance}
+.lead{color:var(--ink-soft);margin:0 0 14px}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.flabel{font-size:.78rem;font-weight:800;color:var(--ink-soft);margin:6px 0 2px;letter-spacing:.02em}
+
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0 10px}
+.prog{flex:1;height:8px;border-radius:99px;background:var(--bg-2);overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.count{font-weight:800;font-size:.9rem;color:var(--ink-soft)}
+
+.stage{perspective:1400px}
+.card{position:relative;width:100%;display:grid;cursor:pointer;transform-style:preserve-3d;transition:transform .45s ease}
+.card.flip{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:420px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column}
+.back{transform:rotateY(180deg)}
+.front{align-items:center;justify-content:center;text-align:center;gap:14px}
+.word{font-size:clamp(2.2rem,11vw,3.2rem);font-weight:800;line-height:1.15;letter-spacing:.01em;word-break:break-word}
+.occ{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.otag{font-size:.78rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--bg-2);color:var(--ink-soft)}
+.otag.ans{background:var(--good-tint);color:var(--good)}
+.otag.dis{background:var(--tint);color:var(--accent-ink)}
+.hint{font-size:.82rem;color:var(--ink-soft)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;color:var(--accent-deep)}
+.knowmark{position:absolute;top:14px;right:14px;font-size:.75rem;font-weight:800;color:var(--good);background:var(--good-tint);border-radius:999px;padding:2px 10px}
+.bhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bhead .w{font-size:1.5rem;font-weight:800;flex:1;line-height:1.2}
+.sec{margin:8px 0 6px}
+.sec h3{margin:0 0 4px;font-size:.8rem;font-weight:800;color:var(--second);letter-spacing:.03em}
+.mean{margin:0 0 4px;line-height:1.7}
+.pos{display:inline-block;min-width:2.6em;text-align:center;font-weight:800;font-size:.78rem;color:var(--accent-ink);background:var(--tint);border-radius:6px;padding:0 6px;margin-right:6px}
+.coll{margin:0;padding-left:1.1em;line-height:1.65}
+.coll li{margin:2px 0}
+.ex{background:var(--bg-2);border-radius:12px;padding:10px 12px;line-height:1.65}
+.ex mark{background:none;color:var(--accent-deep);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.exam{font-size:.8rem;color:var(--ink-soft);margin-top:auto;padding-top:10px}
+
+.ctrls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.btn{min-height:48px;border-radius:999px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent-deep);font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;line-height:1.3}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.btn.good{border-color:var(--good);color:var(--good)}
+.btn.good.on{background:var(--good);color:var(--card)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:24px;text-align:center;color:var(--ink-soft)}
+
+.search{width:100%;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:inherit;margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:10px;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;cursor:pointer;text-align:left;width:100%}
+.item .lw{font-weight:800;min-width:7.5em}
+.item .lm{flex:1;font-size:.86rem;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:99px;background:var(--line);flex:none}
+.dot.k{background:var(--good)}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stat .big{font-size:1.8rem;font-weight:800;color:var(--accent);line-height:1.2}
+.yrow{display:flex;align-items:center;gap:10px;margin:10px 0}
+.yrow b{width:3.2em}
+.yrow .prog{height:10px}
+.yrow span{width:5.5em;text-align:right;font-size:.86rem;color:var(--ink-soft)}
+.tip{background:var(--second-tint);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;font-size:.92rem}
+.tip button{margin-top:8px}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tab{position:relative;height:64px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;color:var(--ink-soft);font-weight:700;font-size:.86rem}
+.tab .tn{font-weight:800;font-size:.95rem}
+.tab .en{font-size:.68rem;margin:0}
+.tab.on{color:var(--accent-deep)}
+.tab.on::before{content:"";position:absolute;top:0;left:18%;right:18%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+
+.mask{position:fixed;inset:0;background:rgba(10,25,40,.45);z-index:40;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:22px 22px 0 0;padding:18px max(18px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto;transform:translateY(105%);transition:transform .25s}
+.sheet.on{transform:none}.mask.on{display:block}
+.sheet h2{margin:0 0 10px;font-size:1.15rem}
+.seg{display:flex;background:var(--bg-2);border-radius:999px;padding:4px;gap:4px;margin:6px 0 14px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;font-weight:800;cursor:pointer;font-size:.9rem}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.install{background:var(--bg-2);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:.92rem;line-height:1.7}.install b{display:block;margin-bottom:4px}
+footer{text-align:center;color:var(--ink-soft);font-size:.8rem;padding:22px 0 8px;line-height:1.7}
+@media (prefers-reduced-motion:reduce){.card,.prog>i,.sheet{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand" id="brand"></div>
+  <button class="pill-btn" id="setBtn" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span id="setLbl"></span></button>
+</div></header>
+
+<main>
+  <section class="page on" id="p0"></section>
+  <section class="page" id="p1"></section>
+  <section class="page" id="p2"></section>
+  <footer>Gina教室的AI奇蹟<br>鳳新高中英文科李姬慧老師 X AI 彙整製作<br>單字與中文釋義依大考中心字彙表</footer>
+</main>
+
+<nav class="tabs" aria-label="分頁"><div class="tabs-in" id="tabs"></div></nav>
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"></div>
+
+<script>
+let DATA=[];
+const LEVELS=[3,4,5,6];
+const store={get(k,d){try{const v=localStorage.getItem('ceecvocab:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ceecvocab:'+k,JSON.stringify(v))}catch(e){}}};
+const state={lv:store.get('lv',[3,4,5,6]),lang:store.get('lang','bi'),big:store.get('big',false),tab:0,year:store.get('year','all'),kind:store.get('kind','all'),onlyNew:store.get('onlyNew',false),src:store.get('src','all'),cat:store.get('cat','all'),shuffle:store.get('shuffle',false),idx:0,flip:false,q:'',tip:store.get('tip',true)};
+let known=new Set(store.get('known',[]));
+let order=[];
+
+function L(zh,en,inline){const f=document.createDocumentFragment();
+  if(state.lang==='en'&&en)f.append(en);
+  else if(state.lang==='zh'||!en)f.append(zh);
+  else{f.append(zh);const s=document.createElement('span');s.className=inline?'en in':'en';s.lang='en';s.textContent=en;f.append(s);}
+  return f;}
+function B(zh,en){return state.lang==='en'?(en||zh):zh;}
+function S(zh,en){return state.lang==='en'?(en||zh):state.lang==='zh'?zh:(en?zh+' / '+en:zh);}
+function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){if(k==='class')e.className=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else if(attrs[k]!==false&&attrs[k]!=null)e.setAttribute(k,attrs[k]===true?'':attrs[k]);}for(const k of kids){if(k==null)continue;e.append(k.nodeType?k:String(k));}return e;}
+const ICON={
+  speak:'<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  prev:'<path d="M15 18l-6-6 6-6"/>',next:'<path d="M9 18l6-6-6-6"/>',
+  flip:'<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',shuffle:'<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'};
+function ic(n){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[n];return s;}
+
+
+function toggleLv(l){const s=new Set(state.lv);if(s.has(l)){if(s.size>1)s.delete(l);}else s.add(l);state.lv=LEVELS.filter(x=>s.has(x));store.set('lv',state.lv);rebuild();}
+const POSRE=/(?:^|\s)((?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|aux|int|art|pl)\.)+)/g;
+function splitM(m){const parts=[];let last=0,pos='',mm;POSRE.lastIndex=0;const re=new RegExp(POSRE.source,'g');
+  while((mm=re.exec(m))){const txt=m.slice(last,mm.index).trim();if(txt||pos)parts.push([pos,txt]);pos=mm[1];last=mm.index+mm[0].length;}
+  const tail=m.slice(last).trim();if(tail||pos)parts.push([pos,tail]);return parts.filter(p=>p[0]||p[1]);}
+function filtered(){return DATA.filter(c=>state.lv.includes(c.lv)&&!(state.onlyNew&&known.has(c.w)));}
+function rebuild(keepWord){const list=filtered();order=list.map(c=>DATA.indexOf(c));
+  if(state.shuffle){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}}
+  state.idx=0;if(keepWord){const k=order.findIndex(i=>DATA[i].w===keepWord);if(k>=0)state.idx=k;}state.flip=false;}
+function save(){store.set('lv',state.lv);store.set('onlyNew',state.onlyNew);store.set('shuffle',state.shuffle);store.set('known',[...known]);store.set('lang',state.lang);store.set('big',state.big);}
+function speakW(w){speak(w.split('/')[0]);}
+function renderBrand(){const b=document.getElementById('brand');b.innerHTML='';
+  b.append(el('b',null,B('大考中心單字卡','CEEC Word Cards'),' ',el('span',{class:'big-n num'},'L3–L6')));
+  if(state.lang==='bi')b.append(el('span',{class:'en',lang:'en'},`Levels 3–6 · ${DATA.length||4298} words`));
+  document.getElementById('setLbl').textContent=B('設定','Settings');}
+function renderTabs(){const t=document.getElementById('tabs');t.innerHTML='';
+  [['1','翻卡','Cards'],['2','單字表','Word list'],['3','進度','Progress']].forEach((x,i)=>{
+    const b=el('button',{class:'tab'+(state.tab===i?' on':''),'aria-current':state.tab===i?'page':false,onclick:()=>go(i)},el('span',{class:'tn num'},x[0]),state.lang==='en'?'':x[1]);
+    if(state.lang!=='zh')b.append(el('span',{class:'en',lang:'en'},x[2]));t.append(b);});}
+function go(i){state.tab=i;document.querySelectorAll('.page').forEach((p,k)=>p.classList.toggle('on',k===i));renderTabs();render();window.scrollTo(0,0);}
+function head(n,lv,zh,en,gz,ge){const f=document.createDocumentFragment();
+  f.append(el('div',{class:'phead'},el('span',{class:'n num'},n),el('span',{class:'s num'},`Step ${n} / 3`),el('span',{class:'tagl'},lv)));
+  f.append(el('h1',null,L(zh,en)));f.append(el('p',{class:'lead'},L(gz,ge)));return f;}
+function lvName(l){return state.lang==='en'?`Level ${l}`:`第 ${l} 級`;}
+function renderCards(){const p=document.getElementById('p0');p.innerHTML='';
+  p.append(head('1',S('理解','Learn'),'翻卡練習','Flip and learn','先看英文說出中文意思，再點卡片翻面核對；記住的按「記住了」，之後可以只複習還不熟的字。','Say the meaning before you flip. Mark the words you know, then review only the rest.'));
+  if(!DATA.length){p.append(el('div',{class:'empty'},S('單字資料載入中…','Loading words…')));return;}
+  if(state.tip){const t=el('div',{class:'tip'},L('操作：點卡片或按空白鍵翻面，左右滑動或方向鍵換卡。級別可以在下方或「設定」裡複選。','Tap or press Space to flip. Swipe or use arrow keys to move. Choose levels below or in Settings.'));
+    t.append(el('div',null,el('button',{class:'btn',onclick:()=>{state.tip=false;store.set('tip',false);render();}},B('知道了','Got it'))));p.append(t);}
+  if(APP.host&&!APP.standalone&&!store.get('instHide',false)){const ib=el('div',{class:'tip'},L('可以把單字卡裝到手機主畫面，當 App 用，沒網路也能練。','You can install these cards as an app and use them offline.'));
+    ib.append(el('div',{class:'row2'},el('button',{class:'btn solid',onclick:openSheet},B('怎麼安裝','How to install')),el('button',{class:'btn',onclick:()=>{store.set('instHide',true);render();}},B('不用了','No thanks'))));p.append(ib);}
+  p.append(el('div',{class:'flabel'},S('單字級別（可複選）','Word levels (choose any)')));
+  const lr=el('div',{class:'chips',role:'group'});LEVELS.forEach(l=>lr.append(el('button',{class:'chip'+(state.lv.includes(l)?' on':''),'aria-pressed':String(state.lv.includes(l)),onclick:()=>{toggleLv(l);render();}},lvName(l))));p.append(lr);
+  const r=el('div',{class:'chips'});
+  r.append(el('button',{class:'chip'+(state.onlyNew?' on':''),'aria-pressed':String(state.onlyNew),onclick:()=>{state.onlyNew=!state.onlyNew;rebuild();save();render();}},S('只看還不熟','Not yet known')));
+  r.append(el('button',{class:'chip'+(state.shuffle?' on':''),'aria-pressed':String(state.shuffle),onclick:()=>{state.shuffle=!state.shuffle;rebuild();save();render();}},S('隨機順序','Shuffle')));p.append(r);
+  const n=order.length;
+  p.append(el('div',{class:'bar'},el('div',{class:'prog'},el('i',{style:`width:${n?((state.idx+1)/n*100):0}%`})),el('span',{class:'count num'},n?`${state.idx+1} / ${n}`:'0 / 0')));
+  if(!n){p.append(el('div',{class:'empty'},L('這些級別的字都記住了！可以關掉「只看還不熟」或加選其他級別。','No cards left. Turn off "Not yet known" or add more levels.')));return;}
+  const c=DATA[order[state.idx]];const sp=e=>{e.stopPropagation();speakW(c.w);};
+  const front=el('div',{class:'face front'},known.has(c.w)?el('span',{class:'knowmark'},S('已記住','Known')):null,
+    el('div',{class:'word',lang:'en'},c.w),el('span',{class:'otag dis'},lvName(c.lv)),
+    el('button',{class:'icon-btn','aria-label':S('播放發音','Play pronunciation'),onclick:sp},ic('speak')),el('div',{class:'hint'},S('點一下翻面','Tap to flip')));
+  const back=el('div',{class:'face back'});
+  back.append(el('div',{class:'bhead'},el('span',{class:'w',lang:'en'},c.w),el('button',{class:'icon-btn','aria-label':S('播放發音','Play pronunciation'),onclick:sp},ic('speak'))));
+  const s1=el('div',{class:'sec'},el('h3',null,S('中文意思','Meanings')));
+  splitM(c.m).forEach(([pos,t])=>s1.append(el('p',{class:'mean'},pos?el('span',{class:'pos',lang:'en'},pos):null,t)));back.append(s1);
+  if(c.c){const s2=el('div',{class:'sec'},el('h3',null,S('搭配詞／用法','Collocations & usage')));const ul=el('ul',{class:'coll'});c.c.split('；').forEach(x=>ul.append(el('li',null,x.trim())));s2.append(ul);back.append(s2);}
+  if(c.e){const s3=el('div',{class:'sec'},el('h3',null,S('例句','Example')));s3.append(hl(c.e,{w:c.w.split('/')[0],x:c.w.split('/').slice(1).map(w=>({w}))}));back.append(s3);}
+  if(!c.c&&!c.e)back.append(el('p',{class:'hint',style:'margin-top:8px'},S('搭配詞和例句陸續補充中。','Collocations and examples are being added.')));
+  const card=el('div',{class:'card'+(state.flip?' flip':''),tabindex:'0',role:'button','aria-label':S('單字卡，點一下翻面','Flashcard, tap to flip'),onclick:()=>{state.flip=!state.flip;card.classList.toggle('flip',state.flip);}},front,back);
+  p.append(el('div',{class:'stage'},card));
+  let sx=null;card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  card.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60){e.preventDefault();step(dx<0?1:-1);}});
+  p.append(el('div',{class:'ctrls'},el('button',{class:'btn',onclick:()=>step(-1)},ic('prev'),B('上一張','Prev')),
+    el('button',{class:'btn solid',onclick:()=>{state.flip=!state.flip;card.classList.toggle('flip',state.flip);}},ic('flip'),B('翻面','Flip')),
+    el('button',{class:'btn',onclick:()=>step(1)},B('下一張','Next'),ic('next'))));
+  const isK=known.has(c.w);
+  p.append(el('div',{class:'row2'},el('button',{class:'btn good'+(isK?' on':''),'aria-pressed':String(isK),onclick:()=>{if(isK)known.delete(c.w);else known.add(c.w);save();
+      if(state.onlyNew){rebuild();state.idx=Math.min(state.idx,Math.max(order.length-1,0));render();}else if(!isK)step(1);else render();}},ic('check'),isK?B('取消記住','Unmark'):B('記住了','I know it')),
+    el('button',{class:'btn',onclick:()=>{rebuild();render();}},ic('shuffle'),state.shuffle?B('重新洗牌','Reshuffle'):B('回到第一張','Back to start'))));}
+function step(d){if(!order.length)return;state.idx=(state.idx+d+order.length)%order.length;state.flip=false;render();}
+function renderList(){const p=document.getElementById('p1');const focused=document.activeElement&&document.activeElement.id==='q';p.innerHTML='';
+  p.append(head('2',S('練習','Practice'),'單字總表','All words',`第三到六級共 ${DATA.length} 字。輸入英文或中文搜尋，點一下就跳到那張卡。`,'Search in English or Chinese, then tap a word to open its card.'));
+  const inp=el('input',{class:'search',id:'q',type:'search',placeholder:S('搜尋單字或中文…','Search a word or meaning…'),value:state.q,'aria-label':S('搜尋','Search')});
+  inp.addEventListener('input',()=>{state.q=inp.value;drawList(box);});p.append(inp);const box=el('div',{class:'list'});p.append(box);drawList(box);if(focused)inp.focus();}
+function drawList(box){box.innerHTML='';const q=state.q.trim().toLowerCase();
+  const items=DATA.filter(c=>state.lv.includes(c.lv)&&(!q||c.w.toLowerCase().includes(q)||c.m.includes(q)));
+  if(!items.length){box.append(el('div',{class:'empty'},S('找不到符合的單字','No matching words')));return;}
+  items.slice(0,300).forEach(c=>box.append(el('button',{class:'item',onclick:()=>{state.onlyNew=false;if(!state.lv.includes(c.lv)){state.lv=[...state.lv,c.lv].sort();}rebuild(c.w);save();go(0);}},
+    el('span',{class:'dot'+(known.has(c.w)?' k':'')}),el('span',{class:'lw',lang:'en'},c.w),el('span',{class:'lm'},c.m.replace(/(?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|aux|int|art|pl)\.)+/g,' ').trim()),el('span',{class:'otag dis'},'L'+c.lv))));
+  if(items.length>300)box.append(el('div',{class:'hint',style:'text-align:center;padding:8px'},S(`只顯示前 300 個，共 ${items.length} 個；輸入字母縮小範圍。`,`Showing 300 of ${items.length}. Type to narrow down.`)));
+  box.prepend(el('div',{class:'hint'},S(`目前級別：${state.lv.map(l=>'L'+l).join('、')}（可在翻卡頁或設定更改）`,`Levels: ${state.lv.map(l=>'L'+l).join(', ')}`)));}
+function renderStats(){const p=document.getElementById('p2');p.innerHTML='';
+  p.append(head('3',S('應用','Review'),'我的進度','My progress','看看每一級記住了多少，點一級就直接複習那一級還不熟的字。','See how many words you know at each level. Tap a level to review what you have not learned yet.'));
+  const k=DATA.filter(c=>known.has(c.w)).length;
+  p.append(el('div',{class:'stats'},el('div',{class:'stat',style:'grid-column:1/-1'},el('div',{class:'big num'},`${k}/${DATA.length}`),L('全部單字已記住','words known'))));
+  const box=el('div',{class:'stat',style:'margin-top:10px'});box.append(el('div',{class:'flabel'},S('各級別','By level')));
+  LEVELS.forEach(l=>{const cs=DATA.filter(c=>c.lv===l);const kk=cs.filter(c=>known.has(c.w)).length;
+    box.append(el('button',{class:'item',style:'border:0;padding:4px 0;min-height:44px;background:none',onclick:()=>{state.lv=[l];state.onlyNew=true;rebuild();save();go(0);}},
+      el('b',{class:'num',style:'width:4.2em'},lvName(l)),el('div',{class:'prog'},el('i',{style:`width:${cs.length?kk/cs.length*100:0}%`})),el('span',{class:'num',style:'width:6em;text-align:right;font-size:.86rem;color:var(--ink-soft)'},`${kk} / ${cs.length}`)));});
+  p.append(box);
+  p.append(el('div',{style:'margin-top:14px'},el('button',{class:'btn',style:'width:100%',onclick:()=>{if(confirmReset()){known=new Set();save();render();}}},ic('reset'),S('清除所有「記住了」紀錄','Clear all progress'))));}
+let resetArm=0;function confirmReset(){const now=Date.now();if(now-resetArm<4000){resetArm=0;return true;}resetArm=now;const b=document.querySelector('#p2 .btn:last-child');if(b)b.lastChild.textContent=S('再按一次確認清除','Tap again to confirm');return false;}
+// ---- App（PWA）：離線快取與安裝 ----
+const APP={host:/github\.io$/.test(location.hostname)&&location.protocol==='https:',prompt:null,
+  standalone:(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})(),
+  ios:/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)};
+if(APP.host&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('ceec-vocab-sw.js',{scope:'./ceec-vocab-flashcards.html'}).catch(()=>{});}catch(e){}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e;});
+window.addEventListener('appinstalled',()=>{APP.prompt=null;APP.standalone=true;});
+function installBox(){
+  if(!APP.host)return null;
+  const box=el('div',{class:'install'});
+  box.append(el('b',null,S('安裝成 App','Install as an app')));
+  if(APP.standalone){box.append(L('已經是 App 模式了。沒有網路也能翻卡。','You are using the app. It works offline.'));return box;}
+  if(APP.prompt){box.append(L('裝到手機主畫面，之後點圖示就能全螢幕開啟，沒網路也能用。','Add it to your home screen. It opens full screen and works offline.'));
+    box.append(el('button',{class:'btn solid',style:'width:100%;margin-top:8px',onclick:async()=>{try{APP.prompt.prompt();await APP.prompt.userChoice;}catch(e){}APP.prompt=null;openSheet();}},S('安裝','Install')));return box;}
+  if(APP.ios){box.append(L('iPhone／iPad：用 Safari 開啟這頁，點下方的「分享」按鈕，再選「加入主畫面」。','On iPhone or iPad: open this page in Safari, tap Share, then "Add to Home Screen".'));return box;}
+  box.append(L('Android：用 Chrome 開啟這頁，點右上角「⋮」選單，再選「安裝應用程式」或「加到主畫面」。電腦版 Chrome／Edge 可點網址列右側的安裝圖示。','Android: open this page in Chrome, tap the menu, then "Install app" or "Add to Home screen". On a computer, use the install icon in the address bar.'));
+  return box;}
+function openSheet(){const s=document.getElementById('sheet');s.innerHTML='';
+  s.append(el('h2',{id:'sheetT'},S('設定','Settings')));
+  const ib=installBox();if(ib)s.append(ib);
+  s.append(el('div',{class:'flabel'},S('單字級別（可複選）','Word levels (choose any)')));
+  const lr=el('div',{class:'chips',style:'flex-wrap:wrap'});LEVELS.forEach(l=>lr.append(el('button',{class:'chip'+(state.lv.includes(l)?' on':''),'aria-pressed':String(state.lv.includes(l)),onclick:()=>{toggleLv(l);openSheet();render();}},`${lvName(l)}（${DATA.filter(c=>c.lv===l).length}${state.lang==='en'?'':' 字'}）`)));s.append(lr);
+  s.append(el('div',{class:'flabel'},S('介面語言','Interface language')));
+  const seg=el('div',{class:'seg'});[['zh','中文'],['bi','雙語'],['en','English']].forEach(([v,t])=>seg.append(el('button',{class:state.lang===v?'on':'','aria-pressed':String(state.lang===v),onclick:()=>{state.lang=v;save();renderAll();openSheet();}},t)));s.append(seg);
+  s.append(el('div',{class:'flabel'},S('字級','Text size')));
+  const seg2=el('div',{class:'seg'});[[false,S('標準','Normal')],[true,S('放大','Large')]].forEach(([v,t])=>seg2.append(el('button',{class:state.big===v?'on':'','aria-pressed':String(state.big===v),onclick:()=>{state.big=v;document.documentElement.classList.toggle('big',v);save();openSheet();}},t)));s.append(seg2);
+  s.append(el('button',{class:'btn solid',style:'width:100%',onclick:closeSheet},S('完成','Done')));
+  s.classList.add('on');document.getElementById('mask').classList.add('on');setTimeout(()=>{const b=s.querySelector('button');b&&b.focus();},50);}
+function closeSheet(){document.getElementById('sheet').classList.remove('on');document.getElementById('mask').classList.remove('on');document.getElementById('setBtn').focus();}
+document.getElementById('setBtn').onclick=openSheet;document.getElementById('mask').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet').classList.contains('on')){closeSheet();return;}
+  if(state.tab!==0||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||document.getElementById('sheet').classList.contains('on'))return;
+  if(e.key==='ArrowRight'){step(1);}else if(e.key==='ArrowLeft'){step(-1);}else if(e.key===' '&&!(document.activeElement&&document.activeElement.tagName==='BUTTON')){e.preventDefault();state.flip=!state.flip;const c=document.querySelector('.card');c&&c.classList.toggle('flip',state.flip);}});
+
+
+function render(){[renderCards,renderList,renderStats][state.tab]();}
+function renderAll(){document.documentElement.lang=state.lang==='en'?'en':'zh-Hant';renderBrand();renderTabs();render();}
+document.documentElement.classList.toggle('big',state.big);
+renderAll();
+fetch('ceec-vocab-data.json').then(r=>r.json()).then(d=>{DATA=d;rebuild();renderAll();}).catch(()=>{const p=document.getElementById('p0');p.innerHTML='';p.append(el('div',{class:'empty'},S('單字資料載入失敗，請連上網路後重新整理。','Could not load the words. Connect to the internet and reload.')));});
+</script>
+</body>
+</html>
