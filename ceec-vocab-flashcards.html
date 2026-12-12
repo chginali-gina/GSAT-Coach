@@ -206,6 +206,11 @@ function rebuild(keepWord){const list=filtered();order=list.map(c=>DATA.indexOf(
   if(state.shuffle){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}}
   state.idx=0;if(keepWord){const k=order.findIndex(i=>DATA[i].w===keepWord);if(k>=0)state.idx=k;}state.flip=false;}
 function save(){store.set('lv',state.lv);store.set('onlyNew',state.onlyNew);store.set('shuffle',state.shuffle);store.set('known',[...known]);store.set('lang',state.lang);store.set('big',state.big);}
+function hl(ex,c){const p=document.createElement('p');p.className='ex';p.lang='en';try{const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const st=f=>{f=f.toLowerCase();return f.length<=4?f:f.replace(/(e|y|ed|ing|es|s)$/,'');};const forms=[c.w,...c.x.map(o=>o.w)].map(f=>f.replace(/\(.*?\)/g,'').trim()).filter(f=>/^[A-Za-z]/.test(f));
+  const pats=forms.map(f=>{const ws=f.split(/\s+/);if(ws.length>1)return esc(st(ws[0]))+'[a-z]*\\s+'+ws.slice(1).map(esc).join('\\s+');return esc(st(f))+'[a-z]*';});
+  const m=pats.length?ex.match(new RegExp('\\b('+pats.join('|')+')\\b','i')):null;
+  if(m){p.append(ex.slice(0,m.index),el('mark',null,m[0]),ex.slice(m.index+m[0].length));return p;}}catch(e){}
+  p.textContent=ex;return p;}
 function speakW(w){speak(w.split('/')[0]);}
 function renderBrand(){const b=document.getElementById('brand');b.innerHTML='';
   b.append(el('b',null,B('大考中心單字卡','CEEC Word Cards'),' ',el('span',{class:'big-n num'},'L3–L6')));

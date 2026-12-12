@@ -1,5 +1,5 @@
 // 大考單字卡 App 的離線快取（只管 ceec-vocab-flashcards.html 這一頁與它的資料）
-const CACHE = 'ceec-vocab-v1';
+const CACHE = 'ceec-vocab-v2';
 const CORE = ['./ceec-vocab-flashcards.html', './ceec-vocab-data.json', './ceec-vocab.webmanifest',
   './ceec-vocab-icons/icon-192.png', './ceec-vocab-icons/icon-512.png', './ceec-vocab-icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
