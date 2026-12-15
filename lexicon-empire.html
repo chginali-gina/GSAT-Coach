@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a140e">
+<link rel="manifest" href="lexicon-empire.webmanifest">
+<link rel="apple-touch-icon" href="ceec-vocab-icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>字彙帝國 Lexicon Empire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Cinzel:wght@600;700&family=Crimson+Pro:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#1a140e;--wood:#2a2016;--wood2:#352819;--line:#4d3a24;--parch:#efe2c2;--parch2:#e3d2a8;--pink:#2c2418;
+  --ink:#f3e9d2;--soft:#c2b292;--dim:#8a7a5e;--gold:#e8b647;--red:#d9534a;--good:#7cbf5a;
+  --food:#e0714f;--woodc:#9c6b3c;--stone:#9fa7b0;--goldc:#f2c14e;--radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;line-height:1.6}
+body{min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 400px at 50% -10%,#e8b64722,transparent 60%),repeating-linear-gradient(90deg,#ffffff03 0 2px,transparent 2px 40px),var(--bg)}
+.cz{font-family:'Cinzel',serif}.serif{font-family:'Noto Serif TC',serif}.cr{font-family:'Crimson Pro','Noto Serif TC',serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 90px)}
+.view{display:none;animation:fade .35s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-family:'Noto Serif TC';font-size:21px;margin:6px 0 4px;font-weight:900}
+.sub{color:var(--soft);font-size:13px;margin:0 0 12px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--wood);border:1px solid var(--line);font-size:13px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:12px;font-weight:700;font-size:16px;width:100%}
+.btn.pri{background:linear-gradient(180deg,#f0c75a,#c9921f);color:#3a2500;border:1px solid #f7da8a;box-shadow:0 4px 0 #8a5f12}
+.btn.red{background:linear-gradient(180deg,#e2665d,#a8332b);color:#fff;box-shadow:0 4px 0 #6e1e18}
+.btn.sec{background:var(--wood2);border:1px solid var(--line)}
+.btn:active{transform:translateY(2px)}
+.row{display:flex;gap:10px}
+/* resource bar */
+.res{position:sticky;top:0;z-index:15;margin:0 -14px 12px;padding:8px 14px;background:#1a140ef0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.resrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.r{display:flex;align-items:center;gap:4px;background:var(--wood);border:1px solid var(--line);border-radius:10px;padding:4px 6px;font-family:'Cinzel';font-weight:700;font-size:14px}
+.r i{font-size:17px}
+.agebar{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--soft)}
+.agebar b{color:var(--gold);font-family:'Noto Serif TC';font-size:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#1a140ef2;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+.tabs button{flex:1;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--dim)}
+.tabs button i{font-size:22px}.tabs button.on{color:var(--ink)}.tabs button.on i{color:var(--gold)}
+/* title */
+.title-screen{min-height:84vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.crest{width:120px;height:120px;margin:0 auto 10px;border-radius:50% 50% 46% 46%;border:3px solid var(--gold);display:grid;place-items:center;font-size:58px;color:var(--gold);background:radial-gradient(circle,#3a2a14,#1a140e)}
+.logo{font-family:'Noto Serif TC';font-weight:900;font-size:42px;letter-spacing:6px}
+.logo-en{font-family:'Cinzel';letter-spacing:6px;color:var(--soft);margin-bottom:26px}
+/* map */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.qcard{border-radius:12px;padding:12px;background:var(--wood);border:1px solid var(--line);text-align:left}
+.qcard i{font-size:22px;color:var(--gold)}.qcard b{display:block;font-size:15px;margin-top:2px}.qcard span{font-size:12px;color:var(--soft)}
+.qcard.r2 i{color:var(--red)}
+.maphead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.maphead .t{flex:1;text-align:center}.maphead .t b{font-family:'Noto Serif TC';font-size:17px}.maphead .t div{font-size:12px;color:var(--soft)}
+.land{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:10px;border-radius:14px;background:#2b3a22;border:3px solid #4d3a24;box-shadow:inset 0 0 30px #0007}
+.tile{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:20px;position:relative;background:#1f2a18;color:#5c6b4c;border:1px solid #00000040}
+.tile.fog{background:#1d1d1d;color:#444}
+.tile.won{background:#5b8a3c;color:#e9f5d6}
+.tile.won.t1{background:#7a6a3a}.tile.won.t2{background:#3f6f7f}.tile.won.t3{background:#6d7b49}
+.tile.cur{background:var(--gold);color:#3a2500;animation:pulse 1.6s infinite;z-index:1}
+.tile.fort{color:#c9625a}.tile.fort.cur{background:var(--red);color:#fff}.tile.fort.won{background:#8a3b34;color:#fff}
+.tile .st{position:absolute;bottom:1px;font-size:8px;color:#ffe58a;letter-spacing:-1px}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #e8b64744}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:3px}
+/* town */
+.town{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bld{border-radius:12px;padding:10px 6px;background:var(--wood);border:1.5px solid var(--line);text-align:center;font-size:13px;position:relative}
+.bld i{font-size:30px;display:block;color:var(--dim)}
+.bld b{display:block;font-size:14px}
+.bld small{display:block;font-size:11px;color:var(--soft);line-height:1.35}
+.bld.built{background:linear-gradient(180deg,#3d2f1b,#2a2016);border-color:var(--gold)}.bld.built i{color:var(--gold)}
+.bld.can{border-color:var(--good)}.bld.can i{color:var(--good)}
+.bld.lock{opacity:.4}
+.agecard{border-radius:14px;padding:14px;background:var(--parch);color:var(--pink);margin-bottom:12px;border:3px double #8a6a3a}
+.agecard h3{margin:0;font-family:'Noto Serif TC';font-size:18px}
+.req{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;border-bottom:1px dashed #b9a17a}
+.req .ok{color:#2f7a2f;font-weight:700}.req .no{color:#a3342b;font-weight:700}
+/* card */
+.scroll{position:relative;background:var(--parch);color:var(--pink);border-radius:8px;padding:20px 18px 16px;box-shadow:0 10px 30px #0008;border-top:10px solid var(--parch2);border-bottom:10px solid var(--parch2)}
+.scroll .w{font-family:'Crimson Pro';font-weight:600;font-size:44px;line-height:1.05;text-align:center}
+.scroll .pos{text-align:center;font-size:13px;color:#7a6440}
+.scroll .mean{text-align:center;font-size:17px;font-weight:700;margin:6px 0 4px}
+.scroll .box{border-top:1px solid #c9b27f;margin-top:10px;padding-top:8px;font-size:14px}
+.scroll .box .h{font-size:12px;color:#8a4a1f;font-weight:700}
+.scroll .ex{font-family:'Crimson Pro';font-size:19px;line-height:1.4}
+.scroll mark{background:#e8b64788;color:inherit;padding:0 2px;border-radius:3px}
+.restag{display:inline-flex;align-items:center;gap:3px;font-size:12px;padding:1px 8px;border-radius:6px;background:#3a250015;font-weight:700}
+.spk{position:absolute;right:10px;top:8px;width:38px;height:38px;border-radius:10px;background:#00000012;font-size:20px;color:var(--pink)}
+/* battle */
+.hud{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.prog{flex:1;height:8px;background:#ffffff12;border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#c9921f);transition:width .3s}
+.walls{color:var(--gold);font-size:16px;letter-spacing:2px}
+.army{margin-bottom:10px;padding:10px;border-radius:12px;background:#2a1513;border:1px solid #6e2a24}
+.army .nm{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.army .hp{height:10px;border-radius:9px;background:#00000055;overflow:hidden}
+.army .hp i{display:block;height:100%;background:linear-gradient(90deg,#d9534a,#e8b647);transition:width .4s}
+.qbox{border-radius:14px;padding:16px;background:var(--parch);color:var(--pink);margin-bottom:12px;border:3px double #8a6a3a;min-height:140px}
+.qtype{font-size:12px;color:#8a4a1f;font-weight:700;display:flex;gap:4px;align-items:center}
+.qw{font-family:'Crimson Pro';font-weight:600;font-size:44px;line-height:1.1;margin-top:8px}
+.qz{font-size:20px;font-weight:700;margin-top:8px}
+.qs{font-family:'Crimson Pro';font-size:22px;line-height:1.45;margin-top:6px}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid #8a4a1f;margin:0 4px}
+.hint{font-size:12px;color:#7a6440;margin-top:4px}
+.opts{display:grid;gap:10px}
+.opt{min-height:54px;padding:10px 16px;border-radius:12px;background:var(--wood2);border:2px solid var(--line);text-align:left;font-size:16px;font-weight:500}
+.opt.en{font-family:'Crimson Pro','Noto Sans TC';font-size:23px;font-weight:600}
+.opt:active{transform:scale(.98)}
+.opt.right{border-color:var(--good);background:#26391c}.opt.wrong{border-color:var(--red);background:#3e1a16;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:12px;padding:12px;border-radius:12px;background:#00000044;border:1px solid var(--line);font-size:14px;display:none}
+.fb.on{display:block;animation:fade .25s}
+.fb .ok{color:var(--good);font-weight:700}.fb .ng{color:var(--red);font-weight:700}
+.fb .ex{font-family:'Crimson Pro';font-size:18px;line-height:1.4;margin-top:4px}
+.fb mark{background:#e8b64755;color:#fff;border-radius:3px;padding:0 2px}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0}
+.flash.g{background:radial-gradient(circle,#e8b64733,transparent 70%);animation:fl .45s}.flash.b{background:radial-gradient(circle,#d9534a44,transparent 70%);animation:fl .45s}
+@keyframes fl{30%{opacity:1}}
+.pop{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-family:'Cinzel';font-weight:700;font-size:26px;color:var(--gold);z-index:41;pointer-events:none;animation:pop .9s forwards;white-space:nowrap;text-shadow:0 2px 8px #000}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-95%)}}
+/* codex */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{flex:none;padding:6px 12px;border-radius:999px;background:var(--wood);border:1px solid var(--line);font-size:13px}.chip.on{background:var(--gold);border-color:var(--gold);color:#3a2500}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pp{border-radius:10px;padding:8px 4px;background:var(--wood);border:1px solid var(--line);text-align:center}
+.pp i{font-size:20px}.pp .w{font-family:'Crimson Pro';font-weight:600;font-size:18px;line-height:1.1;word-break:break-all}.pp small{display:block;font-size:11px;color:var(--soft)}
+.pp .rk{font-size:10px;color:var(--gold)}
+.pp.lost{border-color:#6e2a24;background:#2a1513}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.statgrid div{background:var(--wood);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--soft)}
+.statgrid b{display:block;font-family:'Cinzel';font-size:20px;color:var(--ink)}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:50;background:#0a0805cc;display:none;align-items:flex-end;justify-content:center;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.dlg.on{display:flex;animation:fade .3s}
+.dlgbox{width:100%;max-width:520px;background:var(--parch);color:var(--pink);border:3px double #8a6a3a;border-radius:12px;padding:14px 16px;box-shadow:0 0 40px #000a}
+.speaker{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.speaker .face{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#3a2500;color:var(--gold)}
+.speaker b{font-family:'Noto Serif TC';font-size:16px}.speaker small{display:block;color:#7a6440;font-size:12px}
+.dlgtext{font-size:16px;min-height:72px;white-space:pre-line}
+.dlgtext.nar{font-family:'Noto Serif TC'}
+.dlgnext{display:flex;justify-content:flex-end;color:#7a6440;font-size:13px;margin-top:4px;gap:4px;align-items:center}
+.modal{position:fixed;inset:0;z-index:45;background:#0a0805dd;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex;animation:fade .25s}
+.modal .panel{width:100%;max-width:460px;max-height:86vh;overflow:auto;background:var(--wood);border:1px solid var(--line);border-radius:16px;padding:16px}
+.result{text-align:center}.result .big{font-family:'Cinzel';font-size:40px;color:var(--gold)}
+.loot{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.list{display:flex;flex-direction:column;gap:6px;margin:12px 0;text-align:left}
+.list div{display:flex;justify-content:space-between;gap:8px;background:#00000033;border-radius:10px;padding:8px 10px;font-size:14px}
+.set{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.tog{width:52px;height:30px;border-radius:99px;background:var(--wood2);border:1px solid var(--line);position:relative}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--soft);transition:.2s}
+.tog.on{background:var(--gold)}.tog.on::after{left:25px;background:#fff}
+.panel2{background:var(--wood);border:1px solid var(--line);border-radius:14px;padding:14px}
+.foot{text-align:center;color:var(--dim);font-size:12px;margin-top:22px}
+.ageup{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;background:#0a0805ee;text-align:center}
+.ageup.on{display:flex}
+.ageup .a1{font-family:'Cinzel';letter-spacing:6px;color:var(--soft);animation:fade 1s}
+.ageup .a2{font-family:'Noto Serif TC';font-size:44px;font-weight:900;color:var(--gold);animation:grow 1.4s}
+@keyframes grow{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="view" id="v-title"><div class="title-screen">
+  <div class="crest"><i class="ti ti-building-castle"></i></div>
+  <div class="logo">字彙帝國</div><div class="logo-en">LEXICON EMPIRE</div>
+  <button class="btn pri" id="startBtn"><i class="ti ti-flag"></i>建立你的帝國</button>
+  <p class="sub" style="margin-top:14px">四個時代．第 3 到第 6 級共 4,298 個字</p>
+</div></section>
+
+<div class="res" id="resbar" style="display:none">
+  <div class="resrow">
+    <div class="r"><i class="ti ti-meat" style="color:var(--food)"></i><span id="rf">0</span></div>
+    <div class="r"><i class="ti ti-trees" style="color:var(--woodc)"></i><span id="rw">0</span></div>
+    <div class="r"><i class="ti ti-cube" style="color:var(--stone)"></i><span id="rs">0</span></div>
+    <div class="r"><i class="ti ti-coin" style="color:var(--goldc)"></i><span id="rg">0</span></div>
+  </div>
+  <div class="agebar"><b id="ageName">部落時代</b><span id="ageSub">第 3 級</span><span style="flex:1"></span><i class="ti ti-users"></i><span id="pop">0</span> 村民<span style="margin-left:8px"><i class="ti ti-calendar-event"></i> <span id="streak">0</span></span></div>
+</div>
+
+<section class="view" id="v-map">
+  <div class="quick">
+    <button class="qcard" id="qTrade"><i class="ti ti-caravan"></i><b>商隊貿易</b><span id="qTradeSub"></span></button>
+    <button class="qcard r2" id="qReclaim"><i class="ti ti-flag-exclamation"></i><b>收復失地</b><span id="qReclaimSub"></span></button>
+  </div>
+  <div class="maphead">
+    <button class="pill" id="mPrev" aria-label="前一個時代"><i class="ti ti-chevron-left"></i></button>
+    <div class="t"><b id="mName"></b><div id="mSub"></div></div>
+    <button class="pill" id="mNext" aria-label="下一個時代"><i class="ti ti-chevron-right"></i></button>
+  </div>
+  <div class="land" id="land"></div>
+  <div class="legend"><span><i class="ti ti-map-pin" style="color:var(--gold)"></i>下一塊領地</span><span><i class="ti ti-building-castle" style="color:#c9625a"></i>敵軍要塞</span><span><i class="ti ti-cloud" style="color:#666"></i>未探索</span></div>
+  <div class="panel2" style="margin-top:12px;font-size:13px;color:var(--soft)"><b style="color:var(--ink)">資源規則</b>　答對字詞就帶回資源：<br><i class="ti ti-trees" style="color:var(--woodc)"></i> 名詞＝木材　<i class="ti ti-meat" style="color:var(--food)"></i> 動詞＝糧食　<i class="ti ti-cube" style="color:var(--stone)"></i> 形容詞＝石材　<i class="ti ti-coin" style="color:var(--goldc)"></i> 副詞與其他＝黃金</div>
+</section>
+
+<section class="view" id="v-town">
+  <div class="agecard" id="ageCard"></div>
+  <h2>城鎮</h2><p class="sub">建築會加快資源收集，並解鎖新的玩法。</p>
+  <div class="town" id="town"></div>
+</section>
+
+<section class="view" id="v-enc">
+  <div class="hud"><button class="pill" id="encQuit" aria-label="離開"><i class="ti ti-x"></i></button><div class="prog"><i id="encProg"></i></div><span class="cz" id="encCt">1/12</span></div>
+  <p class="sub" style="text-align:center">斥候帶回了這片土地上的古老詞語</p>
+  <div id="encCard"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sec" id="encSkip">直接開採</button><button class="btn pri" id="encNext">記下了<i class="ti ti-arrow-right"></i></button></div>
+</section>
+
+<section class="view" id="v-bat">
+  <div class="hud"><button class="pill" id="batQuit" aria-label="撤退"><i class="ti ti-x"></i></button><div class="prog"><i id="batProg"></i></div><span class="walls" id="walls"></span></div>
+  <div class="army" id="army" style="display:none"><div class="nm"><b id="armyName">沉默帝國軍團</b><span class="cz" id="armyTxt"></span></div><div class="hp"><i id="armyHp"></i></div></div>
+  <div class="qbox" id="qbox"></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn pri" id="fbNext" style="display:none;margin-top:12px">繼續<i class="ti ti-arrow-right"></i></button>
+</section>
+
+<section class="view" id="v-people">
+  <h2>帝國名冊</h2><p class="sub">每學會一個字，就多一位村民。在貿易、收復失地、要塞戰中再答對，村民會晉升（村民 → 工匠 → 騎士）。</p>
+  <div class="statgrid" id="pStat"></div>
+  <div class="chips" id="pChips"></div>
+  <div class="people" id="people"></div>
+  <button class="btn sec" id="pMore" style="margin-top:12px">顯示更多</button>
+</section>
+
+<section class="view" id="v-me">
+  <h2>統治者</h2>
+  <div class="panel2" style="margin-bottom:12px"><div class="list" id="meStats" style="margin:0"></div></div>
+  <div class="panel2">
+    <div class="set"><span>音效</span><button class="tog" id="tSound" aria-label="音效"></button></div>
+    <div class="set"><span>震動回饋</span><button class="tog" id="tVib" aria-label="震動"></button></div>
+    <div class="set"><span>自動唸出單字</span><button class="tog" id="tSpeak" aria-label="自動發音"></button></div>
+    <div class="set" style="border:0"><span>重看開場</span><button class="pill" id="replayIntro">播放</button></div>
+  </div>
+  <button class="btn sec" id="resetBtn" style="margin-top:12px;color:var(--red)"><i class="ti ti-trash"></i>重置帝國</button>
+  <p class="foot">Gina教室的AI奇蹟<br>鳳新高中英文科李姬慧老師 X AI 彙整製作<br>單字與中文釋義依大考中心字彙表．原創遊戲，與任何商業遊戲無關</p>
+</section>
+</div>
+
+<nav class="tabs" id="tabs" style="display:none">
+  <button data-v="map" class="on"><i class="ti ti-map"></i>領地</button>
+  <button data-v="town"><i class="ti ti-building-castle"></i>城鎮</button>
+  <button data-v="people"><i class="ti ti-users"></i>名冊</button>
+  <button data-v="me"><i class="ti ti-crown"></i>統治者</button>
+</nav>
+
+<div class="dlg" id="dlg"><div class="dlgbox"><div class="speaker"><div class="face" id="dlgFace"></div><div><b id="dlgName"></b><small id="dlgRole"></small></div></div><div class="dlgtext" id="dlgText"></div><div class="dlgnext">點一下繼續<i class="ti ti-chevron-right"></i></div></div></div>
+<div class="modal" id="modal"><div class="panel" id="modalBody"></div></div>
+<div class="ageup" id="ageup"><div class="a1" id="au1"></div><div class="a2" id="au2"></div><p class="sub" id="au3" style="margin-top:10px"></p></div>
+<div class="flash" id="flash"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('empire:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('empire:'+k,JSON.stringify(v))}catch(e){}}};
+const SIZE=12;
+const AGES=[{nm:'部落時代',en:'TRIBAL AGE',lv:3},{nm:'封建時代',en:'FEUDAL AGE',lv:4},{nm:'王國時代',en:'KINGDOM AGE',lv:5},{nm:'帝國時代',en:'IMPERIAL AGE',lv:6}];
+const AGE_REQ=[{learn:80,cost:{f:300,w:300}},{learn:80,cost:{f:500,w:400,s:200,g:100}},{learn:80,cost:{f:800,w:600,s:400,g:300}}];
+const RES={f:{nm:'糧食',ic:'ti-meat',c:'var(--food)'},w:{nm:'木材',ic:'ti-trees',c:'var(--woodc)'},s:{nm:'石材',ic:'ti-cube',c:'var(--stone)'},g:{nm:'黃金',ic:'ti-coin',c:'var(--goldc)'}};
+const G2R={n:'w',v:'f',adj:'s',adv:'g',x:'g'};
+const PNAME={n:'名詞',v:'動詞',adj:'形容詞',adv:'副詞',x:'其他'};
+const BLD=[
+ {id:'farm',nm:'農田',ic:'ti-plant-2',age:0,cost:{w:60},fx:'動詞答對 糧食 +5'},
+ {id:'lumber',nm:'伐木場',ic:'ti-axe',age:0,cost:{f:60},fx:'名詞答對 木材 +5'},
+ {id:'market',nm:'市集',ic:'ti-building-store',age:0,cost:{w:150},fx:'商隊每日多一趟'},
+ {id:'barracks',nm:'兵營',ic:'ti-sword',age:0,cost:{f:150,w:100},fx:'可以攻打敵軍要塞'},
+ {id:'quarry',nm:'採石場',ic:'ti-pick',age:1,cost:{w:200,f:100},fx:'形容詞答對 石材 +5'},
+ {id:'mine',nm:'金礦場',ic:'ti-coins',age:1,cost:{w:200,f:150},fx:'副詞等答對 黃金 +5'},
+ {id:'univ',nm:'大學',ic:'ti-school',age:2,cost:{s:300,g:200},fx:'收復失地資源加倍'},
+ {id:'castle',nm:'城堡',ic:'ti-building-castle',age:2,cost:{s:500,g:200},fx:'要塞戰城牆 +1'},
+ {id:'wonder',nm:'奇觀',ic:'ti-building-monument',age:3,cost:{f:1000,w:1000,s:1000,g:1000},fx:'終章：讓文字永不消失'}];
+const BUFF={f:'farm',w:'lumber',s:'quarry',g:'mine'};
+const P={nar:{nar:1},elin:{n:'艾琳',r:'帝國顧問',ic:'ti-feather'},scout:{n:'斥候隊長',r:'前線',ic:'ti-binoculars'},foe:{n:'沉默帝國將軍',r:'敵軍',ic:'ti-skull'}};
+const L=(w,t)=>Object.assign({},P[w],{t});
+const INTRO=[L('nar','很久以前，這片大陸上的人說著同一種語言。\n直到「沉默帝國」崛起，奪走了所有的文字。'),L('nar','沒有文字，就沒有知識；沒有知識，就無法耕種、建造，也守不住家園。'),
+ L('elin','族長，您醒了。我是您的顧問艾琳。我們的部落只剩一座城鎮中心，和幾個還記得古老詞語的人。'),
+ L('elin','每學會一個詞，就多一位村民為我們工作。名詞帶回木材、動詞帶回糧食、形容詞帶回石材，副詞和其他詞帶回黃金。'),
+ L('elin','先派斥候去探索附近的土地，再到「城鎮」蓋農田和伐木場。學會 80 個詞、備齊資源，我們就能進入封建時代。'),
+ L('elin','還有一件事：沉默帝國的要塞散布在各地。要攻打它們，得先蓋好兵營。')];
+const FORT=[L('scout','報告！前方發現沉默帝國的要塞！'),L('foe','你們學過的詞？我會一個一個奪回來。'),L('elin','要塞戰規則：答對一題，我軍推進一步，連續答對傷害加倍；答錯三次，城牆就會失守。')];
+const AGEUP=[[L('elin','號角響起，族人們歡呼——封建時代來臨了！'),L('elin','新領土上的詞語更難（第 4 級）。現在可以建造採石場和金礦場了。')],
+ [L('elin','城牆一夜之間高聳起來。王國時代！'),L('elin','學者們開始整理第 5 級的詞語。蓋一座大學和城堡，帝國會更強大。')],
+ [L('elin','帝國時代！你的旗幟插滿了整片大陸。'),L('elin','最後一步：建造奇觀。只要奇觀立起來，文字就再也不會被奪走。')]];
+const ENDING=[L('nar','奇觀落成的那天，整片大陸重新說起了話。'),L('foe','……不可能，文字怎麼會回來……'),L('elin','族長，沉默帝國退兵了。您做到了。'),L('nar','——全劇終。感謝你守護了 4,298 個詞語。')];
+const TITLES=['部落族長','封建領主','國王','皇帝'];
+
+const fresh=()=>({res:{f:0,w:0,s:0,g:0},age:0,stage:{3:0,4:0,5:0,6:0},stars:{},w:{},bld:{},xp:0,lastTrade:'',trades:0,streak:0,lastDay:'',intro:false,flags:{}});
+let S=store.get('state',null)||fresh();
+let O=store.get('opts',{sound:true,vib:true,speak:false});
+const save=()=>store.set('state',S);
+let ALL={},ORDER={},BYW={},POOL={};
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const POSRE=/^((?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|aux|int|art|pl)\.)+)/;
+function prep(x){const m=x.m.trim();const p=(m.match(POSRE)||['',''])[1];let g='x';
+  if(/^n\./.test(p))g='n';else if(/^v[ti]?\./.test(p))g='v';else if(/^adj\./.test(p))g='adj';else if(/^adv\./.test(p))g='adv';
+  const mean=m.replace(/(?:^|\s)(?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|aux|int|art|pl)\.)+/g,' ').replace(/\s+/g,' ').trim();
+  let short=mean.split(/[；;]/).slice(0,2).join('；');if(short.length>18)short=short.slice(0,18)+'…';
+  return Object.assign({},x,{pos:p,g,mean,short,base:x.w.split('/')[0].replace(/\(.*?\)/g,'').trim(),r:G2R[g]})}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function blankOf(c){if(!/^[A-Za-z][A-Za-z-]*$/.test(c.base))return null;const m=c.e.match(new RegExp('\\b('+c.base.replace(/-/g,'\\-')+')\\b','i'));if(!m)return null;return{pre:c.e.slice(0,m.index),post:c.e.slice(m.index+m[0].length)}}
+function hl(c){const p=document.createElement('div');p.className='ex';const st=c.base.length<=4?c.base:c.base.replace(/(e|y|ed|ing|es|s)$/,'');
+  try{const m=c.e.match(new RegExp('\\b('+st.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*)','i'));if(m){p.append(c.e.slice(0,m.index));const k=document.createElement('mark');k.textContent=m[0];p.append(k,c.e.slice(m.index+m[0].length));return p}}catch(e){}
+  p.textContent=c.e;return p}
+const curLv=()=>AGES[S.age].lv;
+const stageWords=(lv,i)=>ORDER[lv].slice(i*SIZE,(i+1)*SIZE);
+const NST=lv=>Math.ceil(ORDER[lv].length/SIZE);
+const isFort=i=>(i+1)%5===0;
+const ws=w=>S.w[w]||(S.w[w]={lv:0,seen:0,esc:0});
+const learned=lv=>ALL[lv].filter(c=>S.w[c.w]&&S.w[c.w].lv>0).length;
+const pop_=()=>Object.values(S.w).filter(x=>x.lv>0).length;
+const lost=()=>Object.keys(S.w).filter(w=>S.w[w].esc&&BYW[w]);
+const has=id=>!!S.bld[id];
+const afford=c=>Object.keys(c).every(k=>S.res[k]>=c[k]);
+const pay=c=>Object.keys(c).forEach(k=>S.res[k]-=c[k]);
+const costTxt=c=>Object.keys(c).map(k=>`<span style="color:${RES[k].c}"><i class="ti ${RES[k].ic}"></i>${c[k]}</span>`).join(' ');
+
+/* fx */
+let AC=null;
+function tone(f,d=.12,type='sine',v=.07,delay=0){if(!O.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+delay;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={ok(){tone(523,.08,'triangle');tone(784,.14,'triangle',.06,.07)},ng(){tone(150,.25,'sawtooth',.05)},tap(){tone(440,.04,'sine',.035)},hit(){tone(110,.12,'square',.05);tone(80,.2,'sine',.07,.04)},
+ build(){[262,330,392].forEach((f,i)=>tone(f,.15,'square',.04,i*.1))},horn(){[196,262,330,392,523].forEach((f,i)=>tone(f,.4,'sawtooth',.045,i*.18))},win(){[392,523,659,784].forEach((f,i)=>tone(f,.2,'triangle',.06,i*.12))}};
+function vib(p){if(O.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function flash(k){const f=$('#flash');f.className='flash';void f.offsetWidth;f.className='flash '+k}
+function pop(t,col){const d=document.createElement('div');d.className='pop';d.innerHTML=t;if(col)d.style.color=col;document.body.append(d);setTimeout(()=>d.remove(),900)}
+function dialog(lines,done){let i=0,timer=null,full=false;const box=$('#dlg');box.classList.add('on');
+  const show=()=>{const x=lines[i];$('.speaker').style.display=x.nar?'none':'flex';$('#dlgName').textContent=x.n||'';$('#dlgRole').textContent=x.r||'';$('#dlgFace').innerHTML=`<i class="ti ${x.ic||''}"></i>`;
+    $('#dlgText').className='dlgtext'+(x.nar?' nar':'');let k=0;full=false;$('#dlgText').textContent='';clearInterval(timer);timer=setInterval(()=>{k++;$('#dlgText').textContent=x.t.slice(0,k);if(k>=x.t.length){clearInterval(timer);full=true}},24)};
+  box.onclick=()=>{sfx.tap();if(!full){clearInterval(timer);$('#dlgText').textContent=lines[i].t;full=true;return}i++;if(i>=lines.length){box.classList.remove('on');box.onclick=null;done&&done();return}show()};show()}
+
+/* nav */
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
+  const main=['map','town','people','me'].includes(v);$('#tabs').style.display=main?'flex':'none';$('#resbar').style.display=v==='title'?'none':'block';
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='map')renderMap();if(v==='town')renderTown();if(v==='people')renderPeople(true);if(v==='me')renderMe();renderRes();window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.v)});
+function renderRes(){['f','w','s','g'].forEach(k=>$('#r'+k).textContent=S.res[k]);$('#ageName').textContent=AGES[S.age].nm;$('#ageSub').textContent='第 '+curLv()+' 級';$('#pop').textContent=pop_();$('#streak').textContent=S.streak}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function touchDay(){const t=today();if(S.lastDay===t)return;const y=new Date(Date.now()-864e5);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=t;save()}
+const tradesLeft=()=>{if(S.lastTrade!==today())return has('market')?2:1;return Math.max(0,(has('market')?2:1)-S.trades)};
+
+/* map */
+let mapAge=null;
+function renderMap(){if(mapAge==null||mapAge>S.age)mapAge=S.age;const a=mapAge,lv=AGES[a].lv,n=NST(lv),cur=S.stage[lv];
+  $('#mName').textContent=AGES[a].nm+'領地';$('#mSub').textContent=`第 ${lv} 級．已佔領 ${Math.min(cur,n)} / ${n} 塊．已學 ${learned(lv)} 字`;
+  $('#mPrev').style.visibility=a>0?'visible':'hidden';$('#mNext').style.visibility=a<S.age?'visible':'hidden';
+  const land=$('#land');land.innerHTML='';const TER=['ti-trees','ti-mountain','ti-wheat','ti-ripple'];
+  for(let i=0;i<n;i++){const f=isFort(i),won=i<cur,isCur=i===cur,fog=i>cur+5;const d=document.createElement('button');const t=hash(lv+':'+i)%4;
+    d.className='tile'+(won?' won t'+t:'')+(isCur?' cur':'')+(f?' fort':'')+(fog&&!won?' fog':'');
+    const ic=fog&&!won?'ti-cloud':f?'ti-building-castle':isCur?'ti-map-pin':won?TER[t]:'ti-question-mark';
+    d.innerHTML=`<i class="ti ${ic}"></i>${S.stars[lv+':'+i]?`<span class="st">${'★'.repeat(S.stars[lv+':'+i])}</span>`:''}`;d.setAttribute('aria-label',(f?'要塞 ':'領地 ')+(i+1));
+    d.onclick=()=>{if(i>cur){sfx.ng();vib(30);pop('先佔領前面的土地','#c2b292');return}sfx.tap();startStage(lv,i)};land.append(d)}
+  const tl=tradesLeft();$('#qTradeSub').textContent=tl?`今天還有 ${tl} 趟（5 個新字）`:'明天商隊再來';
+  const l=lost().length;$('#qReclaimSub').textContent=l?`${l} 個字被敵軍奪走`:'沒有失地'}
+$('#mPrev').onclick=()=>{mapAge--;renderMap()};$('#mNext').onclick=()=>{mapAge++;renderMap()};
+
+/* town */
+function renderTown(){const a=S.age;let h='';
+  if(a<3){const rq=AGE_REQ[a],need=BLD.filter(b=>b.age===a),ln=learned(AGES[a].lv);
+    const okL=ln>=rq.learn,okB=need.every(b=>has(b.id)),okR=afford(rq.cost);
+    h=`<h3>升級到 ${AGES[a+1].nm}</h3><div style="font-size:12px;color:#7a6440;margin-bottom:6px">${AGES[a+1].en}．解鎖第 ${AGES[a+1].lv} 級詞語</div>
+    <div class="req"><span>學會第 ${AGES[a].lv} 級詞語</span><span class="${okL?'ok':'no'}">${ln} / ${rq.learn}</span></div>
+    <div class="req"><span>建造本時代所有建築</span><span class="${okB?'ok':'no'}">${need.filter(b=>has(b.id)).length} / ${need.length}</span></div>
+    <div class="req" style="border:0"><span>資源</span><span class="${okR?'ok':'no'}">${costTxt(rq.cost)}</span></div>
+    <button class="btn ${okL&&okB&&okR?'pri':'sec'}" id="ageBtn" style="margin-top:10px"><i class="ti ti-arrow-big-up-lines"></i>${okL&&okB&&okR?'接受升級試煉':'條件尚未達成'}</button>`}
+  else h=`<h3>帝國時代</h3><div style="font-size:14px">${has('wonder')?'奇觀已落成，你守護了所有詞語。':'建造奇觀，完成最後的使命。'}</div>`;
+  $('#ageCard').innerHTML=h;const ab=$('#ageBtn');if(ab)ab.onclick=()=>{const rq=AGE_REQ[a],need=BLD.filter(b=>b.age===a);
+    if(!(learned(AGES[a].lv)>=rq.learn&&need.every(b=>has(b.id))&&afford(rq.cost))){sfx.ng();pop('條件尚未達成','#c2b292');return}
+    const pool=ALL[AGES[a].lv].filter(c=>S.w[c.w]&&S.w[c.w].lv>0);runBattle({mode:'ageup',words:shuffle(pool).slice(0,15),walls:3})};
+  const t=$('#town');t.innerHTML='';
+  const tc=document.createElement('div');tc.className='bld built';tc.innerHTML='<i class="ti ti-building-community"></i><b>城鎮中心</b><small>帝國的起點</small>';t.append(tc);
+  BLD.forEach(b=>{const built=has(b.id),lockd=b.age>S.age,can=!built&&!lockd&&afford(b.cost);const d=document.createElement('button');
+    d.className='bld'+(built?' built':lockd?' lock':can?' can':'');
+    d.innerHTML=`<i class="ti ${lockd?'ti-lock':b.ic}"></i><b>${b.nm}</b><small>${built?b.fx:lockd?AGES[b.age].nm+'解鎖':costTxt(b.cost)}</small>`;
+    d.onclick=()=>{if(built){pop(b.fx,'#e8b647');return}if(lockd){sfx.ng();pop(AGES[b.age].nm+'才能建造','#c2b292');return}
+      if(!afford(b.cost)){sfx.ng();vib(30);pop('資源不足','#d9534a');return}
+      pay(b.cost);S.bld[b.id]=1;save();sfx.build();vib([20,30,20]);pop(b.nm+' 完工！');renderRes();renderTown();
+      if(b.id==='wonder')setTimeout(()=>dialog(ENDING),700)};t.append(d)})}
+
+/* stage */
+let encList=[],encI=0,pending=null;
+function startStage(lv,i){
+  if(isFort(i)){if(!has('barracks')){sfx.ng();dialog([L('elin','族長，攻打要塞需要軍隊。請先到「城鎮」建造兵營。')]);return}
+    const prev=[];for(let k=i-4;k<i;k++)if(k>=0)prev.push(...stageWords(lv,k));
+    const run=()=>runBattle({mode:'fort',lv,stage:i,words:shuffle(prev).slice(0,15),walls:3+(has('castle')?1:0)});
+    if(!S.flags.fort){S.flags.fort=1;save();dialog(FORT,run)}else run();return}
+  encList=stageWords(lv,i);encI=0;pending={mode:'stage',lv,stage:i,words:encList};go('enc');renderEnc()}
+function cardHTML(c){const R=RES[c.r];return `<div class="scroll"><button class="spk" id="spkBtn" aria-label="發音"><i class="ti ti-volume"></i></button>
+  <div class="w">${esc(c.w)}</div><div class="pos">${esc(c.pos)} ${PNAME[c.g]}　<span class="restag" style="color:${R.c}"><i class="ti ${R.ic}"></i>${R.nm}</span></div><div class="mean">${esc(c.mean)}</div>
+  ${c.c?`<div class="box"><div class="h">搭配詞／用法</div>${esc(c.c).replace(/；/g,'<br>')}</div>`:''}<div class="box" id="exBox"><div class="h">例句</div></div></div>`}
+function renderEnc(){const c=encList[encI];$('#encCard').innerHTML=cardHTML(c);$('#exBox').append(hl(c));$('#spkBtn').onclick=()=>speak(c.base);if(O.speak)speak(c.base);
+  $('#encCt').textContent=(encI+1)+'/'+encList.length;$('#encProg').style.width=((encI+1)/encList.length*100)+'%';ws(c.w).seen=1}
+$('#encNext').onclick=()=>{sfx.tap();encI++;if(encI>=encList.length){save();runBattle(pending)}else renderEnc()};
+$('#encSkip').onclick=()=>{save();runBattle(pending)};$('#encQuit').onclick=()=>{save();go('map')};
+
+/* battle */
+let B=null;
+function makeQ(c){const bl=blankOf(c);const t=['mean','rev'].concat(bl?['cloze','cloze']:[])[Math.floor(Math.random()*(bl?4:2))];
+  const pool=POOL[c.lv+c.g]||[];const dist=shuffle(pool.filter(x=>x.w!==c.w&&x.short!==c.short)).slice(0,3);
+  while(dist.length<3){const arr=ALL[c.lv];const x=arr[Math.floor(Math.random()*arr.length)];if(x.w!==c.w&&!dist.includes(x))dist.push(x)}
+  return{c,t,bl,opts:shuffle([c,...dist])}}
+function runBattle(cfg){const war=cfg.mode==='fort'||cfg.mode==='ageup';
+  B={cfg,war,queue:cfg.words.map(makeQ),i:0,right:0,wrong:0,combo:0,maxC:0,walls:cfg.walls||3,maxW:cfg.walls||3,missed:new Set(),retry:new Set(),gain:[],loot:{f:0,w:0,s:0,g:0},xp:0,
+     hp:cfg.words.length*10,hpMax:cfg.words.length*10};
+  $('#army').style.display=war?'block':'none';$('#armyName').textContent=cfg.mode==='ageup'?'時代試煉：長老議會':'沉默帝國要塞守軍';go('bat');renderQ()}
+function hud(){$('#batProg').style.width=(Math.min(B.i,B.queue.length)/B.queue.length*100)+'%';
+  $('#walls').innerHTML=B.war?'<i class="ti ti-shield"></i>'.repeat(B.walls)+'<i class="ti ti-shield-off" style="color:#5a4a33"></i>'.repeat(B.maxW-B.walls):'';
+  if(B.war){$('#armyHp').style.width=(B.hp/B.hpMax*100)+'%';$('#armyTxt').textContent=B.hp+' / '+B.hpMax}}
+function renderQ(){hud();const q=B.queue[B.i],c=q.c;$('#fb').classList.remove('on');$('#fbNext').style.display='none';
+  const again=B.retry.has(c.w)?'<span style="color:#a3342b;margin-left:6px">（敵軍又派它來了）</span>':'';let h='';
+  if(q.t==='mean')h=`<div class="qtype"><i class="ti ti-eye"></i>這個詞的意思是？${again}</div><div class="qw">${esc(c.w)}</div><div class="hint">${PNAME[c.g]}</div>`;
+  else if(q.t==='rev')h=`<div class="qtype"><i class="ti ti-search"></i>哪個詞是這個意思？${again}</div><div class="qz">${esc(c.mean.length>40?c.mean.slice(0,40)+'…':c.mean)}</div><div class="hint">${esc(c.pos)} ${PNAME[c.g]}</div>`;
+  else h=`<div class="qtype"><i class="ti ti-pencil"></i>學測詞彙題：選出最適合填入空格的字${again}</div><div class="qs">${esc(q.bl.pre)}<span class="blank"></span>${esc(q.bl.post)}</div>`;
+  $('#qbox').innerHTML=h;const box=$('#opts');box.innerHTML='';
+  q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(q.t==='mean'?'':' en');b.textContent=q.t==='mean'?o.short:q.t==='cloze'?o.base:o.w;b.onclick=()=>answer(q,o,b);box.append(b)})}
+function answer(q,o,btn){if(B.locked)return;B.locked=true;const c=q.c,ok=o.w===c.w,st=ws(c.w);
+  [...$('#opts').children].forEach((b,k)=>{if(q.opts[k].w===c.w)b.classList.add('right')});
+  if(ok){B.right++;B.combo++;B.maxC=Math.max(B.maxC,B.combo);sfx.ok();flash('g');vib(15);const before=st.lv;
+    if(B.cfg.mode==='stage')st.lv=Math.max(st.lv,1);else if(!B.missed.has(c.w))st.lv=Math.min(3,Math.max(1,st.lv+1));st.esc=0;if(st.lv>before)B.gain.push(c.w);
+    let amt=10+(has(BUFF[c.r])?5:0);if(B.cfg.mode==='reclaim'&&has('univ'))amt*=2;B.loot[c.r]+=amt;B.xp+=10;
+    if(B.war){const dmg=10*(B.combo>=3?2:1);B.hp=Math.max(0,B.hp-dmg);sfx.hit();pop((B.combo>=3?'衝鋒！':'')+'-'+dmg,B.combo>=3?'#e8b647':'#fff')}
+    else pop(`<i class="ti ${RES[c.r].ic}"></i> +${amt} ${RES[c.r].nm}`,RES[c.r].c.replace('var(--food)','#e0714f').replace('var(--woodc)','#c08a52').replace('var(--stone)','#c9d0d8').replace('var(--goldc)','#f2c14e'))}
+  else{B.wrong++;B.combo=0;btn.classList.add('wrong');sfx.ng();flash('b');vib([40,40,40]);st.esc=1;B.missed.add(c.w);
+    if(B.war){B.walls--;pop('城牆受損','#d9534a')}else if(!B.retry.has(c.w)){B.retry.add(c.w);B.queue.push(makeQ(c))}}
+  hud();const fb=$('#fb');fb.innerHTML=`<div class="${ok?'ok':'ng'}">${ok?'答對了！':'這個詞被敵軍奪走了……'}</div><div style="margin:4px 0"><b class="cr" style="font-size:22px">${esc(c.w)}</b> <span style="color:var(--soft)">${esc(c.pos)}</span> ${esc(c.mean)}</div>${c.c?`<div style="color:var(--soft);font-size:13px">${esc(c.c)}</div>`:''}`;
+  fb.append(hl(c));fb.classList.add('on');
+  const end=B.war&&(B.walls<=0||B.hp<=0);const next=()=>{if(!B)return;B.locked=false;B.i++;if(end||B.i>=B.queue.length)finish();else renderQ()};
+  $('#fbNext').style.display='flex';$('#fbNext').onclick=next;if(ok&&!end)setTimeout(()=>{if(B&&B.locked&&B.queue[B.i]===q)next()},1500)}
+function finish(){const cfg=B.cfg,acc=B.right/Math.max(1,B.right+B.wrong);let win=true,stars;
+  if(B.war){win=B.walls>0;stars=win?Math.min(3,B.walls):0}else stars=acc>=.95?3:acc>=.8?2:1;
+  if(cfg.mode==='fort'&&win){B.loot.g+=100;B.loot.s+=80}
+  if(win)['f','w','s','g'].forEach(k=>S.res[k]+=B.loot[k]);else['f','w','s','g'].forEach(k=>S.res[k]+=Math.floor(B.loot[k]/2));
+  if((cfg.mode==='stage'||cfg.mode==='fort')&&win){const key=cfg.lv+':'+cfg.stage;S.stars[key]=Math.max(S.stars[key]||0,stars);if(cfg.stage===S.stage[cfg.lv])S.stage[cfg.lv]++}
+  let ageUp=false;if(cfg.mode==='ageup'&&win){pay(AGE_REQ[S.age].cost);S.age++;ageUp=true}
+  S.xp+=B.xp;touchDay();save();(win?sfx.win:sfx.ng)();
+  const lostW=[...B.missed].filter(w=>S.w[w]&&S.w[w].esc);const got=['f','w','s','g'].filter(k=>B.loot[k]);
+  const title={stage:'領地佔領完成',fort:win?'要塞攻下了！':'城牆失守，撤退……',ageup:win?'試煉通過！':'試煉失敗',trade:'商隊滿載而歸',reclaim:'失地收復行動結束'}[cfg.mode];
+  $('#modalBody').innerHTML=`<div class="result"><div style="font-size:15px;color:var(--soft)">${title}</div><div class="big">${'★'.repeat(stars)}<span style="color:#ffffff22">${'★'.repeat(3-stars)}</span></div>
+   <div class="row" style="justify-content:center;gap:8px;margin:2px 0 6px"><span class="pill">正確率 <b class="cz">${Math.round(acc*100)}%</b></span><span class="pill">最多 <b class="cz">${B.maxC}</b> 連對</span></div>
+   ${got.length?`<div class="loot">${got.map(k=>`<span class="pill" style="color:${RES[k].c}"><i class="ti ${RES[k].ic}"></i>+${win?B.loot[k]:Math.floor(B.loot[k]/2)} ${RES[k].nm}</span>`).join('')}</div>`:''}${!win&&got.length?'<div class="sub">戰敗只帶回一半資源</div>':''}
+   ${B.gain.length?`<div style="margin-top:8px;font-size:14px"><i class="ti ti-users"></i> 新村民／晉升 ${B.gain.length} 人</div>`:''}
+   ${lostW.length?`<div class="list"><div style="color:var(--red)"><span>被奪走的詞（之後去收復）</span><span>${lostW.length}</span></div>${lostW.slice(0,5).map(w=>`<div><b class="cr" style="font-size:18px">${esc(w)}</b><span>${esc(BYW[w].short)}</span></div>`).join('')}</div>`:''}
+   <div class="row" style="margin-top:14px">${!win&&cfg.mode==='fort'?`<button class="btn sec" id="rRetry">再攻一次</button>`:''}<button class="btn pri" id="rOk">繼續</button></div></div>`;
+  $('#modal').classList.add('on');
+  $('#rOk').onclick=()=>{$('#modal').classList.remove('on');if(ageUp){showAgeUp()}else go(cfg.mode==='ageup'?'town':'map')};
+  const rr=$('#rRetry');if(rr)rr.onclick=()=>{$('#modal').classList.remove('on');startStage(cfg.lv,cfg.stage)};B=null}
+function showAgeUp(){const a=S.age;$('#au1').textContent=AGES[a].en;$('#au2').textContent=AGES[a].nm;$('#au3').textContent='第 '+AGES[a].lv+' 級詞語已解鎖';$('#ageup').classList.add('on');sfx.horn();vib([60,40,60,40,120]);
+  setTimeout(()=>{$('#ageup').classList.remove('on');mapAge=null;go('town');dialog(AGEUP[a-1])},2600)}
+$('#batQuit').onclick=()=>{B=null;go('map')};
+$('#qTrade').onclick=()=>{if(!tradesLeft()){sfx.ng();pop('商隊明天再來','#c2b292');return}if(S.lastTrade!==today()){S.lastTrade=today();S.trades=0}S.trades++;save();
+  const pool=ALL[curLv()].filter(c=>!S.w[c.w]||!S.w[c.w].seen);const pick=shuffle(pool.length>=5?pool:ALL[curLv()]).slice(0,5);
+  encList=pick;encI=0;pending={mode:'trade',words:pick};sfx.build();go('enc');renderEnc()};
+$('#qReclaim').onclick=()=>{const l=lost();if(!l.length){pop('沒有失地','#7cbf5a');return}runBattle({mode:'reclaim',words:shuffle(l).slice(0,12).map(w=>BYW[w])})};
+
+/* people */
+let pf='all',pn=60;const RANK=['','村民','工匠','騎士'],RANKIC=['','ti-user','ti-hammer','ti-shield-check'];
+function renderPeople(reset){if(reset)pn=60;const vals=Object.values(S.w);
+  $('#pStat').innerHTML=`<div><b>${vals.filter(x=>x.lv>0).length}</b>人口</div><div><b>${vals.filter(x=>x.lv>=3).length}</b>騎士</div><div><b>${lost().length}</b>失地中</div>`;
+  const F=[['all','全部'],['3','第3級'],['4','第4級'],['5','第5級'],['6','第6級'],['k','騎士'],['lost','失地']];
+  $('#pChips').innerHTML='';F.forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(pf===k?' on':'');b.textContent=l;b.onclick=()=>{pf=k;renderPeople(true)};$('#pChips').append(b)});
+  let list=Object.keys(S.w).filter(w=>BYW[w]&&(S.w[w].lv>0||S.w[w].esc)).map(w=>BYW[w]);
+  if(['3','4','5','6'].includes(pf))list=list.filter(c=>c.lv==pf);else if(pf==='k')list=list.filter(c=>S.w[c.w].lv>=3);else if(pf==='lost')list=list.filter(c=>S.w[c.w].esc);
+  list.sort((a,b)=>S.w[b.w].lv-S.w[a.w].lv||a.w.localeCompare(b.w));
+  const g=$('#people');g.innerHTML=list.length?'':'<p class="sub" style="grid-column:1/-1;text-align:center;padding:30px 0">還沒有村民。到「領地」探索第一塊土地吧！</p>';
+  list.slice(0,pn).forEach(c=>{const st=S.w[c.w];const d=document.createElement('button');d.className='pp'+(st.esc?' lost':'');
+    d.innerHTML=`<i class="ti ${st.esc?'ti-flag-exclamation':RANKIC[st.lv]||'ti-user'}" style="color:${st.esc?'var(--red)':RES[c.r].c}"></i><div class="w">${esc(c.w)}</div><small>${esc(c.short)}</small><div class="rk">${st.esc?'失地':RANK[st.lv]}</div>`;
+    d.onclick=()=>{$('#modalBody').innerHTML=cardHTML(c)+'<button class="btn sec" id="mClose" style="margin-top:16px">關閉</button>';$('#modalBody #exBox').append(hl(c));$('#modal').classList.add('on');$('#spkBtn').onclick=()=>speak(c.base);$('#mClose').onclick=()=>$('#modal').classList.remove('on')};g.append(d)});
+  $('#pMore').style.display=list.length>pn?'flex':'none'}
+$('#pMore').onclick=()=>{pn+=60;renderPeople(false)};
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+function renderMe(){const vals=Object.values(S.w);
+  $('#meStats').innerHTML=[['稱號',TITLES[S.age]],['時代',AGES[S.age].nm],['人口（學會的字）',vals.filter(x=>x.lv>0).length+' / 4,298'],['騎士（熟練）',vals.filter(x=>x.lv>=3).length],['建築',Object.keys(S.bld).length+1+' 座'],['連續天數',S.streak+' 天']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  const t=(id,k)=>{const el=$(id);el.classList.toggle('on',!!O[k]);el.onclick=()=>{O[k]=!O[k];store.set('opts',O);el.classList.toggle('on',O[k]);sfx.tap()}};t('#tSound','sound');t('#tVib','vib');t('#tSpeak','speak')}
+$('#replayIntro').onclick=()=>dialog(INTRO);
+$('#resetBtn').onclick=()=>{$('#modalBody').innerHTML=`<p style="margin-top:0">確定要摧毀帝國、從頭開始嗎？這個動作無法復原。</p><div class="row"><button class="btn sec" id="rNo">取消</button><button class="btn red" id="rYes">重置</button></div>`;
+  $('#modal').classList.add('on');$('#rNo').onclick=()=>$('#modal').classList.remove('on');$('#rYes').onclick=()=>{S=fresh();save();$('#modal').classList.remove('on');mapAge=null;go('map')}};
+
+$('#startBtn').onclick=()=>{sfx.horn();touchDay();if(!S.intro){S.intro=true;save();go('map');dialog(INTRO)}else go('map')};
+fetch('ceec-vocab-data.json').then(r=>r.json()).then(d=>{[3,4,5,6].forEach(lv=>{ALL[lv]=d.filter(x=>x.lv===lv&&x.e).map(prep);ALL[lv].forEach(c=>{BYW[c.w]=c;(POOL[lv+c.g]=POOL[lv+c.g]||[]).push(c)});ORDER[lv]=shuffle(ALL[lv],rng(1000+lv))});go('title')})
+ .catch(()=>{document.querySelector('.title-screen').innerHTML='<p>資料載入失敗，請確認網路後重新整理。</p>';go('title')});
+})();
+</script>
+</body>
+</html>
