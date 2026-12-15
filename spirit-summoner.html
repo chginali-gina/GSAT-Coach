@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d1c">
+<link rel="manifest" href="spirit-summoner.webmanifest">
+<link rel="apple-touch-icon" href="ceec-vocab-icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>字靈召喚師 Word Spirit Summoner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#0b0d1c;--bg2:#131632;--card:#1a1e42;--card2:#232858;--line:#2e3470;
+  --ink:#eef0ff;--soft:#a3a8d6;--dim:#6b71a8;
+  --accent:#7c5cff;--accent2:#30d5c8;--good:#3ddc97;--bad:#ff5d73;--gold:#ffc94d;
+  --R:#7fb2ff;--SR:#c08bff;--SSR:#ffc94d;--UR:#ff6fb5;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;line-height:1.6}
+body{min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(1200px 600px at 80% -10%,#2a1f6b55,transparent 60%),
+ radial-gradient(900px 500px at -10% 110%,#0f5a6655,transparent 60%),var(--bg)}
+.en,.num,.word{font-family:'Rajdhani','Noto Sans TC',sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 90px)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:22px}
+.top .t1{font-weight:900;font-size:17px;letter-spacing:.5px}
+.top .t2{font-size:12px;color:var(--soft)}
+.xpbar{height:6px;background:#ffffff14;border-radius:9px;overflow:hidden;margin-top:4px;width:150px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.spacer{flex:1}
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:20px;margin:6px 0 4px;font-weight:900}
+.sub{color:var(--soft);font-size:13px;margin:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:14px;font-weight:700;font-size:16px;width:100%}
+.btn.pri{background:linear-gradient(135deg,var(--accent),#5b3df0);box-shadow:0 6px 20px #7c5cff55}
+.btn.sec{background:var(--card2);border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(135deg,#ffcf5a,#ff9d3c);color:#3a2200;box-shadow:0 6px 20px #ffb34755}
+.btn:active{transform:scale(.97)}
+.row{display:flex;gap:10px}
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#0b0d1ce6;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+.tabs button{flex:1;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--dim)}
+.tabs button i{font-size:22px}
+.tabs button.on{color:var(--ink)}
+.tabs button.on i{color:var(--accent2)}
+/* map */
+.areahead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.areahead .nm{font-weight:900;font-size:18px}
+.areahead .ct{font-size:12px;color:var(--soft)}
+.map{position:relative;padding:6px 0 10px}
+.node{position:relative;display:flex;align-items:center;gap:12px;margin:0 0 14px;width:78%}
+.node:nth-child(4n+2){margin-left:22%}
+.node:nth-child(4n+3){margin-left:11%}
+.node .ic{width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--card2);border:2px solid var(--line);color:var(--dim)}
+.node.open .ic{border-color:var(--accent);color:var(--ink);background:#2a2470;box-shadow:0 0 0 6px #7c5cff22,0 0 24px #7c5cff77;animation:pulse 2s infinite}
+.node.done .ic{border-color:var(--good);color:var(--good);background:#123b33}
+.node.boss .ic{border-radius:18px;font-size:28px}
+.node.boss.open .ic{border-color:var(--bad);box-shadow:0 0 0 6px #ff5d7322,0 0 24px #ff5d7388;background:#4a1830}
+.node.locked{opacity:.45}
+.node .lb{font-size:14px;font-weight:700}
+.node .lb small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.stars{color:var(--gold);font-size:12px;letter-spacing:1px}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #7c5cff11,0 0 34px #7c5cffaa}}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.qcard{border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--line);text-align:left}
+.qcard i{font-size:24px}
+.qcard b{display:block;font-size:15px;margin-top:4px}
+.qcard span{font-size:12px;color:var(--soft)}
+.qcard.hot{border-color:#ff5d7388;background:#2a1430}
+.qcard.gold{border-color:#ffc94d88;background:#2e2612}
+/* spirit sigil */
+.sig{position:relative;width:120px;height:120px;margin:0 auto}
+.sig svg{position:absolute;inset:0;width:100%;height:100%}
+.sig .rot{animation:spin 18s linear infinite;transform-origin:50% 50%}
+.sig .core{position:absolute;inset:0;display:grid;place-items:center;font-size:40px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rar{display:inline-block;font-family:'Rajdhani';font-weight:700;font-size:13px;padding:1px 8px;border-radius:6px;letter-spacing:1px}
+.rar.R{background:#7fb2ff22;color:var(--R)}.rar.SR{background:#c08bff22;color:var(--SR)}.rar.SSR{background:#ffc94d22;color:var(--SSR)}.rar.UR{background:#ff6fb522;color:var(--UR)}
+.elem{display:inline-flex;align-items:center;gap:3px;font-size:12px;padding:1px 8px;border-radius:6px;background:#ffffff10;color:var(--soft)}
+/* encounter card */
+.scard{border-radius:22px;padding:20px 18px;background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--line);text-align:center;position:relative;overflow:hidden}
+.scard.R{border-color:#7fb2ff66}.scard.SR{border-color:#c08bff88}.scard.SSR{border-color:#ffc94daa}.scard.UR{border-color:#ff6fb5aa}
+.scard .word{font-size:40px;font-weight:700;letter-spacing:1px;margin:8px 0 2px}
+.scard .mean{font-size:16px;margin:6px 0 10px}
+.box{text-align:left;background:#00000033;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.box .h{font-size:12px;color:var(--accent2);font-weight:700;margin-bottom:2px}
+.ex mark{background:#7c5cff55;color:#fff;border-radius:4px;padding:0 2px}
+.spk{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:12px;background:#ffffff12;font-size:20px}
+/* battle */
+.hud{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.prog{flex:1;height:8px;background:#ffffff14;border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .3s}
+.combo{font-family:'Rajdhani';font-weight:700;color:var(--gold);min-width:60px;text-align:right}
+.hearts{color:var(--bad);font-size:18px;letter-spacing:2px}
+.bossbar{margin-bottom:12px}
+.bossbar .hp{height:12px;border-radius:9px;background:#ffffff14;overflow:hidden;border:1px solid #ff5d7355}
+.bossbar .hp i{display:block;height:100%;background:linear-gradient(90deg,#ff5d73,#ff9d3c);transition:width .4s}
+.bossbar .nm{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.qbox{padding:18px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.qtype{font-size:12px;color:var(--accent2);font-weight:700;display:flex;align-items:center;gap:4px}
+.qtext{font-size:20px;font-weight:700;margin:8px 0 2px}
+.qtext.en{font-size:30px}
+.qsent{font-size:17px;line-height:1.7;margin-top:8px}
+.qsent .blank{display:inline-block;min-width:80px;border-bottom:2px solid var(--accent2);margin:0 3px}
+.opts{display:grid;gap:10px}
+.opt{min-height:54px;padding:10px 16px;border-radius:14px;background:var(--card2);border:2px solid var(--line);text-align:left;font-size:16px;font-weight:500;transition:transform .1s}
+.opt.enopt{font-family:'Rajdhani','Noto Sans TC';font-size:20px;font-weight:600}
+.opt:active{transform:scale(.98)}
+.opt.right{border-color:var(--good);background:#123b33}
+.opt.wrong{border-color:var(--bad);background:#3b1220;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:12px;padding:12px;border-radius:14px;background:#00000040;font-size:14px;display:none}
+.fb.on{display:block;animation:fade .25s}
+.fb .ok{color:var(--good);font-weight:700}.fb .ng{color:var(--bad);font-weight:700}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0}
+.flash.g{background:radial-gradient(circle,#3ddc9744,transparent 70%);animation:fl .5s}
+.flash.b{background:radial-gradient(circle,#ff5d7355,transparent 70%);animation:fl .5s}
+@keyframes fl{30%{opacity:1}}
+.pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-family:'Rajdhani';font-weight:700;font-size:34px;color:var(--gold);z-index:41;pointer-events:none;animation:pop .8s forwards;text-shadow:0 0 20px #ffc94d88}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+/* gacha */
+.gacha{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.orb{width:180px;height:180px;border-radius:50%;margin:20px auto;position:relative;background:radial-gradient(circle at 35% 30%,#fff8,#7c5cff 40%,#2a1f6b 75%);box-shadow:0 0 60px #7c5cffaa;animation:float 3s ease-in-out infinite}
+.orb.charge{animation:charge .9s ease-in forwards}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes charge{0%{transform:scale(1)}60%{transform:scale(.8) rotate(20deg);filter:brightness(1.6)}100%{transform:scale(1.6);opacity:0;filter:brightness(3)}}
+.reveal{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.mini{border-radius:16px;padding:12px 8px;background:var(--card);border:2px solid var(--line);text-align:center;opacity:0;transform:rotateY(90deg);animation:flip .5s forwards}
+.mini.R{border-color:#7fb2ff66}.mini.SR{border-color:#c08bff99;box-shadow:0 0 16px #c08bff44}.mini.SSR{border-color:var(--SSR);box-shadow:0 0 22px #ffc94d66}.mini.UR{border-color:var(--UR);box-shadow:0 0 26px #ff6fb577}
+.mini .sig{width:70px;height:70px}.mini .sig .core{font-size:24px}
+.mini .word{font-size:20px;font-weight:700}
+.mini small{display:block;font-size:12px;color:var(--soft)}
+@keyframes flip{to{opacity:1;transform:none}}
+/* codex */
+.codexstat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.codexstat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.codexstat b{display:block;font-family:'Rajdhani';font-size:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{flex:none;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.chip.on{background:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gcell{border-radius:14px;padding:8px 4px;background:var(--card);border:1.5px solid var(--line);text-align:center;font-size:13px}
+.gcell .sig{width:54px;height:54px}.gcell .sig .core{font-size:18px}
+.gcell .w{font-family:'Rajdhani';font-weight:700;font-size:15px;word-break:break-all}
+.gcell.R{border-color:#7fb2ff55}.gcell.SR{border-color:#c08bff77}.gcell.SSR{border-color:#ffc94d99}.gcell.UR{border-color:#ff6fb599}
+.gcell.unk{opacity:.35}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:50;background:#05060fcc;display:none;align-items:flex-end;justify-content:center;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.dlg.on{display:flex;animation:fade .3s}
+.dlgbox{width:100%;max-width:520px;background:linear-gradient(180deg,#1e2350,#141838);border:1px solid #7c5cff77;border-radius:20px;padding:16px;box-shadow:0 0 40px #7c5cff44}
+.speaker{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.speaker .face{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#30d5c8,#7c5cff)}
+.speaker b{font-size:16px}.speaker small{display:block;color:var(--soft);font-size:12px}
+.dlgtext{font-size:16px;min-height:72px;white-space:pre-line}
+.dlgnext{display:flex;justify-content:flex-end;color:var(--soft);font-size:13px;margin-top:6px;gap:4px;align-items:center}
+.modal{position:fixed;inset:0;z-index:45;background:#05060fdd;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex;animation:fade .25s}
+.modal .panel{width:100%;max-width:460px;max-height:85vh;overflow:auto}
+.result{text-align:center}
+.result .big{font-family:'Rajdhani';font-size:48px;font-weight:700;color:var(--gold)}
+.list{display:flex;flex-direction:column;gap:6px;margin:12px 0;text-align:left}
+.list div{display:flex;justify-content:space-between;gap:8px;background:#00000033;border-radius:10px;padding:8px 10px;font-size:14px}
+.set{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.tog{width:52px;height:30px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--soft);transition:.2s}
+.tog.on{background:var(--accent)}.tog.on::after{left:25px;background:#fff}
+.foot{text-align:center;color:var(--dim);font-size:12px;margin-top:24px}
+.title-screen{min-height:80vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.logo{font-size:44px;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,#fff,#c08bff 50%,#30d5c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-en{font-family:'Rajdhani';letter-spacing:6px;color:var(--soft);margin-bottom:28px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Title -->
+<section class="view" id="v-title">
+  <div class="title-screen">
+    <div class="sig" id="titleSig" style="width:160px;height:160px"></div>
+    <div class="logo">字靈召喚師</div>
+    <div class="logo-en">WORD SPIRIT SUMMONER</div>
+    <button class="btn pri" id="startBtn"><i class="ti ti-sparkles"></i>開始冒險</button>
+    <p class="sub" style="margin-top:14px">第 3 級試玩版．1,085 隻字靈等你收服</p>
+  </div>
+</section>
+
+<!-- Header (shown in main views) -->
+<div class="top" id="topbar" style="display:none">
+  <div class="avatar"><i class="ti ti-wand"></i></div>
+  <div>
+    <div class="t1" id="pTitle">見習召喚師</div>
+    <div class="t2"><span class="num" id="pLv">Lv.1</span> · <span id="pXp">0</span> XP</div>
+    <div class="xpbar"><i id="pXpBar"></i></div>
+  </div>
+  <div class="spacer"></div>
+  <span class="pill"><i class="ti ti-flame" style="color:#ff9d3c"></i><span class="num" id="pStreak">0</span></span>
+  <span class="pill"><i class="ti ti-ticket" style="color:var(--gold)"></i><span class="num" id="pTix">0</span></span>
+</div>
+
+<!-- Map -->
+<section class="view" id="v-map">
+  <div class="quick">
+    <button class="qcard gold" id="qSummon"><i class="ti ti-sparkles" style="color:var(--gold)"></i><b>每日召喚</b><span id="qSummonSub">免費召喚 5 隻字靈</span></button>
+    <button class="qcard hot" id="qHunt"><i class="ti ti-run" style="color:var(--bad)"></i><b>追捕逃脫字靈</b><span id="qHuntSub">0 隻在逃</span></button>
+  </div>
+  <div class="areahead">
+    <button class="pill" id="areaPrev" aria-label="上一區"><i class="ti ti-chevron-left"></i></button>
+    <div style="flex:1;text-align:center"><div class="nm" id="areaName"></div><div class="ct" id="areaCt"></div></div>
+    <button class="pill" id="areaNext" aria-label="下一區"><i class="ti ti-chevron-right"></i></button>
+  </div>
+  <div class="map" id="map"></div>
+</section>
+
+<!-- Encounter -->
+<section class="view" id="v-enc">
+  <div class="hud">
+    <button class="pill" id="encQuit" aria-label="離開"><i class="ti ti-x"></i></button>
+    <div class="prog"><i id="encProg"></i></div>
+    <span class="num" id="encCt" style="min-width:48px;text-align:right">1/12</span>
+  </div>
+  <p class="sub" style="text-align:center;margin:0 0 10px">遭遇階段：先認識這些字靈，等一下要跟牠們訂契約</p>
+  <div id="encCard"></div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn sec" id="encSkip">直接試煉</button>
+    <button class="btn pri" id="encNext">記住了<i class="ti ti-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- Battle -->
+<section class="view" id="v-bat">
+  <div class="hud">
+    <button class="pill" id="batQuit" aria-label="離開"><i class="ti ti-x"></i></button>
+    <div class="prog"><i id="batProg"></i></div>
+    <span class="hearts" id="batHearts"></span>
+    <span class="combo" id="batCombo"></span>
+  </div>
+  <div class="bossbar" id="bossbar" style="display:none">
+    <div class="nm"><b id="bossName">守門獸</b><span class="num" id="bossHpTxt"></span></div>
+    <div class="hp"><i id="bossHp"></i></div>
+  </div>
+  <div class="qbox" id="qbox"></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn pri" id="fbNext" style="display:none;margin-top:12px">下一題<i class="ti ti-arrow-right"></i></button>
+</section>
+
+<!-- Summon -->
+<section class="view" id="v-sum">
+  <div class="gacha" id="gacha"></div>
+</section>
+
+<!-- Codex -->
+<section class="view" id="v-codex">
+  <h2>字靈圖鑑</h2>
+  <p class="sub">答對一次即收服；之後在召喚、Boss、追捕中再答對可升階（最高 ★★★）</p>
+  <div class="codexstat" id="codexStat"></div>
+  <div class="chips" id="codexChips"></div>
+  <div class="grid" id="codexGrid"></div>
+  <button class="btn sec" id="codexMore" style="margin-top:12px">顯示更多</button>
+</section>
+
+<!-- Profile -->
+<section class="view" id="v-me">
+  <h2>召喚師檔案</h2>
+  <div class="panel" style="margin-bottom:12px">
+    <div class="list" id="meStats" style="margin:0"></div>
+  </div>
+  <div class="panel">
+    <div class="set"><span>音效</span><button class="tog" id="tSound" aria-label="音效"></button></div>
+    <div class="set"><span>震動回饋</span><button class="tog" id="tVib" aria-label="震動"></button></div>
+    <div class="set"><span>自動唸出單字</span><button class="tog" id="tSpeak" aria-label="自動發音"></button></div>
+    <div class="set" style="border:0"><span>重看開場劇情</span><button class="pill" id="replayIntro">播放</button></div>
+  </div>
+  <button class="btn sec" id="resetBtn" style="margin-top:12px;color:var(--bad)"><i class="ti ti-trash"></i>重置所有進度</button>
+  <p class="foot">Gina教室的AI奇蹟<br>鳳新高中英文科李姬慧老師 X AI 彙整製作<br>單字與中文釋義依大考中心字彙表</p>
+</section>
+
+</div>
+
+<nav class="tabs" id="tabs" style="display:none">
+  <button data-v="map" class="on"><i class="ti ti-map-2"></i>冒險</button>
+  <button data-v="sum"><i class="ti ti-sparkles"></i>召喚</button>
+  <button data-v="codex"><i class="ti ti-book-2"></i>圖鑑</button>
+  <button data-v="me"><i class="ti ti-user-circle"></i>召喚師</button>
+</nav>
+
+<div class="dlg" id="dlg"><div class="dlgbox" id="dlgbox">
+  <div class="speaker"><div class="face" id="dlgFace"><i class="ti ti-feather"></i></div><div><b id="dlgName">莉亞</b><small id="dlgRole">字靈引導者</small></div></div>
+  <div class="dlgtext" id="dlgText"></div>
+  <div class="dlgnext">點一下繼續<i class="ti ti-chevron-right"></i></div>
+</div></div>
+<div class="modal" id="modal"><div class="panel" id="modalBody"></div></div>
+<div class="flash" id="flash"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('spirit:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('spirit:'+k,JSON.stringify(v))}catch(e){}}};
+const LEVEL=3, STAGE_SIZE=12, AREA_STAGES=10;
+const AREAS=['晨霧森林','迴音峽谷','星砂海岸','霓虹市集','雷鳴高原','月影神殿','鏡湖遺跡','風暴塔','永夜書庫','起源之門'];
+const BOSSES=['迷霧巨狼 Fogfang','回聲石像 Echolith','沙暴海蛇 Dunewyrm','故障機械獸 Glitchbeast','雷角獸 Thunderhorn','影之祭司 Umbra','鏡像騎士 Mirrorknight','颶風鷲 Galewing','禁書守衛 Inkwarden','靜默之王 Lord Silence'];
+const ELEM={n:{nm:'岩',ic:'ti-mountain',c:'#d9a26b'},v:{nm:'炎',ic:'ti-flame',c:'#ff7a59'},adj:{nm:'水',ic:'ti-droplet',c:'#5cc8ff'},adv:{nm:'風',ic:'ti-wind',c:'#7ee0b5'},x:{nm:'光',ic:'ti-sun',c:'#ffd76a'}};
+const ELEM_HINT={n:'名詞',v:'動詞',adj:'形容詞',adv:'副詞',x:'其他詞性'};
+const RCOL={R:'#7fb2ff',SR:'#c08bff',SSR:'#ffc94d',UR:'#ff6fb5'};
+const TITLES=['見習召喚師','初階召喚師','契約師','靈語者','字靈獵人','高階召喚師','秘紋大師','傳說召喚師'];
+
+let S=store.get('state',null)||{xp:0,stage:0,stars:{},w:{},tix:0,lastSummon:'',streak:0,lastDay:'',introSeen:false};
+let O=store.get('opts',{sound:true,vib:true,speak:false});
+const save=()=>store.set('state',S);
+let WORDS=[],ORDER=[],BYW={},POOL={};
+
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const POSRE=/^((?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|aux|int|art|pl)\.)+)/;
+function prep(x){
+  const m=x.m.trim();const p=(m.match(POSRE)||['',''])[1];
+  let g='x';if(/^n\./.test(p))g='n';else if(/^v[ti]?\./.test(p))g='v';else if(/^adj\./.test(p))g='adj';else if(/^adv\./.test(p))g='adv';
+  let mean=m.replace(/(?:^|\s)(?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|aux|int|art|pl)\.)+/g,' ').replace(/\s+/g,' ').trim();
+  let short=mean.split(/[；;]/).slice(0,2).join('；');if(short.length>18)short=short.slice(0,18)+'…';
+  const h=hash(x.w);const r=h%100;const rar=r<68?'R':r<91?'SR':r<99?'SSR':'UR';
+  const base=x.w.split('/')[0].replace(/\(.*?\)/g,'').trim();
+  return Object.assign({},x,{pos:p,g,mean,short,h,rar,base});
+}
+function blankOf(c){
+  if(!/^[A-Za-z][A-Za-z-]*$/.test(c.base))return null;
+  const re=new RegExp('\\b('+c.base.replace(/[-]/g,'\\-')+')\\b','i');const m=c.e.match(re);
+  if(!m)return null;return{pre:c.e.slice(0,m.index),post:c.e.slice(m.index+m[0].length),ans:m[0]};
+}
+function hl(c){
+  const p=document.createElement('div');p.className='ex en';p.style.fontSize='16px';
+  const st=c.base.length<=4?c.base:c.base.replace(/(e|y|ed|ing|es|s)$/,'');
+  try{const m=c.e.match(new RegExp('\\b('+st.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*)','i'));
+    if(m){p.append(c.e.slice(0,m.index));const k=document.createElement('mark');k.textContent=m[0];p.append(k,c.e.slice(m.index+m[0].length));return p}}catch(e){}
+  p.textContent=c.e;return p;
+}
+function sigil(c,size){
+  const col=RCOL[c.rar],el=ELEM[c.g],r=rng(c.h);
+  const sides=3+(c.h%5),dots=4+((c.h>>4)%6),rot=Math.floor(r()*360);
+  let poly='';for(let i=0;i<sides;i++){const a=(i/sides)*Math.PI*2+rot;poly+=(50+34*Math.cos(a)).toFixed(1)+','+(50+34*Math.sin(a)).toFixed(1)+' '}
+  let poly2='';for(let i=0;i<sides;i++){const a=(i/sides)*Math.PI*2+rot+Math.PI/sides;poly2+=(50+24*Math.cos(a)).toFixed(1)+','+(50+24*Math.sin(a)).toFixed(1)+' '}
+  let d='';for(let i=0;i<dots;i++){const a=(i/dots)*Math.PI*2;d+=`<circle cx="${(50+44*Math.cos(a)).toFixed(1)}" cy="${(50+44*Math.sin(a)).toFixed(1)}" r="${c.rar==='R'?2:3}" fill="${col}"/>`}
+  const glow=c.rar==='R'?'':`<circle cx="50" cy="50" r="30" fill="${col}" opacity=".14"/>`;
+  return `<div class="sig" style="${size?`width:${size}px;height:${size}px`:''}"><svg viewBox="0 0 100 100">${glow}<g class="rot"><circle cx="50" cy="50" r="44" fill="none" stroke="${col}" stroke-opacity=".5" stroke-dasharray="3 5"/>${d}<polygon points="${poly}" fill="none" stroke="${col}" stroke-width="1.6"/></g><polygon points="${poly2}" fill="${el.c}" fill-opacity=".12" stroke="${el.c}" stroke-opacity=".7"/></svg><div class="core" style="color:${el.c}"><i class="ti ${el.ic}"></i></div></div>`;
+}
+function stageWords(i){return ORDER.slice(i*STAGE_SIZE,(i+1)*STAGE_SIZE)}
+const NSTAGE=()=>Math.ceil(ORDER.length/STAGE_SIZE);
+function isBoss(i){return (i+1)%5===0}
+function ws(w){return S.w[w]||(S.w[w]={lv:0,seen:0,esc:0})}
+
+/* ---------- audio / haptics ---------- */
+let AC=null;
+function tone(f,d=.12,type='sine',v=.08,delay=0){if(!O.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+delay;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={ok(){tone(660,.1,'triangle');tone(990,.14,'triangle',.07,.08)},ng(){tone(180,.22,'sawtooth',.06)},tap(){tone(520,.05,'sine',.04)},
+  win(){[523,659,784,1046].forEach((f,i)=>tone(f,.18,'triangle',.07,i*.11))},rare(){[784,988,1175,1568,1976].forEach((f,i)=>tone(f,.2,'sine',.07,i*.09))},hit(){tone(120,.15,'square',.06);tone(90,.2,'sine',.08,.05)}};
+function vib(p){if(O.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function flash(k){const f=$('#flash');f.className='flash';void f.offsetWidth;f.className='flash '+k}
+function pop(t,col){const d=document.createElement('div');d.className='pop';d.textContent=t;if(col)d.style.color=col;document.body.append(d);setTimeout(()=>d.remove(),850)}
+
+/* ---------- dialog ---------- */
+function dialog(lines,done){
+  let i=0,timer=null,full=false;const box=$('#dlg');box.classList.add('on');
+  const show=()=>{const L=lines[i];$('#dlgName').textContent=L.n||'莉亞';$('#dlgRole').textContent=L.r||'字靈引導者';
+    $('#dlgFace').innerHTML=`<i class="ti ${L.ic||'ti-feather'}"></i>`;$('#dlgFace').style.background=L.bg||'';
+    const t=L.t;let k=0;full=false;$('#dlgText').textContent='';clearInterval(timer);
+    timer=setInterval(()=>{k++;$('#dlgText').textContent=t.slice(0,k);if(k>=t.length){clearInterval(timer);full=true}},22)};
+  box.onclick=()=>{sfx.tap();if(!full){clearInterval(timer);$('#dlgText').textContent=lines[i].t;full=true;return}
+    i++;if(i>=lines.length){box.classList.remove('on');box.onclick=null;done&&done();return}show()};
+  show();
+}
+const BOSSFACE={ic:'ti-skull',bg:'linear-gradient(135deg,#ff5d73,#5a1030)'};
+const INTRO=[
+ {t:'……收得到嗎？太好了，終於連上你的手機了。'},
+ {t:'我是莉亞，住在「字靈界」的引導者。這裡的每一個英文單字，都是一隻有生命的字靈。'},
+ {t:'最近，一股叫「靜默」的力量開始吞噬字靈。被遺忘的單字會失去形體，在世界裡流浪。'},
+ {t:'而你——一個每天背單字的高中生——剛好擁有「召喚師」的天賦。只要理解一個字靈的意思、搭配和用法，就能和牠訂下契約。'},
+ {t:'字靈有四種稀有度：R、SR、SSR，還有傳說中的 UR。屬性則由詞性決定：名詞是岩、動詞是炎、形容詞是水、副詞是風。'},
+ {t:'答錯的字靈會逃走，記得去「追捕」。每天還有一次免費召喚。準備好了嗎？我們從晨霧森林出發！'}
+];
+
+/* ---------- views ---------- */
+let cur='map';
+function go(v){cur=v;document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
+  const main=['map','sum','codex','me'].includes(v);$('#tabs').style.display=main?'flex':'none';$('#topbar').style.display=(main)?'flex':'none';
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='map')renderMap();if(v==='sum')renderSummon();if(v==='codex')renderCodex(true);if(v==='me')renderMe();
+  window.scrollTo(0,0);renderTop();}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.v)});
+
+function lvOf(xp){return Math.floor(Math.sqrt(xp/60))+1}
+function renderTop(){const lv=lvOf(S.xp);$('#pLv').textContent='Lv.'+lv;$('#pXp').textContent=S.xp;
+  const a=60*(lv-1)**2,b=60*lv**2;$('#pXpBar').style.width=Math.min(100,(S.xp-a)/(b-a)*100)+'%';
+  $('#pTitle').textContent=TITLES[Math.min(TITLES.length-1,Math.floor((lv-1)/3))];$('#pStreak').textContent=S.streak;$('#pTix').textContent=S.tix+(canFree()?1:0)}
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function touchDay(){const t=today();if(S.lastDay===t)return;const y=new Date(Date.now()-864e5);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=t;save()}
+function canFree(){return S.lastSummon!==today()}
+function escaped(){return Object.keys(S.w).filter(w=>S.w[w].esc&&BYW[w])}
+
+/* map */
+let areaView=null;
+function renderMap(){
+  const n=NSTAGE(),areas=Math.ceil(n/AREA_STAGES);if(areaView==null)areaView=Math.min(areas-1,Math.floor(S.stage/AREA_STAGES));
+  const a=areaView;$('#areaName').textContent=AREAS[a%AREAS.length]+(a>=AREAS.length?' II':'');
+  const from=a*AREA_STAGES,to=Math.min(n,from+AREA_STAGES);const done=Object.keys(S.stars).filter(k=>k>=from&&k<to).length;
+  $('#areaCt').textContent=`區域 ${a+1}/${areas}　·　已通關 ${done}/${to-from}`;
+  $('#areaPrev').style.visibility=a>0?'visible':'hidden';$('#areaNext').style.visibility=a<areas-1?'visible':'hidden';
+  const m=$('#map');m.innerHTML='';
+  for(let i=from;i<to;i++){const boss=isBoss(i),st=S.stars[i]||0,open=i===S.stage,locked=i>S.stage;
+    const d=document.createElement('button');d.className='node'+(boss?' boss':'')+(st?' done':'')+(open?' open':'')+(locked?' locked':'');
+    const ic=boss?(st?'ti-skull':'ti-skull'):(st?'ti-check':open?'ti-sparkles':locked?'ti-lock':'ti-circle');
+    d.innerHTML=`<div class="ic"><i class="ti ${ic}"></i></div><div class="lb">${boss?'Boss：'+BOSSES[Math.floor(i/5)%BOSSES.length].split(' ')[0]:'第 '+(i+1)+' 關'}<small>${boss?'挑戰前 4 關的字靈':stageWords(i).length+' 隻字靈'}</small><span class="stars">${'★'.repeat(st)}${st?'☆'.repeat(3-st):''}</span></div>`;
+    d.onclick=()=>{if(locked){sfx.ng();vib(30);pop('尚未解鎖','#a3a8d6');return}sfx.tap();startStage(i)};m.append(d)}
+  const esc=escaped().length;$('#qHuntSub').textContent=esc?`${esc} 隻在逃，快去抓回來`:'目前沒有逃脫的字靈';
+  $('#qSummonSub').textContent=canFree()?'今日免費召喚 5 隻':S.tix?`召喚券 ×${S.tix}`:'明天再來（打 Boss 可得召喚券）';
+}
+$('#areaPrev').onclick=()=>{areaView--;renderMap()};$('#areaNext').onclick=()=>{areaView++;renderMap()};
+$('#qSummon').onclick=()=>go('sum');
+$('#qHunt').onclick=()=>{const e=escaped();if(!e.length){pop('沒有逃脫的字靈','#7ee0b5');return}runBattle({mode:'hunt',words:shuffle(e).slice(0,12).map(w=>BYW[w])})};
+
+/* stage */
+let encList=[],encI=0,pending=null;
+function startStage(i){
+  if(isBoss(i)){const prev=[];for(let k=i-4;k<i;k++)prev.push(...stageWords(k));
+    const bi=Math.floor(i/5)%BOSSES.length;
+    const go2=()=>runBattle({mode:'boss',stage:i,words:shuffle(prev).slice(0,15),boss:BOSSES[bi]});
+    if(!S['bossSeen'+bi]){S['bossSeen'+bi]=1;save();dialog([{t:'小心！前面的字靈氣息全被吸走了……是守門獸！'},{n:BOSSES[bi].split(' ')[0],r:'區域守門獸',...BOSSFACE,t:'吼——你這個小召喚師，記得剛剛那些字靈嗎？答錯三次，牠們就是我的了！'},{t:'Boss 戰規則：答對造成傷害，連續答對傷害加倍。你只有 3 顆心，撐住！'}],go2)}else go2();return}
+  encList=stageWords(i);encI=0;pending={mode:'stage',stage:i,words:encList};
+  if(i===0&&!S.firstStage){S.firstStage=1;save();dialog([{t:'這一關有 12 隻字靈。先在「遭遇」階段看清楚牠們的意思、搭配詞和例句。'},{t:'接著是「契約試煉」：每隻字靈都會考你一題。答對就收服，答錯牠會逃走，但會在試煉最後再出現一次。'},{t:'小提示：顏色和屬性圖示告訴你詞性喔。'}],()=>{go('enc');renderEnc()})}
+  else{go('enc');renderEnc()}
+}
+function cardHTML(c){
+  const el=ELEM[c.g];
+  return `<div class="scard ${c.rar}"><button class="spk" id="spkBtn" aria-label="發音"><i class="ti ti-volume"></i></button>
+  ${sigil(c)}<div style="margin-top:6px"><span class="rar ${c.rar}">${c.rar}</span> <span class="elem"><i class="ti ${el.ic}" style="color:${el.c}"></i>${el.nm}屬性・${ELEM_HINT[c.g]}</span></div>
+  <div class="word">${esc(c.w)}</div><div class="mean"><span style="color:var(--soft);font-size:13px">${esc(c.pos)}</span> ${esc(c.mean)}</div>
+  ${c.c?`<div class="box"><div class="h">搭配詞／用法</div>${esc(c.c).replace(/；/g,'<br>')}</div>`:''}
+  <div class="box" id="exBox"><div class="h">例句</div></div></div>`;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function renderEnc(){
+  const c=encList[encI];$('#encCard').innerHTML=cardHTML(c);if(c.e)$('#exBox').append(hl(c));
+  $('#spkBtn').onclick=()=>speak(c.base);if(O.speak)speak(c.base);
+  $('#encCt').textContent=(encI+1)+'/'+encList.length;$('#encProg').style.width=((encI+1)/encList.length*100)+'%';
+  const st=ws(c.w);st.seen=1;
+}
+$('#encNext').onclick=()=>{sfx.tap();encI++;if(encI>=encList.length){save();runBattle(pending)}else renderEnc()};
+$('#encSkip').onclick=()=>{save();runBattle(pending)};
+$('#encQuit').onclick=()=>{save();go('map')};
+
+/* battle */
+let B=null;
+function makeQ(c,pool){
+  const bl=blankOf(c);const types=['mean','rev'];if(bl)types.push('cloze','cloze');
+  const t=types[Math.floor(Math.random()*types.length)];
+  const same=(pool[c.g]||[]).filter(x=>x.w!==c.w&&x.short!==c.short);
+  const dist=shuffle(same).slice(0,3);while(dist.length<3){const x=WORDS[Math.floor(Math.random()*WORDS.length)];if(x.w!==c.w&&!dist.includes(x))dist.push(x)}
+  const opts=shuffle([c,...dist]);
+  if(t==='mean')return{c,t,opts,label:'這隻字靈的意思是？',ic:'ti-eye'};
+  if(t==='rev')return{c,t,opts,label:'哪一隻字靈代表這個意思？',ic:'ti-search'};
+  return{c,t,opts,bl,label:'學測詞彙題：選出最適合填入空格的字',ic:'ti-pencil'};
+}
+function runBattle(cfg){
+  const words=cfg.words;const pool=POOL;
+  B={cfg,queue:words.map(c=>makeQ(c,pool)),i:0,total:words.length,right:0,wrong:0,combo:0,maxCombo:0,hearts:3,missed:new Set(),retry:new Set(),gain:[],xp:0,
+     bossHp:cfg.mode==='boss'?words.length*10:0,bossMax:words.length*10};
+  $('#bossbar').style.display=cfg.mode==='boss'?'block':'none';
+  if(cfg.mode==='boss')$('#bossName').textContent=cfg.boss;
+  go('bat');renderQ();
+}
+function renderHud(){
+  const done=Math.min(B.i,B.queue.length);$('#batProg').style.width=(done/B.queue.length*100)+'%';
+  $('#batHearts').textContent=B.cfg.mode==='boss'?'♥'.repeat(B.hearts)+'♡'.repeat(3-B.hearts):'';
+  $('#batCombo').textContent=B.combo>=2?B.combo+' COMBO':'';
+  if(B.cfg.mode==='boss'){$('#bossHp').style.width=(B.bossHp/B.bossMax*100)+'%';$('#bossHpTxt').textContent=B.bossHp+' / '+B.bossMax}
+}
+function renderQ(){
+  renderHud();const q=B.queue[B.i];const c=q.c;$('#fb').classList.remove('on');$('#fbNext').style.display='none';
+  let h=`<div class="qtype"><i class="ti ${q.ic}"></i>${q.label}${B.retry.has(c.w)?'<span style="color:var(--bad);margin-left:6px">（逃走的字靈回來了）</span>':''}</div>`;
+  if(q.t==='mean')h+=`<div class="qtext en word">${esc(c.w)}</div><div style="color:var(--soft);font-size:13px"><i class="ti ${ELEM[c.g].ic}" style="color:${ELEM[c.g].c}"></i> ${ELEM_HINT[c.g]}</div>`;
+  else if(q.t==='rev')h+=`<div class="qtext">${esc(c.mean.length>40?c.mean.slice(0,40)+'…':c.mean)}</div><div style="color:var(--soft);font-size:13px">${esc(c.pos)}</div>`;
+  else h+=`<div class="qsent en">${esc(q.bl.pre)}<span class="blank"></span>${esc(q.bl.post)}</div>`;
+  $('#qbox').innerHTML=h;
+  const box=$('#opts');box.innerHTML='';
+  q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(q.t==='mean'?'':' enopt');
+    b.textContent=q.t==='mean'?o.short:(q.t==='cloze'?o.base:o.w);b.onclick=()=>answer(q,o,b);box.append(b)});
+}
+function answer(q,o,btn){
+  if(B.locked)return;B.locked=true;const ok=o.w===q.c.w;const c=q.c;const st=ws(c.w);
+  [...$('#opts').children].forEach((b,k)=>{if(q.opts[k].w===c.w)b.classList.add('right')});
+  if(ok){B.right++;B.combo++;B.maxCombo=Math.max(B.maxCombo,B.combo);sfx.ok();flash('g');vib(15);
+    const before=st.lv;const cap=B.cfg.mode==='stage'?1:(st.lv>=1?Math.min(3,st.lv+1):1);
+    if(!B.missed.has(c.w)||B.cfg.mode==='stage'){st.lv=Math.max(st.lv,cap)}st.esc=0;
+    if(st.lv>before)B.gain.push(c.w);
+    const g=10+Math.min(B.combo,10)*2;B.xp+=g;
+    if(B.cfg.mode==='boss'){const dmg=10*(B.combo>=3?2:1);B.bossHp=Math.max(0,B.bossHp-dmg);sfx.hit();pop((B.combo>=3?'CRITICAL ':'')+'-'+dmg,B.combo>=3?'#ffc94d':'#fff')}
+    else if(B.combo>=3)pop(B.combo+' COMBO');
+  }else{B.wrong++;B.combo=0;btn.classList.add('wrong');sfx.ng();flash('b');vib([40,40,40]);st.esc=1;B.missed.add(c.w);
+    if(B.cfg.mode==='boss'){B.hearts--;pop('-1 ♥','#ff5d73')}
+    else if(!B.retry.has(c.w)){B.retry.add(c.w);B.queue.push(makeQ(c,POOL))}
+  }
+  renderHud();
+  const fb=$('#fb');fb.innerHTML=`<div class="${ok?'ok':'ng'}">${ok?'契約成立！':'字靈逃走了……'}</div><div style="margin:4px 0"><b class="word" style="font-size:18px">${esc(c.w)}</b> <span style="color:var(--soft)">${esc(c.pos)}</span> ${esc(c.mean)}</div>${c.c?`<div style="color:var(--soft);font-size:13px">${esc(c.c)}</div>`:''}`;
+  if(c.e){fb.append(hl(c))}fb.classList.add('on');
+  const end=(B.cfg.mode==='boss'&&(B.hearts<=0||B.bossHp<=0));
+  const next=()=>{B.locked=false;B.i++;if(end||B.i>=B.queue.length)finish();else renderQ()};
+  if(ok&&!end){setTimeout(()=>{if(B&&B.locked)next()},1400);$('#fbNext').style.display='flex';$('#fbNext').onclick=next}
+  else{$('#fbNext').style.display='flex';$('#fbNext').onclick=next}
+}
+function finish(){
+  const cfg=B.cfg;let stars=0,win=true,extra='';
+  const acc=B.right/Math.max(1,B.right+B.wrong);
+  if(cfg.mode==='boss'){win=B.bossHp<=0||(B.hearts>0);stars=win?(B.hearts===3?3:B.hearts===2?2:1):0}
+  else stars=acc>=.95?3:acc>=.8?2:1;
+  if(cfg.mode!=='hunt'&&win){const k=cfg.stage;S.stars[k]=Math.max(S.stars[k]||0,stars);if(k===S.stage)S.stage++}
+  if(cfg.mode==='boss'&&win){S.tix++;extra='<div style="color:var(--gold);margin-top:6px"><i class="ti ti-ticket"></i> 獲得召喚券 ×1</div>'}
+  S.xp+=B.xp+(win?30:0);touchDay();save();
+  const lost=[...B.missed].filter(w=>S.w[w]&&S.w[w].esc);
+  const title=cfg.mode==='boss'?(win?'討伐成功！':'被擊退了……'):cfg.mode==='hunt'?'追捕結束':cfg.mode==='summon'?'召喚契約完成':'關卡完成！';
+  (win?sfx.win:sfx.ng)();
+  $('#modalBody').innerHTML=`<div class="result"><div style="font-size:15px;color:var(--soft)">${title}</div>
+   <div class="big">${'★'.repeat(stars)}<span style="color:#ffffff22">${'★'.repeat(Math.max(0,3-stars))}</span></div>
+   <div class="row" style="justify-content:center;gap:16px;margin:4px 0 8px"><span class="pill">正確率 <b class="num">${Math.round(acc*100)}%</b></span><span class="pill">最高 <b class="num">${B.maxCombo}</b> COMBO</span></div>
+   <div class="pill" style="color:var(--accent2)">+${B.xp+(win?30:0)} XP</div>${extra}
+   ${B.gain.length?`<div style="margin-top:12px;font-size:14px">新收服／升階 ${B.gain.length} 隻字靈</div><div class="reveal" style="margin-top:8px">${B.gain.slice(0,6).map((w,k)=>{const c=BYW[w];return `<div class="mini ${c.rar}" style="animation-delay:${k*.12}s">${sigil(c)}<div class="word">${esc(c.w)}</div><small>${c.rar} ${'★'.repeat(S.w[w].lv)}</small></div>`}).join('')}</div>`:''}
+   ${lost.length?`<div class="list"><div style="color:var(--bad)"><span>逃走的字靈</span><span>${lost.length}</span></div>${lost.slice(0,5).map(w=>`<div><b class="word">${esc(w)}</b><span>${esc(BYW[w].short)}</span></div>`).join('')}</div>`:''}
+   <div class="row" style="margin-top:14px">${!win&&cfg.mode==='boss'?`<button class="btn sec" id="rRetry">再挑戰</button>`:''}<button class="btn pri" id="rOk">回到地圖</button></div></div>`;
+  $('#modal').classList.add('on');
+  $('#rOk').onclick=()=>{$('#modal').classList.remove('on');
+    const k=cfg.stage;const firstBossWin=cfg.mode==='boss'&&win&&!S['bossDone'+k];
+    if(firstBossWin){S['bossDone'+k]=1;save()}
+    if(cfg.mode!=='hunt'&&win&&(k+1)%AREA_STAGES===0&&!S['areaDone'+k]){S['areaDone'+k]=1;save();areaView=null;
+      dialog([{t:`${AREAS[Math.floor(k/AREA_STAGES)%AREAS.length]}的靜默之霧散了！你感覺到了嗎？這裡的字靈都在發光。`},{t:'下一個區域的字靈更狡猾。記得常去「追捕」把逃走的抓回來，牠們被抓回來時會升階喔。'}],()=>go('map'))}
+    else go('map')};
+  const rr=$('#rRetry');if(rr)rr.onclick=()=>{$('#modal').classList.remove('on');startStage(cfg.stage)};
+  B=null;
+}
+$('#batQuit').onclick=()=>{if(confirmQuit())go('map')};
+function confirmQuit(){return true}
+
+/* summon */
+function renderSummon(){
+  const g=$('#gacha');const have=canFree()||S.tix>0;
+  g.innerHTML=`<h2>字靈召喚</h2><p class="sub">從還沒遇見的字靈裡隨機召喚 5 隻，召喚後要完成契約試煉才算收服</p>
+  <div class="orb" id="orb"></div>
+  <div style="display:flex;gap:6px;justify-content:center;margin-bottom:14px"><span class="rar R">R 68%</span><span class="rar SR">SR 23%</span><span class="rar SSR">SSR 8%</span><span class="rar UR">UR 1%</span></div>
+  <button class="btn gold" id="doSummon" style="max-width:320px">${canFree()?'<i class="ti ti-sparkles"></i>免費召喚 ×5':S.tix?'<i class="ti ti-ticket"></i>使用召喚券召喚 ×5':'今日已召喚'}</button>
+  <p class="sub" style="margin-top:10px">${have?'':'打倒 Boss 可以獲得召喚券'}</p>`;
+  $('#doSummon').onclick=()=>{if(!have){sfx.ng();return}doSummon()};
+}
+function doSummon(){
+  if(canFree())S.lastSummon=today();else S.tix--;save();renderTop();
+  const fresh=WORDS.filter(c=>!S.w[c.w]||!S.w[c.w].seen);const pick=shuffle(fresh.length>=5?fresh:WORDS).slice(0,5);
+  const orb=$('#orb');orb.classList.add('charge');sfx.rare();vib([20,40,60]);
+  setTimeout(()=>{const best=pick.reduce((a,c)=>['R','SR','SSR','UR'].indexOf(c.rar)>a?['R','SR','SSR','UR'].indexOf(c.rar):a,0);
+    $('#gacha').innerHTML=`<h2>${['召喚成功','出現了 SR！','SSR 降臨！','UR 傳說字靈！'][best]}</h2><p class="sub">點選字靈查看，接著進行契約試煉</p><div class="reveal" id="rv"></div><button class="btn pri" id="sumGo" style="margin-top:16px"><i class="ti ti-writing-sign"></i>開始契約試煉</button>`;
+    if(best>=2){pop(best===3?'UR!!':'SSR!',RCOL[best===3?'UR':'SSR']);sfx.rare()}
+    pick.forEach((c,k)=>{ws(c.w).seen=1;const d=document.createElement('button');d.className='mini '+c.rar;d.style.animationDelay=(k*.18)+'s';
+      d.innerHTML=`${sigil(c)}<div class="word">${esc(c.w)}</div><small><span class="rar ${c.rar}">${c.rar}</span> ${esc(c.short)}</small>`;d.onclick=()=>showCard(c);$('#rv').append(d)});
+    save();$('#sumGo').onclick=()=>runBattle({mode:'summon',words:pick});
+  },900);
+}
+function showCard(c){$('#modalBody').innerHTML=cardHTML(c)+'<button class="btn sec" id="mClose" style="margin-top:12px">關閉</button>';
+  if(c.e)$('#modalBody #exBox').append(hl(c));$('#modal').classList.add('on');$('#spkBtn').onclick=()=>speak(c.base);$('#mClose').onclick=()=>$('#modal').classList.remove('on')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+
+/* codex */
+let cxF='all',cxN=60;
+function renderCodex(reset){
+  if(reset)cxN=60;const caps=WORDS.filter(c=>S.w[c.w]&&S.w[c.w].lv>0);
+  const cnt=r=>caps.filter(c=>c.rar===r).length,tot=r=>WORDS.filter(c=>c.rar===r).length;
+  $('#codexStat').innerHTML=['R','SR','SSR','UR'].map(r=>`<div><span class="rar ${r}">${r}</span><b class="num">${cnt(r)}</b><small style="color:var(--dim);font-size:11px">/ ${tot(r)}</small></div>`).join('');
+  const F=[['all',`全部 ${caps.length}/${WORDS.length}`],['UR','UR'],['SSR','SSR'],['SR','SR'],['R','R'],['n','岩・名詞'],['v','炎・動詞'],['adj','水・形容詞'],['adv','風・副詞'],['esc','逃脫中']];
+  $('#codexChips').innerHTML='';F.forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(cxF===k?' on':'');b.textContent=l;b.onclick=()=>{cxF=k;renderCodex(true)};$('#codexChips').append(b)});
+  let list=WORDS.filter(c=>S.w[c.w]&&(S.w[c.w].lv>0||S.w[c.w].esc));
+  if(['R','SR','SSR','UR'].includes(cxF))list=list.filter(c=>c.rar===cxF);else if(cxF==='esc')list=list.filter(c=>S.w[c.w].esc);else if(cxF!=='all')list=list.filter(c=>c.g===cxF);
+  list.sort((a,b)=>['UR','SSR','SR','R'].indexOf(a.rar)-['UR','SSR','SR','R'].indexOf(b.rar)||a.w.localeCompare(b.w));
+  const g=$('#codexGrid');g.innerHTML=list.length?'':'<p class="sub" style="grid-column:1/-1;text-align:center;padding:30px 0">還沒有字靈，去冒險地圖第 1 關收服第一批吧！</p>';
+  list.slice(0,cxN).forEach(c=>{const st=S.w[c.w];const d=document.createElement('button');d.className='gcell '+c.rar+(st.lv?'':' unk');
+    d.innerHTML=`${sigil(c)}<div class="w">${esc(c.w)}</div><div class="stars">${st.lv?'★'.repeat(st.lv):'<span style="color:var(--bad)">逃脫</span>'}</div>`;d.onclick=()=>showCard(c);g.append(d)});
+  $('#codexMore').style.display=list.length>cxN?'flex':'none';
+}
+$('#codexMore').onclick=()=>{cxN+=60;renderCodex(false)};
+
+/* me */
+function renderMe(){
+  const caps=Object.values(S.w).filter(x=>x.lv>0).length,three=Object.values(S.w).filter(x=>x.lv>=3).length;
+  $('#meStats').innerHTML=[['稱號',$('#pTitle').textContent],['等級','Lv.'+lvOf(S.xp)+'（'+S.xp+' XP）'],['已收服字靈',caps+' / '+WORDS.length],['★★★ 完全契約',three],['通關進度','第 '+S.stage+' / '+NSTAGE()+' 關'],['連續登入',S.streak+' 天'],['逃脫中',escaped().length+' 隻']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  const t=(id,k)=>{const el=$(id);el.classList.toggle('on',!!O[k]);el.onclick=()=>{O[k]=!O[k];store.set('opts',O);el.classList.toggle('on',O[k]);sfx.tap()}};
+  t('#tSound','sound');t('#tVib','vib');t('#tSpeak','speak');
+}
+$('#replayIntro').onclick=()=>dialog(INTRO);
+$('#resetBtn').onclick=()=>{$('#modalBody').innerHTML=`<p style="margin-top:0">確定要清除所有字靈與進度嗎？這個動作無法復原。</p><div class="row"><button class="btn sec" id="rNo">取消</button><button class="btn pri" id="rYes" style="background:var(--bad)">清除</button></div>`;
+  $('#modal').classList.add('on');$('#rNo').onclick=()=>$('#modal').classList.remove('on');
+  $('#rYes').onclick=()=>{S={xp:0,stage:0,stars:{},w:{},tix:0,lastSummon:'',streak:0,lastDay:'',introSeen:false};save();$('#modal').classList.remove('on');areaView=null;go('map')}};
+
+/* boot */
+$('#startBtn').onclick=()=>{sfx.win();touchDay();if(!S.introSeen){S.introSeen=true;save();go('map');dialog(INTRO)}else go('map')};
+fetch('ceec-vocab-data.json').then(r=>r.json()).then(d=>{
+  WORDS=d.filter(x=>x.lv===LEVEL&&x.e).map(prep);WORDS.forEach(c=>{BYW[c.w]=c;(POOL[c.g]=POOL[c.g]||[]).push(c)});
+  ORDER=shuffle(WORDS,rng(20261215));
+  $('#titleSig').outerHTML=sigil(WORDS.find(c=>c.rar==='UR')||WORDS[0],160);
+  go('title');$('#topbar').style.display='none';
+}).catch(()=>{document.querySelector('.title-screen').innerHTML='<p>字靈資料載入失敗，請確認網路後重新整理。</p>';go('title')});
+})();
+</script>
+</body>
+</html>
