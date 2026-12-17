@@ -184,11 +184,12 @@ h2{font-family:'Noto Serif TC';font-size:21px;margin:6px 0 4px;font-weight:900}
     <div class="r"><i class="ti ti-cube" style="color:var(--stone)"></i><span id="rs">0</span></div>
     <div class="r"><i class="ti ti-coin" style="color:var(--goldc)"></i><span id="rg">0</span></div>
   </div>
-  <div class="agebar"><b id="ageName">部落時代</b><span id="ageSub">第 3 級</span><span style="flex:1"></span><i class="ti ti-users"></i><span id="pop">0</span> 村民<span style="margin-left:8px"><i class="ti ti-calendar-event"></i> <span id="streak">0</span></span></div>
+  <div class="agebar"><b id="ageName">部落時代</b><span id="ageSub">第 3 級</span><span style="flex:1"></span><i class="ti ti-users"></i><span id="pop">0</span> 村民<span style="margin-left:8px" title="本週學習天數"><i class="ti ti-calendar-event"></i> 本週 <span id="wkd">0</span>/5</span><span style="margin-left:6px" title="凍結券"><i class="ti ti-snowflake" style="color:#8fd3ff"></i><span id="frz">0</span></span></div>
 </div>
 
 <section class="view" id="v-map">
   <div class="quick">
+    <button class="qcard" id="qDue" style="grid-column:1/-1;border-color:#e8b64799;background:#33270f"><i class="ti ti-eye-check"></i><b>今日巡視（到期複習）</b><span id="qDueSub"></span></button>
     <button class="qcard" id="qTrade"><i class="ti ti-caravan"></i><b>商隊貿易</b><span id="qTradeSub"></span></button>
     <button class="qcard r2" id="qReclaim"><i class="ti ti-flag-exclamation"></i><b>收復失地</b><span id="qReclaimSub"></span></button>
   </div>
@@ -225,7 +226,7 @@ h2{font-family:'Noto Serif TC';font-size:21px;margin:6px 0 4px;font-weight:900}
 </section>
 
 <section class="view" id="v-people">
-  <h2>帝國名冊</h2><p class="sub">每學會一個字，就多一位村民。在貿易、收復失地、要塞戰中再答對，村民會晉升（村民 → 工匠 → 騎士）。</p>
+  <h2>帝國名冊</h2><p class="sub">每學會一個字，就多一位村民。每天巡視時答對到期的詞，村民會晉升（村民 → 工匠 → 騎士）；複習間隔會從 1 天拉長到 3、7、14、30 天。</p>
   <div class="statgrid" id="pStat"></div>
   <div class="chips" id="pChips"></div>
   <div class="people" id="people"></div>
@@ -276,7 +277,7 @@ const BLD=[
  {id:'quarry',nm:'採石場',ic:'ti-pick',age:1,cost:{w:200,f:100},fx:'形容詞答對 石材 +5'},
  {id:'mine',nm:'金礦場',ic:'ti-coins',age:1,cost:{w:200,f:150},fx:'副詞等答對 黃金 +5'},
  {id:'univ',nm:'大學',ic:'ti-school',age:2,cost:{s:300,g:200},fx:'收復失地資源加倍'},
- {id:'castle',nm:'城堡',ic:'ti-building-castle',age:2,cost:{s:500,g:200},fx:'要塞戰城牆 +1'},
+ {id:'castle',nm:'城堡',ic:'ti-building-castle',age:2,cost:{s:500,g:200},fx:'要塞戰黃金 +50'},
  {id:'wonder',nm:'奇觀',ic:'ti-building-monument',age:3,cost:{f:1000,w:1000,s:1000,g:1000},fx:'終章：讓文字永不消失'}];
 const BUFF={f:'farm',w:'lumber',s:'quarry',g:'mine'};
 const P={nar:{nar:1},elin:{n:'艾琳',r:'帝國顧問',ic:'ti-feather'},scout:{n:'斥候隊長',r:'前線',ic:'ti-binoculars'},foe:{n:'沉默帝國將軍',r:'敵軍',ic:'ti-skull'}};
@@ -286,15 +287,16 @@ const INTRO=[L('nar','很久以前，這片大陸上的人說著同一種語言�
  L('elin','每學會一個詞，就多一位村民為我們工作。名詞帶回木材、動詞帶回糧食、形容詞帶回石材，副詞和其他詞帶回黃金。'),
  L('elin','先派斥候去探索附近的土地，再到「城鎮」蓋農田和伐木場。學會 80 個詞、備齊資源，我們就能進入封建時代。'),
  L('elin','還有一件事：沉默帝國的要塞散布在各地。要攻打它們，得先蓋好兵營。')];
-const FORT=[L('scout','報告！前方發現沉默帝國的要塞！'),L('foe','你們學過的詞？我會一個一個奪回來。'),L('elin','要塞戰規則：答對一題，我軍推進一步，連續答對傷害加倍；答錯三次，城牆就會失守。')];
+const FORT=[L('scout','報告！前方發現沉默帝國的要塞！'),L('foe','你們學過的詞？我會一個一個奪回來。'),L('elin','要塞戰規則：答對一題，我軍推進一步，連續答對傷害加倍。答錯不會受罰，那個詞會再出現一次，直到我們攻下要塞。')];
 const AGEUP=[[L('elin','號角響起，族人們歡呼——封建時代來臨了！'),L('elin','新領土上的詞語更難（第 4 級）。現在可以建造採石場和金礦場了。')],
  [L('elin','城牆一夜之間高聳起來。王國時代！'),L('elin','學者們開始整理第 5 級的詞語。蓋一座大學和城堡，帝國會更強大。')],
  [L('elin','帝國時代！你的旗幟插滿了整片大陸。'),L('elin','最後一步：建造奇觀。只要奇觀立起來，文字就再也不會被奪走。')]];
 const ENDING=[L('nar','奇觀落成的那天，整片大陸重新說起了話。'),L('foe','……不可能，文字怎麼會回來……'),L('elin','族長，沉默帝國退兵了。您做到了。'),L('nar','——全劇終。感謝你守護了 4,298 個詞語。')];
 const TITLES=['部落族長','封建領主','國王','皇帝'];
 
-const fresh=()=>({res:{f:0,w:0,s:0,g:0},age:0,stage:{3:0,4:0,5:0,6:0},stars:{},w:{},bld:{},xp:0,lastTrade:'',trades:0,streak:0,lastDay:'',intro:false,flags:{}});
+const fresh=()=>({freeze:1,wk:0,wkDays:0,wkDone:false,lastDayN:0,res:{f:0,w:0,s:0,g:0},age:0,stage:{3:0,4:0,5:0,6:0},stars:{},w:{},bld:{},xp:0,lastTrade:'',trades:0,streak:0,lastDay:'',intro:false,flags:{}});
 let S=store.get('state',null)||fresh();
+if(S.freeze==null)S.freeze=1;Object.values(S.w).forEach(x=>{if(x.box==null){x.box=x.lv>=3?4:x.lv===2?2:(x.lv||0);x.due=0}});
 let O=store.get('opts',{sound:true,vib:true,speak:false});
 const save=()=>store.set('state',S);
 let ALL={},ORDER={},BYW={},POOL={};
@@ -345,9 +347,13 @@ function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove(
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='map')renderMap();if(v==='town')renderTown();if(v==='people')renderPeople(true);if(v==='me')renderMe();renderRes();window.scrollTo(0,0)}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.v)});
-function renderRes(){['f','w','s','g'].forEach(k=>$('#r'+k).textContent=S.res[k]);$('#ageName').textContent=AGES[S.age].nm;$('#ageSub').textContent='第 '+curLv()+' 級';$('#pop').textContent=pop_();$('#streak').textContent=S.streak}
+function renderRes(){['f','w','s','g'].forEach(k=>$('#r'+k).textContent=S.res[k]);$('#ageName').textContent=AGES[S.age].nm;$('#ageSub').textContent='第 '+curLv()+' 級';$('#pop').textContent=pop_();$('#wkd').textContent=Math.min(5,S.wk===dayNum()-((new Date().getDay()+6)%7)?S.wkDays:0);$('#frz').textContent=S.freeze||0}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-function touchDay(){const t=today();if(S.lastDay===t)return;const y=new Date(Date.now()-864e5);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=t;save()}
+function touchDay(){const t=today();if(S.lastDay===t)return;const n=dayNum(),gap=S.lastDayN?n-S.lastDayN:1;let msg='';
+  if(gap===1)S.streak++;else if(gap>1){const miss=gap-1;if((S.freeze||0)>=miss){S.freeze-=miss;S.streak++;msg='用掉 '+miss+' 張凍結券，連續天數保住了'}else S.streak=1}else S.streak=Math.max(1,S.streak);
+  const wk=n-((new Date().getDay()+6)%7);if(S.wk!==wk){S.wk=wk;S.wkDays=0;S.wkDone=false}S.wkDays++;
+  if(S.wkDays>=5&&!S.wkDone){S.wkDone=true;S.freeze=Math.min(2,(S.freeze||0)+1);msg='本週目標達成！獲得凍結券 ×1'}
+  S.lastDay=t;S.lastDayN=n;save();if(msg)setTimeout(()=>pop(msg,'#8fd3ff'),600)}
 const tradesLeft=()=>{if(S.lastTrade!==today())return has('market')?2:1;return Math.max(0,(has('market')?2:1)-S.trades)};
 
 /* map */
@@ -362,7 +368,7 @@ function renderMap(){if(mapAge==null||mapAge>S.age)mapAge=S.age;const a=mapAge,l
     d.innerHTML=`<i class="ti ${ic}"></i>${S.stars[lv+':'+i]?`<span class="st">${'★'.repeat(S.stars[lv+':'+i])}</span>`:''}`;d.setAttribute('aria-label',(f?'要塞 ':'領地 ')+(i+1));
     d.onclick=()=>{if(i>cur){sfx.ng();vib(30);pop('先佔領前面的土地','#c2b292');return}sfx.tap();startStage(lv,i)};land.append(d)}
   const tl=tradesLeft();$('#qTradeSub').textContent=tl?`今天還有 ${tl} 趟（5 個新字）`:'明天商隊再來';
-  const l=lost().length;$('#qReclaimSub').textContent=l?`${l} 個字被敵軍奪走`:'沒有失地'}
+  const l=lost().length;$('#qReclaimSub').textContent=l?`${l} 個字待收復`:'沒有失地';const dl=dueList().length;$('#qDueSub').textContent=dl?`${dl} 個詞今天該複習了．資源 ×1.5，含拼字題`:'今天的複習都完成了，明天再來'}
 $('#mPrev').onclick=()=>{mapAge--;renderMap()};$('#mNext').onclick=()=>{mapAge++;renderMap()};
 
 /* town */
@@ -377,7 +383,7 @@ function renderTown(){const a=S.age;let h='';
   else h=`<h3>帝國時代</h3><div style="font-size:14px">${has('wonder')?'奇觀已落成，你守護了所有詞語。':'建造奇觀，完成最後的使命。'}</div>`;
   $('#ageCard').innerHTML=h;const ab=$('#ageBtn');if(ab)ab.onclick=()=>{const rq=AGE_REQ[a],need=BLD.filter(b=>b.age===a);
     if(!(learned(AGES[a].lv)>=rq.learn&&need.every(b=>has(b.id))&&afford(rq.cost))){sfx.ng();pop('條件尚未達成','#c2b292');return}
-    const pool=ALL[AGES[a].lv].filter(c=>S.w[c.w]&&S.w[c.w].lv>0);runBattle({mode:'ageup',words:shuffle(pool).slice(0,15),walls:3})};
+    const pool=ALL[AGES[a].lv].filter(c=>S.w[c.w]&&S.w[c.w].lv>0);runBattle({mode:'ageup',words:shuffle(pool).slice(0,15)})};
   const t=$('#town');t.innerHTML='';
   const tc=document.createElement('div');tc.className='bld built';tc.innerHTML='<i class="ti ti-building-community"></i><b>城鎮中心</b><small>帝國的起點</small>';t.append(tc);
   BLD.forEach(b=>{const built=has(b.id),lockd=b.age>S.age,can=!built&&!lockd&&afford(b.cost);const d=document.createElement('button');
@@ -393,7 +399,7 @@ let encList=[],encI=0,pending=null;
 function startStage(lv,i){
   if(isFort(i)){if(!has('barracks')){sfx.ng();dialog([L('elin','族長，攻打要塞需要軍隊。請先到「城鎮」建造兵營。')]);return}
     const prev=[];for(let k=i-4;k<i;k++)if(k>=0)prev.push(...stageWords(lv,k));
-    const run=()=>runBattle({mode:'fort',lv,stage:i,words:shuffle(prev).slice(0,15),walls:3+(has('castle')?1:0)});
+    const run=()=>runBattle({mode:'fort',lv,stage:i,words:shuffle(prev).slice(0,15)});
     if(!S.flags.fort){S.flags.fort=1;save();dialog(FORT,run)}else run();return}
   encList=stageWords(lv,i);encI=0;pending={mode:'stage',lv,stage:i,words:encList};go('enc');renderEnc()}
 function cardHTML(c){const R=RES[c.r];return `<div class="scroll"><button class="spk" id="spkBtn" aria-label="發音"><i class="ti ti-volume"></i></button>
@@ -406,61 +412,89 @@ $('#encSkip').onclick=()=>{save();runBattle(pending)};$('#encQuit').onclick=()=>
 
 /* battle */
 let B=null;
-function makeQ(c){const bl=blankOf(c);const t=['mean','rev'].concat(bl?['cloze','cloze']:[])[Math.floor(Math.random()*(bl?4:2))];
-  const pool=POOL[c.lv+c.g]||[];const dist=shuffle(pool.filter(x=>x.w!==c.w&&x.short!==c.short)).slice(0,3);
-  while(dist.length<3){const arr=ALL[c.lv];const x=arr[Math.floor(Math.random()*arr.length)];if(x.w!==c.w&&!dist.includes(x))dist.push(x)}
+const DAY=864e5,IV=[0,1,3,7,14,30];
+const dayNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/DAY);
+const lvFromBox=b=>b>=4?3:b>=2?2:b>=1?1:0;
+const dueList=()=>Object.keys(S.w).filter(w=>BYW[w]&&(S.w[w].box>=1||S.w[w].esc)&&(S.w[w].due||0)<=dayNum());
+function grade(c,ok,first,mode){const st=ws(c.w),before=st.lv;st.box=st.box||0;
+  if(ok){if(mode==='stage'){if(st.box<1)st.box=1}else if(first)st.box=Math.min(5,st.box+1);else if(st.box<1)st.box=1;st.due=dayNum()+IV[Math.max(1,st.box)];st.esc=0}
+  else{st.box=st.box>1?1:st.box;st.due=dayNum()+1;st.esc=1}
+  st.lv=lvFromBox(st.box);return st.lv>before}
+const canSpell=c=>/^[a-z]{3,12}$/i.test(c.base);
+function makeQ(c,spell){const st=S.w[c.w]||{};const bl=blankOf(c);const types=['mean','rev'];if(bl)types.push('cloze','cloze');
+  if(spell&&(st.box||0)>=1&&canSpell(c))types.push('spell','spell','spell');
+  const t=types[Math.floor(Math.random()*types.length)];if(t==='spell')return{c,t,bl};
+  const n=(st.box||0)>=3?5:3;const pool=POOL[c.lv+c.g]||[];const dist=shuffle(pool.filter(x=>x.w!==c.w&&x.short!==c.short)).slice(0,n);
+  while(dist.length<n){const arr=ALL[c.lv];const x=arr[Math.floor(Math.random()*arr.length)];if(x.w!==c.w&&!dist.includes(x))dist.push(x)}
   return{c,t,bl,opts:shuffle([c,...dist])}}
-function runBattle(cfg){const war=cfg.mode==='fort'||cfg.mode==='ageup';
-  B={cfg,war,queue:cfg.words.map(makeQ),i:0,right:0,wrong:0,combo:0,maxC:0,walls:cfg.walls||3,maxW:cfg.walls||3,missed:new Set(),retry:new Set(),gain:[],loot:{f:0,w:0,s:0,g:0},xp:0,
+function runBattle(cfg){const war=cfg.mode==='fort'||cfg.mode==='ageup';const spell=cfg.mode!=='stage'&&cfg.mode!=='trade';
+  B={cfg,war,spell,queue:cfg.words.map(c=>makeQ(c,spell)),i:0,right:0,wrong:0,combo:0,maxC:0,missed:new Set(),retry:new Set(),gain:[],loot:{f:0,w:0,s:0,g:0},xp:0,
      hp:cfg.words.length*10,hpMax:cfg.words.length*10};
   $('#army').style.display=war?'block':'none';$('#armyName').textContent=cfg.mode==='ageup'?'時代試煉：長老議會':'沉默帝國要塞守軍';go('bat');renderQ()}
-function hud(){$('#batProg').style.width=(Math.min(B.i,B.queue.length)/B.queue.length*100)+'%';
-  $('#walls').innerHTML=B.war?'<i class="ti ti-shield"></i>'.repeat(B.walls)+'<i class="ti ti-shield-off" style="color:#5a4a33"></i>'.repeat(B.maxW-B.walls):'';
+function hud(){$('#batProg').style.width=(Math.min(B.i,B.queue.length)/B.queue.length*100)+'%';$('#walls').innerHTML=B.combo>=2?`<span class="cz" style="color:var(--gold)">${B.combo} 連對</span>`:'';
   if(B.war){$('#armyHp').style.width=(B.hp/B.hpMax*100)+'%';$('#armyTxt').textContent=B.hp+' / '+B.hpMax}}
 function renderQ(){hud();const q=B.queue[B.i],c=q.c;$('#fb').classList.remove('on');$('#fbNext').style.display='none';
-  const again=B.retry.has(c.w)?'<span style="color:#a3342b;margin-left:6px">（敵軍又派它來了）</span>':'';let h='';
+  const again=B.retry.has(c.w)?'<span style="color:#a3342b;margin-left:6px">（再試一次）</span>':'';let h='';
+  const meanS=esc(c.mean.length>40?c.mean.slice(0,40)+'…':c.mean);
   if(q.t==='mean')h=`<div class="qtype"><i class="ti ti-eye"></i>這個詞的意思是？${again}</div><div class="qw">${esc(c.w)}</div><div class="hint">${PNAME[c.g]}</div>`;
-  else if(q.t==='rev')h=`<div class="qtype"><i class="ti ti-search"></i>哪個詞是這個意思？${again}</div><div class="qz">${esc(c.mean.length>40?c.mean.slice(0,40)+'…':c.mean)}</div><div class="hint">${esc(c.pos)} ${PNAME[c.g]}</div>`;
-  else h=`<div class="qtype"><i class="ti ti-pencil"></i>學測詞彙題：選出最適合填入空格的字${again}</div><div class="qs">${esc(q.bl.pre)}<span class="blank"></span>${esc(q.bl.post)}</div>`;
+  else if(q.t==='rev')h=`<div class="qtype"><i class="ti ti-search"></i>哪個詞是這個意思？${again}</div><div class="qz">${meanS}</div><div class="hint">${esc(c.pos)} ${PNAME[c.g]}</div>`;
+  else if(q.t==='cloze')h=`<div class="qtype"><i class="ti ti-pencil"></i>學測詞彙題：選出最適合填入空格的字${again}</div><div class="qs">${esc(q.bl.pre)}<span class="blank"></span>${esc(q.bl.post)}</div>`;
+  else h=`<div class="qtype"><i class="ti ti-keyboard"></i>拼字挑戰：拼出這個詞${again}</div><div class="qz">${meanS}</div>${q.bl?`<div class="qs" style="font-size:19px">${esc(q.bl.pre)}<span class="blank"></span>${esc(q.bl.post)}</div>`:''}<div class="hint">${c.base.length} 個字母．${esc(c.pos)} ${PNAME[c.g]}</div>`;
   $('#qbox').innerHTML=h;const box=$('#opts');box.innerHTML='';
+  if(q.t==='spell'){renderSpell(q);return}
   q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(q.t==='mean'?'':' en');b.textContent=q.t==='mean'?o.short:q.t==='cloze'?o.base:o.w;b.onclick=()=>answer(q,o,b);box.append(b)})}
-function answer(q,o,btn){if(B.locked)return;B.locked=true;const c=q.c,ok=o.w===c.w,st=ws(c.w);
-  [...$('#opts').children].forEach((b,k)=>{if(q.opts[k].w===c.w)b.classList.add('right')});
-  if(ok){B.right++;B.combo++;B.maxC=Math.max(B.maxC,B.combo);sfx.ok();flash('g');vib(15);const before=st.lv;
-    if(B.cfg.mode==='stage')st.lv=Math.max(st.lv,1);else if(!B.missed.has(c.w))st.lv=Math.min(3,Math.max(1,st.lv+1));st.esc=0;if(st.lv>before)B.gain.push(c.w);
-    let amt=10+(has(BUFF[c.r])?5:0);if(B.cfg.mode==='reclaim'&&has('univ'))amt*=2;B.loot[c.r]+=amt;B.xp+=10;
+function renderSpell(q){const ans=q.c.base.toLowerCase();const abc='abcdefghijklmnopqrstuvwxyz';const extra=[];while(extra.length<2){const ch=abc[Math.floor(Math.random()*26)];if(!ans.includes(ch)&&!extra.includes(ch))extra.push(ch)}
+  const tiles=shuffle([...ans.split(''),...extra]);const used=[];const box=$('#opts');
+  box.innerHTML=`<div id="spSlots" class="cr" style="min-height:58px;padding:8px 12px;border-radius:12px;background:var(--parch);color:var(--pink);font-size:32px;letter-spacing:4px;text-align:center;word-break:break-all"></div>
+   <div id="spTiles" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
+   <div class="row"><button class="btn sec" id="spBack"><i class="ti ti-backspace"></i>退格</button><button class="btn pri" id="spGo">送出</button></div>
+   <div id="spErr" style="font-size:13px;color:var(--red);text-align:center;min-height:18px"></div>`;
+  const draw=()=>{$('#spSlots').textContent=used.map(i=>tiles[i]).join('')+'_'.repeat(Math.max(0,ans.length-used.length));const T=$('#spTiles');T.innerHTML='';
+    tiles.forEach((ch,i)=>{const b=document.createElement('button');b.className='opt en';b.style.cssText='min-width:46px;min-height:50px;text-align:center;padding:4px 10px'+(used.includes(i)?';opacity:.25':'');b.textContent=ch;
+      b.onclick=()=>{if(used.includes(i)||used.length>=ans.length||B.locked)return;sfx.tap();used.push(i);$('#spErr').textContent='';draw()};T.append(b)})};
+  draw();$('#spBack').onclick=()=>{if(B.locked)return;used.pop();draw()};
+  $('#spGo').onclick=()=>{if(B.locked)return;if(used.length<ans.length){$('#spErr').textContent='還沒拼完，共 '+ans.length+' 個字母';return}
+    const typed=used.map(i=>tiles[i]).join('');answer(q,typed===ans?q.c:{w:'\u0000'},null,typed)}}
+function answer(q,o,btn,typed){if(B.locked)return;B.locked=true;const c=q.c,ok=o.w===c.w,first=!B.missed.has(c.w);
+  if(q.opts)[...$('#opts').children].forEach((b,k)=>{if(q.opts[k]&&q.opts[k].w===c.w)b.classList.add('right')});
+  if(q.t==='spell')$('#spSlots').style.background=ok?'#cfe8b8':'#f3c4bd';
+  if(ok){B.right++;B.combo++;B.maxC=Math.max(B.maxC,B.combo);sfx.ok();flash('g');vib(15);
+    if(grade(c,true,first,B.cfg.mode))B.gain.push(c.w);
+    let amt=10+(has(BUFF[c.r])?5:0);if(q.t==='spell')amt+=5;if(B.cfg.mode==='reclaim'&&has('univ'))amt*=2;if(B.cfg.mode==='review')amt=Math.round(amt*1.5);
+    B.loot[c.r]+=amt;B.xp+=10;
     if(B.war){const dmg=10*(B.combo>=3?2:1);B.hp=Math.max(0,B.hp-dmg);sfx.hit();pop((B.combo>=3?'衝鋒！':'')+'-'+dmg,B.combo>=3?'#e8b647':'#fff')}
-    else pop(`<i class="ti ${RES[c.r].ic}"></i> +${amt} ${RES[c.r].nm}`,RES[c.r].c.replace('var(--food)','#e0714f').replace('var(--woodc)','#c08a52').replace('var(--stone)','#c9d0d8').replace('var(--goldc)','#f2c14e'))}
-  else{B.wrong++;B.combo=0;btn.classList.add('wrong');sfx.ng();flash('b');vib([40,40,40]);st.esc=1;B.missed.add(c.w);
-    if(B.war){B.walls--;pop('城牆受損','#d9534a')}else if(!B.retry.has(c.w)){B.retry.add(c.w);B.queue.push(makeQ(c))}}
-  hud();const fb=$('#fb');fb.innerHTML=`<div class="${ok?'ok':'ng'}">${ok?'答對了！':'這個詞被敵軍奪走了……'}</div><div style="margin:4px 0"><b class="cr" style="font-size:22px">${esc(c.w)}</b> <span style="color:var(--soft)">${esc(c.pos)}</span> ${esc(c.mean)}</div>${c.c?`<div style="color:var(--soft);font-size:13px">${esc(c.c)}</div>`:''}`;
+    else pop(`<i class="ti ${RES[c.r].ic}"></i> +${amt} ${RES[c.r].nm}`,{f:'#e0714f',w:'#c08a52',s:'#c9d0d8',g:'#f2c14e'}[c.r])}
+  else{B.wrong++;B.combo=0;if(btn)btn.classList.add('wrong');sfx.ng();flash('b');vib([40,40,40]);grade(c,false,first,B.cfg.mode);B.missed.add(c.w);
+    if(!B.retry.has(c.w)){B.retry.add(c.w);B.queue.push(makeQ(c,false))}}
+  hud();const fb=$('#fb');fb.innerHTML=`<div class="${ok?'ok':'ng'}">${ok?'答對了！':'沒關係，這個詞等一下會再出現。'}</div>${!ok&&typed?`<div style="color:var(--soft)">你拼的是：<span class="cr" style="font-size:18px">${esc(typed)}</span></div>`:''}<div style="margin:4px 0"><b class="cr" style="font-size:22px">${esc(c.w)}</b> <span style="color:var(--soft)">${esc(c.pos)}</span> ${esc(c.mean)}</div>${c.c?`<div style="color:var(--soft);font-size:13px">${esc(c.c)}</div>`:''}`;
   fb.append(hl(c));fb.classList.add('on');
-  const end=B.war&&(B.walls<=0||B.hp<=0);const next=()=>{if(!B)return;B.locked=false;B.i++;if(end||B.i>=B.queue.length)finish();else renderQ()};
+  const end=B.war&&B.hp<=0;const next=()=>{if(!B)return;B.locked=false;B.i++;if(end||B.i>=B.queue.length)finish();else renderQ()};
   $('#fbNext').style.display='flex';$('#fbNext').onclick=next;if(ok&&!end)setTimeout(()=>{if(B&&B.locked&&B.queue[B.i]===q)next()},1500)}
-function finish(){const cfg=B.cfg,acc=B.right/Math.max(1,B.right+B.wrong);let win=true,stars;
-  if(B.war){win=B.walls>0;stars=win?Math.min(3,B.walls):0}else stars=acc>=.95?3:acc>=.8?2:1;
-  if(cfg.mode==='fort'&&win){B.loot.g+=100;B.loot.s+=80}
-  if(win)['f','w','s','g'].forEach(k=>S.res[k]+=B.loot[k]);else['f','w','s','g'].forEach(k=>S.res[k]+=Math.floor(B.loot[k]/2));
-  if((cfg.mode==='stage'||cfg.mode==='fort')&&win){const key=cfg.lv+':'+cfg.stage;S.stars[key]=Math.max(S.stars[key]||0,stars);if(cfg.stage===S.stage[cfg.lv])S.stage[cfg.lv]++}
-  let ageUp=false;if(cfg.mode==='ageup'&&win){pay(AGE_REQ[S.age].cost);S.age++;ageUp=true}
-  S.xp+=B.xp;touchDay();save();(win?sfx.win:sfx.ng)();
-  const lostW=[...B.missed].filter(w=>S.w[w]&&S.w[w].esc);const got=['f','w','s','g'].filter(k=>B.loot[k]);
-  const title={stage:'領地佔領完成',fort:win?'要塞攻下了！':'城牆失守，撤退……',ageup:win?'試煉通過！':'試煉失敗',trade:'商隊滿載而歸',reclaim:'失地收復行動結束'}[cfg.mode];
+function finish(){const cfg=B.cfg,acc=B.right/Math.max(1,B.right+B.wrong);const stars=acc>=.9?3:acc>=.7?2:1;
+  if(cfg.mode==='fort'){B.loot.g+=100+(has('castle')?50:0);B.loot.s+=80}
+  ['f','w','s','g'].forEach(k=>S.res[k]+=B.loot[k]);
+  if(cfg.mode==='stage'||cfg.mode==='fort'){const key=cfg.lv+':'+cfg.stage;S.stars[key]=Math.max(S.stars[key]||0,stars);if(cfg.stage===S.stage[cfg.lv])S.stage[cfg.lv]++}
+  let ageUp=false;if(cfg.mode==='ageup'){pay(AGE_REQ[S.age].cost);S.age++;ageUp=true}
+  S.xp+=B.xp;touchDay();save();sfx.win();
+  const again=[...B.missed].filter(w=>S.w[w]&&S.w[w].esc);const got=['f','w','s','g'].filter(k=>B.loot[k]);
+  const title={stage:'領地佔領完成',fort:'要塞攻下了！',ageup:'試煉通過！',trade:'商隊滿載而歸',reclaim:'失地收復行動結束',review:'今日巡視完成'}[cfg.mode];
+  const dl=dueList().length;
   $('#modalBody').innerHTML=`<div class="result"><div style="font-size:15px;color:var(--soft)">${title}</div><div class="big">${'★'.repeat(stars)}<span style="color:#ffffff22">${'★'.repeat(3-stars)}</span></div>
    <div class="row" style="justify-content:center;gap:8px;margin:2px 0 6px"><span class="pill">正確率 <b class="cz">${Math.round(acc*100)}%</b></span><span class="pill">最多 <b class="cz">${B.maxC}</b> 連對</span></div>
-   ${got.length?`<div class="loot">${got.map(k=>`<span class="pill" style="color:${RES[k].c}"><i class="ti ${RES[k].ic}"></i>+${win?B.loot[k]:Math.floor(B.loot[k]/2)} ${RES[k].nm}</span>`).join('')}</div>`:''}${!win&&got.length?'<div class="sub">戰敗只帶回一半資源</div>':''}
+   ${got.length?`<div class="loot">${got.map(k=>`<span class="pill" style="color:${RES[k].c}"><i class="ti ${RES[k].ic}"></i>+${B.loot[k]} ${RES[k].nm}</span>`).join('')}</div>`:''}
    ${B.gain.length?`<div style="margin-top:8px;font-size:14px"><i class="ti ti-users"></i> 新村民／晉升 ${B.gain.length} 人</div>`:''}
-   ${lostW.length?`<div class="list"><div style="color:var(--red)"><span>被奪走的詞（之後去收復）</span><span>${lostW.length}</span></div>${lostW.slice(0,5).map(w=>`<div><b class="cr" style="font-size:18px">${esc(w)}</b><span>${esc(BYW[w].short)}</span></div>`).join('')}</div>`:''}
-   <div class="row" style="margin-top:14px">${!win&&cfg.mode==='fort'?`<button class="btn sec" id="rRetry">再攻一次</button>`:''}<button class="btn pri" id="rOk">繼續</button></div></div>`;
+   ${again.length?`<div class="list"><div style="color:var(--soft)"><span>明天會再複習的詞</span><span>${again.length}</span></div>${again.slice(0,5).map(w=>`<div><b class="cr" style="font-size:18px">${esc(w)}</b><span>${esc(BYW[w].short)}</span></div>`).join('')}</div>`:''}
+   ${cfg.mode==='review'&&dl?`<div class="sub" style="margin-top:6px">還有 ${dl} 個詞等著巡視</div>`:''}
+   <div class="row" style="margin-top:14px"><button class="btn pri" id="rOk">繼續</button></div></div>`;
   $('#modal').classList.add('on');
-  $('#rOk').onclick=()=>{$('#modal').classList.remove('on');if(ageUp){showAgeUp()}else go(cfg.mode==='ageup'?'town':'map')};
-  const rr=$('#rRetry');if(rr)rr.onclick=()=>{$('#modal').classList.remove('on');startStage(cfg.lv,cfg.stage)};B=null}
+  $('#rOk').onclick=()=>{$('#modal').classList.remove('on');if(ageUp){showAgeUp()}else go(cfg.mode==='ageup'?'town':'map')};B=null}
 function showAgeUp(){const a=S.age;$('#au1').textContent=AGES[a].en;$('#au2').textContent=AGES[a].nm;$('#au3').textContent='第 '+AGES[a].lv+' 級詞語已解鎖';$('#ageup').classList.add('on');sfx.horn();vib([60,40,60,40,120]);
   setTimeout(()=>{$('#ageup').classList.remove('on');mapAge=null;go('town');dialog(AGEUP[a-1])},2600)}
 $('#batQuit').onclick=()=>{B=null;go('map')};
 $('#qTrade').onclick=()=>{if(!tradesLeft()){sfx.ng();pop('商隊明天再來','#c2b292');return}if(S.lastTrade!==today()){S.lastTrade=today();S.trades=0}S.trades++;save();
   const pool=ALL[curLv()].filter(c=>!S.w[c.w]||!S.w[c.w].seen);const pick=shuffle(pool.length>=5?pool:ALL[curLv()]).slice(0,5);
   encList=pick;encI=0;pending={mode:'trade',words:pick};sfx.build();go('enc');renderEnc()};
+$('#qDue').onclick=()=>{const d=dueList();if(!d.length){pop('今天的複習都完成了','#7cbf5a');return}runBattle({mode:'review',words:shuffle(d).slice(0,15).map(w=>BYW[w])})};
 $('#qReclaim').onclick=()=>{const l=lost();if(!l.length){pop('沒有失地','#7cbf5a');return}runBattle({mode:'reclaim',words:shuffle(l).slice(0,12).map(w=>BYW[w])})};
 
 /* people */
