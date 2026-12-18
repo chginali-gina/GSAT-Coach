@@ -133,7 +133,7 @@
     {
      "s": "nar",
      "zh": "旅店開張前,安娜帶著孩子們大掃除。她遞給米亞一把 broom,要她掃地;客房裡鋪好柔軟的 rug。老僕人拿著舊 rag 擦窗,小男孩坐在 stool 上看。洗腳用的 tub 要先放 plug 才能裝水。櫃台旁放著一本 pad,讓客人寫下名字,桌上還有一盒 tissue。",
-     "en": "Before the inn opens, Anna leads the children in a big cleaning day. She gives Mia a broom to sweep the floor, and a soft rug is laid in the guest room. An old servant wipes the window with a rag while a little boy sits on a stool and watches. The tub for washing feet needs a plug before it can hold water. Next to the desk there is a pad for guests to write their names, and a box of tissue on the table."
+     "en": "Before the inn opens, Anna leads the children in a big cleaning day. She gives Mia a broom to sweep the floor, and a soft rug is laid in the guest room. An old servant wipes the window with a rag while a little boy sits on a stool and watches. The tub for washing feet needs a plug before it can hold water. Next to the desk there is a pad for guests to write their names, and a box of tissues on the table."
     }
    ],
    "end": [
@@ -183,7 +183,7 @@
      "Anna gives Mia a broom.",
      "Mia sweeps the floor.",
      "Then she lays a rug in the room.",
-     "The boy wipes the window with a rag.",
+     "An old servant wipes the window with a rag.",
      "The room is ready for the guests."
     ],
     "a": "ABCDE"
@@ -318,7 +318,7 @@
     {
      "s": "nar",
      "zh": "新窯燒出了第一批陶器。老工匠教年輕人做 pottery,桌上有厚實的 ceramic 碗,也有薄薄白白的 porcelain 盤。門把是 brass 做的,窗簾是 linen 的。倫先生帶來一顆會發光的 bulb,還有一個很輕的 plastic 瓶子,工匠們都看呆了。",
-     "en": "The new kiln produces the first batch of pottery. The old craftsman teaches the young people to make it. On the table there are thick ceramic bowls and thin white porcelain plates. The door handles are made of brass, and the curtains are made of linen. Mr. Wren brings a glowing bulb and a very light plastic bottle, and the craftsmen stare in surprise."
+     "en": "The new oven makes its first pottery. The old craftsman teaches the young people to make it. On the table there are thick ceramic bowls and thin white porcelain plates. The door handles are made of brass, and the curtains are made of linen. Mr. Wren brings a bulb that gives light and a very light plastic bottle, and the craftsmen stare in surprise."
     }
    ],
    "end": [
@@ -347,7 +347,7 @@
     "linen": "The shirt is made of ____. It is cool in summer."
    },
    "q2": {
-    "t": "The new kiln makes (1)____. The door handle is made of (2)____. The curtains are made of (3)____. Mr. Wren takes out a small (4)____ that gives light.",
+    "t": "The new oven makes (1)____. The door handle is made of (2)____. The curtains are made of (3)____. Mr. Wren takes out a small (4)____ that gives light.",
     "o": [
      "bulb",
      "pottery",
@@ -363,7 +363,7 @@
    },
    "q3": {
     "s": [
-     "The old craftsman lights the kiln.",
+     "The old craftsman lights the oven.",
      "The young people make bowls and plates.",
      "After a day, they take them out.",
      "Mr. Wren shows a bulb.",
@@ -442,8 +442,8 @@
    "open": [
     {
      "s": "nar",
-     "zh": "秋天結束前,又來了一戶人家:羅斯先生帶著新婚的妻子和兩個孩子。安娜是孩子們的 stepmother,羅斯先生是 stepfather,而湯姆是他們的 stepchild。湯姆有一個 twin 妹妹,兩個人長得一模一樣。年輕的 maid 負責打掃房間,她在窗邊放了一個 vase。倫先生拿出一張明信片,上面是遠方城市的 skyscraper,孩子們看得目瞪口呆。",
-     "en": "Before autumn ends, another family arrives. Mr. Ross comes with his new wife and two children. Anna becomes the children's stepmother, and Mr. Ross is the stepfather. Tom is a stepchild in the family, and he has a twin sister who looks just like him. A young maid cleans the rooms, and she puts a vase by the window. Mr. Wren takes out a postcard with a skyscraper from a far city, and the children stare in wonder."
+     "zh": "秋天結束前,又來了一戶人家:羅斯先生帶著女兒莉莉搬進小鎮。沒多久,他和廚娘安娜結婚了。安娜原本就有一對 twin,湯姆和米亞,兩個人長得很像。現在安娜是莉莉的 stepmother,羅斯先生是湯姆和米亞的 stepfather;三個孩子對新爸爸或新媽媽來說,都是 stepchild,一家人一起過著溫暖的日子。年輕的 maid 負責打掃房間,她在窗邊放了一個 vase。倫先生拿出一張明信片,上面是遠方城市的 skyscraper,孩子們看得目瞪口呆。",
+     "en": "Before autumn ends, another family arrives. Mr. Ross moves into the town with his daughter, Lily. Soon he marries Anna, the cook. Anna already has twins, Tom and Mia, who look a lot alike. Now Anna is Lily's stepmother, and Mr. Ross is Tom and Mia's stepfather. Each child is a stepchild to one of the parents, and together they make a warm new family. A young maid cleans the rooms, and she puts a vase by the window. Mr. Wren takes out a postcard with a skyscraper from a far city, and the children stare in wonder."
     }
    ],
    "end": [
@@ -465,10 +465,10 @@
    "q1": {
     "maid": "The ____ cleans the rooms in the inn.",
     "skyscraper": "In the picture, a ____ is taller than a hundred houses.",
-    "stepchild": "Mr. Ross's new wife has a son from before. To Mr. Ross, the boy is a ____.",
-    "stepfather": "Tom's mother married Mr. Ross, so Mr. Ross is his ____.",
+    "stepchild": "Anna married Lily's father, so Lily is Anna's ____.",
+    "stepfather": "Tom's mother married Mr. Ross, so Mr. Ross is Tom's ____.",
     "stepmother": "Anna married Lily's father, so Anna is Lily's ____.",
-    "twin": "She has a ____ brother who looks just like her.",
+    "twin": "Mia has a ____ brother. They were born on the same day.",
     "vase": "She put flowers in a ____."
    },
    "q2": {
@@ -488,9 +488,9 @@
    },
    "q3": {
     "s": [
-     "A new family arrives at the inn.",
-     "The children meet their new stepmother.",
-     "Tom introduces his twin sister.",
+     "Mr. Ross and Lily arrive in the town.",
+     "Mr. Ross marries Anna.",
+     "Lily meets her new stepmother and the twins.",
      "Mr. Wren shows them a postcard.",
      "They all look at the tall skyscraper."
     ],
