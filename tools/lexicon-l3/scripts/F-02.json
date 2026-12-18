@@ -1,0 +1,444 @@
+{
+ "chapters": [
+  {
+   "id": "F-02-01",
+   "nm": "清晨的廚房",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "豐年宴前三天,廚娘安娜天一亮就起床。灶裡的火燒得很旺,桌上擺著 bacon、sausage 和一大塊 cheese。孩子們擠進廚房,眼睛卻盯著那罐 jelly 和那根 lollipop。安娜笑著說:『先吃 pancake,再談甜食。』她還要為客人準備一大鍋 spaghetti,以及剛烤好的 biscuit。",
+     "en": "Three days before the harvest feast, Anna the cook gets up at dawn. The fire is warm. On the table there are bacon, sausage, and a big piece of cheese. The children rush into the kitchen, but their eyes are on the jelly and the lollipop. Anna smiles and says, \"First eat your pancake. Then we can talk about sweets.\" She also needs a big pot of spaghetti for the guests and fresh biscuits from the oven."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "冊子上多了一頁菜單。安娜說:『明天,商人會帶更多好東西來。』",
+     "en": "A new page with a menu is added to your book. Anna says, \"Tomorrow, the traders will bring more good things.\""
+    }
+   ],
+   "words": [
+    "bacon",
+    "biscuit",
+    "cheese",
+    "jelly",
+    "lollipop",
+    "pancake",
+    "sausage",
+    "spaghetti"
+   ],
+   "q1": {
+    "bacon": "He eats ____ and eggs for breakfast.",
+    "biscuit": "She has a ____ and a cup of milk.",
+    "cheese": "This ____ is made from milk.",
+    "jelly": "The fruit ____ is soft and sweet.",
+    "lollipop": "The child is holding a ____ on a stick.",
+    "pancake": "We eat ____ with honey for breakfast.",
+    "sausage": "The ____ is hot and made of meat.",
+    "spaghetti": "She cooks ____ with tomato sauce."
+   },
+   "q2": {
+    "t": "Anna cooks (1)____ and (2)____ on the stove. On the table, there is a round (3)____ and some (4)____.",
+    "a": [
+     "bacon",
+     "sausage",
+     "pancake",
+     "cheese"
+    ]
+   },
+   "q3": {
+    "s": [
+     "Anna gets up early.",
+     "She lights the stove.",
+     "She cooks a pancake.",
+     "The children come into the kitchen.",
+     "They ask for a lollipop after breakfast."
+    ],
+    "a": "ABCDE"
+   },
+   "notes": [
+    "biscuit 在英式英語是餅乾,在美式英語常指一種鬆軟的小麵包。"
+   ]
+  },
+  {
+   "id": "F-02-02",
+   "nm": "商人的自助餐",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "商人把旅店的大廳改成了 buffet,桌上有蛋糕、沙拉和從海邊運來的 lobster。蛋糕裡用了很多蛋的 yolk,所以顏色又黃又亮。孩子們喝著不含酒精的水果 cocktail,吃著 crisp 的薯片,一口咬下去發出 crunchy 的聲音。商人看見地上的 gum,皺眉說:『好吃的 flavor 不該被這樣浪費。』",
+     "en": "The trader turns the hall of the inn into a buffet. On the tables there are cakes, salads, and a lobster from the sea. The cake uses a lot of egg yolk, so its color is yellow and bright. The children drink a fruit cocktail with no alcohol and eat crisp chips that sound crunchy when they bite them. The trader sees some gum on the floor and frowns. He says, \"A good flavor should not be wasted like this.\""
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "大廳裡全是笑聲。安娜低聲說:『好吃的前提,是東西要新鮮。』",
+     "en": "The hall is full of laughter. Anna says quietly, \"Good food starts with fresh food.\""
+    }
+   ],
+   "words": [
+    "yolk",
+    "lobster",
+    "buffet",
+    "cocktail",
+    "gum",
+    "crisp",
+    "crunchy",
+    "flavor"
+   ],
+   "q1": {
+    "yolk": "The ____ of an egg is yellow.",
+    "lobster": "A ____ lives in the sea and has two big claws.",
+    "buffet": "At the ____, you can take any food you like.",
+    "cocktail": "A fruit ____ is a cold drink made with juice.",
+    "gum": "Don't leave your ____ under the table.",
+    "crisp": "The chips are ____ and light.",
+    "crunchy": "The apple sounds ____ when you bite it.",
+    "flavor": "This soup has a rich ____."
+   },
+   "q2": {
+    "t": "The trader opens a (1)____ at the inn. The salad is fresh and (2)____. The cake uses the (3)____ of eggs, and it has a sweet (4)____.",
+    "a": [
+     "buffet",
+     "crisp",
+     "yolk",
+     "flavor"
+    ]
+   },
+   "q3": {
+    "s": [
+     "The trader opens the hall.",
+     "The guests take plates and walk along the tables.",
+     "A child finds a lobster.",
+     "Everyone laughs at her surprised face.",
+     "Then they go back for more."
+    ],
+    "a": "ABCDE"
+   },
+   "apart": [
+    [
+     "crisp",
+     "crunchy"
+    ]
+   ]
+  },
+  {
+   "id": "F-02-03",
+   "nm": "火爐旁的規則",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "安娜把一條規則寫在牆上:『新鮮第一,味道第二。』她加了一點 spice 到湯裡,又把青菜 pickle 起來,留到冬天吃。肉放進烤爐 roast,蛋在鍋裡 fry。『還是 raw 的,不能端上桌;rotten 的,馬上丟掉;放久變 stale 的,也不要。』她一邊說,一邊 stir 著那一大鍋湯。",
+     "en": "Anna writes a rule on the wall: \"Fresh first, flavor second.\" She adds a little spice to the soup and pickles the vegetables for winter. She roasts the meat in the oven and fries the eggs in a pan. \"If it is still raw, do not serve it. If it is rotten, throw it away. If it is stale, don't use it.\" She stirs the big pot as she talks."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "牆上的那條規則,你也抄進了冊子。",
+     "en": "You copy the rule on the wall into your book, too."
+    }
+   ],
+   "words": [
+    "spice",
+    "pickle",
+    "roast",
+    "fry",
+    "raw",
+    "rotten",
+    "stale",
+    "stir"
+   ],
+   "q1": {
+    "spice": "This soup needs a little ____.",
+    "pickle": "We can ____ cabbage and keep it for months.",
+    "roast": "Mia will ____ the chicken in the oven.",
+    "fry": "Please ____ the eggs in a pan.",
+    "raw": "This fish is ____. It is not cooked yet.",
+    "rotten": "Throw away the ____ apple.",
+    "stale": "The bread is ____ and hard.",
+    "stir": "____ the soup slowly with a spoon."
+   },
+   "q2": {
+    "t": "Anna puts a little (1)____ into the soup and (2)____ it slowly. In the oven, she will (3)____ the meat. On the stove, she will (4)____ some eggs.",
+    "a": [
+     "spice",
+     "stir",
+     "roast",
+     "fry"
+    ]
+   },
+   "q3": {
+    "s": [
+     "Mia puts spice into the pot.",
+     "She stirs the soup.",
+     "She checks the meat, and it is still raw.",
+     "She roasts it for one more hour.",
+     "Everyone smells the good food."
+    ],
+    "a": "ABCDE"
+   },
+   "apart": [
+    [
+     "raw",
+     "rotten",
+     "stale"
+    ]
+   ]
+  },
+  {
+   "id": "F-02-04",
+   "nm": "餐桌上的動作",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "午後,工人們坐在長桌旁休息。安娜遞給他們熱茶。水壺 kettle 裡的水正在冒氣,她 pour 進杯子,大家小心地 sip。麵包被 slice 成一片片,馬鈴薯被 peel 乾淨,飯用大勺 scoop 進碗裡。老工頭說:『吃慢一點,要 chew 好再嚥。』",
+     "en": "In the afternoon, the workers sit at the long table to rest. Anna hands them hot tea. The water in the kettle is steaming. She pours it into cups, and everyone sips carefully. The bread is sliced, the potatoes are peeled, and the rice is scooped into bowls with a big spoon. The old foreman says, \"Eat slowly and chew well before you swallow.\""
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "冊子的一角,寫著工人們滿足的表情。",
+     "en": "In one corner of your book, you draw the happy faces of the workers."
+    }
+   ],
+   "words": [
+    "chew",
+    "sip",
+    "slice",
+    "peel",
+    "scoop",
+    "pour",
+    "kettle"
+   ],
+   "q1": {
+    "chew": "Please ____ your food well before you swallow.",
+    "sip": "He likes to ____ the hot tea slowly.",
+    "slice": "____ the bread into thin pieces.",
+    "peel": "____ the potato before cooking.",
+    "scoop": "Use a big spoon to ____ the rice into the bowl.",
+    "pour": "____ some milk into the cup.",
+    "kettle": "The water in the ____ is boiling."
+   },
+   "q2": {
+    "t": "Anna puts water in the (1)____ and waits. She will (2)____ the tea into cups. Next to her, a boy tries to (3)____ a potato. A girl helps to (4)____ the bread.",
+    "a": [
+     "kettle",
+     "pour",
+     "peel",
+     "slice"
+    ]
+   },
+   "q3": {
+    "s": [
+     "The workers sit down.",
+     "Anna pours the tea.",
+     "They sip it carefully.",
+     "Then they slice the bread.",
+     "The room becomes quiet."
+    ],
+    "a": "ABCDE"
+   }
+  },
+  {
+   "id": "F-02-05",
+   "nm": "碗櫃與水桶",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "宴會前一天,安娜帶你清點器具。碗櫃 cupboard 裡有一罐罐的 jar,還有一疊 saucer。端菜用的 tray 太少了,得再借幾個。井邊放著兩個 bucket,孩子們提著小 pail 來幫忙。地窖裡有一個大 barrel,裝著剛榨好的蘋果汁。",
+     "en": "The day before the feast, Anna takes you to count the dishes. In the cupboard there are many jars and a pile of saucers. There are not enough trays for serving food, so they must borrow some more. Two buckets stand by the well, and the children come to help with small pails. In the cellar, a big barrel is full of fresh apple juice."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "明天就是宴會。你在冊子上畫了一張桌子,桌上什麼也沒有,等著明天填滿。",
+     "en": "The feast is tomorrow. You draw an empty table in your book. Tomorrow it will be full."
+    }
+   ],
+   "words": [
+    "jar",
+    "saucer",
+    "tray",
+    "bucket",
+    "pail",
+    "barrel",
+    "cupboard"
+   ],
+   "q1": {
+    "jar": "There is honey in the glass ____.",
+    "saucer": "Put the cup on the ____.",
+    "tray": "The waiter carries a ____ of drinks.",
+    "bucket": "Fill the ____ with water from the well.",
+    "pail": "The boy has a small ____ of sand.",
+    "barrel": "The apple juice is kept in a big wooden ____.",
+    "cupboard": "The plates are in the ____."
+   },
+   "q2": {
+    "t": "The plates are in the (1)____. Anna puts a (2)____ of cups on the table. In the cellar, a big (3)____ of apple juice waits for the guests. On the shelf, a (4)____ of honey is ready.",
+    "a": [
+     "cupboard",
+     "tray",
+     "barrel",
+     "jar"
+    ]
+   },
+   "q3": {
+    "s": [
+     "Anna opens the cupboard.",
+     "She counts the saucers.",
+     "She finds that there are not enough trays.",
+     "A neighbor brings some.",
+     "Anna thanks him with a jar of honey."
+    ],
+    "a": "ABCDE"
+   },
+   "apart": [
+    [
+     "bucket",
+     "pail"
+    ]
+   ]
+  },
+  {
+   "id": "F-02-06",
+   "nm": "宴會前的帳單",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "宴會當天早上,村長請你算帳。客人從遠方坐車來,每人要付 fare。雜貨店 grocery 送來了最後一批東西,安娜特別挑了橘子,因為裡面有很多 vitamin。『健康的 diet 很重要,』她說,『今晚大家都要在大廳 dine。誰也不准 starve,也不准渴著肚子回家。』她拍拍手:『連 thirst 都要有人照顧。』",
+     "en": "On the morning of the feast, the chief asks you to do the accounts. The guests travel from far away by cart, and each must pay a fare. The grocery sends the last order. Anna picks oranges on purpose because they are full of vitamins. \"A healthy diet is important,\" she says. \"Tonight, everyone will dine in the hall. No one should starve, and no one should go home thirsty.\""
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "帳目對了,食物也夠了。門外的鐘聲響起,宴會要開始了。",
+     "en": "The accounts are right, and there is enough food. The bell rings outside. The feast is about to begin."
+    }
+   ],
+   "words": [
+    "dine",
+    "diet",
+    "starve",
+    "thirst",
+    "fare",
+    "grocery",
+    "vitamin"
+   ],
+   "q1": {
+    "dine": "We will ____ together at seven.",
+    "diet": "A healthy ____ has fruit and vegetables.",
+    "starve": "People can ____ if they have no food for a long time.",
+    "thirst": "After the long walk, he felt great ____ and drank a lot of water.",
+    "fare": "The bus ____ is ten dollars.",
+    "grocery": "We buy rice and eggs at the ____.",
+    "vitamin": "Oranges have a lot of ____ C."
+   },
+   "q2": {
+    "t": "The guests pay their (1)____ at the gate. The (2)____ brings fresh fruit. Oranges are full of (3)____. In the evening, everyone will (4)____ in the hall.",
+    "a": [
+     "fare",
+     "grocery",
+     "vitamin",
+     "dine"
+    ]
+   },
+   "q3": {
+    "s": [
+     "The guests arrive in the morning.",
+     "Each one pays the fare.",
+     "The grocery sends the food.",
+     "Anna checks everything.",
+     "The doors of the hall open."
+    ],
+    "a": "ABCDE"
+   }
+  }
+ ],
+ "notes": [
+  "cocktail 保留在題庫,但故事一律用「不含酒精的水果 cocktail」。",
+  "bucket 與 pail 意思相近,兩字不放在同一題的選項。題目用情境(井邊、沙灘)區分。"
+ ],
+ "id": "F-02",
+ "nm": "廚房與餐桌",
+ "boss": {
+  "nm": "空盤之夜",
+  "open": [
+   {
+    "s": "nar",
+    "zh": "宴會開始不久,大廳的燈突然暗了一下。一個高大的影子坐上主桌,桌上的盤子一個接一個空了。那是『空盤王』,專吃宴會上的好東西。你必須答對題目,把食物一道一道奪回來。",
+    "en": "Soon after the feast begins, the lights in the hall go dark for a moment. A tall shadow sits at the main table, and the plates become empty one by one. It is the Empty Plate King, who eats all the good food at feasts. Answer the questions to win the food back, dish by dish."
+   }
+  ],
+  "win": [
+   {
+    "s": "nar",
+    "zh": "最後一個盤子又滿了。空盤王把帽子一摘,哈哈大笑:『多年沒吃過這麼好的宴席!』他起身離去,留下一袋沉甸甸的金幣。",
+    "en": "The last plate is full again. The Empty Plate King takes off his hat and laughs. \"I haven't had such a good feast in years!\" He stands up and leaves a heavy bag of gold coins behind."
+   }
+  ],
+  "q1": {
+   "spice": "The soup is too plain. Please add some ____.",
+   "rotten": "The fruit in the basket is ____. Throw it away.",
+   "pour": "Please ____ the tea into the cups.",
+   "stale": "The bread was left out for a week, and now it is ____.",
+   "tray": "He put the plates on a ____ and carried them to the table.",
+   "dine": "We can ____ in the hall tonight."
+  },
+  "q2": {
+   "t": "On the stove, a (1)____ is singing. Anna puts the (2)____ in the pan. In the cellar, the old (3)____ is full of apple juice. The salad is fresh and (4)____.",
+   "a": [
+    "kettle",
+    "sausage",
+    "barrel",
+    "crunchy"
+   ]
+  },
+  "read": {
+   "t": "Mia opens the cupboard. There is a jar of honey, a tray of cups, and some bread. She slices the bread and puts cheese on it. Then she pours tea for the guests. They sip it slowly and say the food is wonderful.",
+   "q": [
+    {
+     "q": "What does Mia put on the bread?",
+     "o": [
+      "Cheese.",
+      "Honey.",
+      "Jelly.",
+      "Bacon."
+     ]
+    },
+    {
+     "q": "How do the guests drink the tea?",
+     "o": [
+      "They sip it slowly.",
+      "They drink it very fast.",
+      "They pour it on the bread.",
+      "They take it home."
+     ]
+    }
+   ]
+  },
+  "ic": "ti-bowl",
+  "reward": {
+   "title": "豐年宴總管",
+   "bld": "kitchen",
+   "res": {
+    "w": 60,
+    "g": 40
+   }
+  }
+ },
+ "intro": [
+  {
+   "s": "nar",
+   "zh": "麥田的收成已經入倉，村長決定舉辦第一場豐年宴。",
+   "en": "The harvest is safe in the barn. The village head decides to hold the first harvest feast."
+  }
+ ],
+ "hook": "收成變成食物，迎接第一場豐年宴",
+ "ic": "ti-tools-kitchen-2",
+ "next": "宴會上來了許多新客人，他們想留下，村莊要蓋更多房子。"
+}
