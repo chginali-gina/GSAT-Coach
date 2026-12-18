@@ -300,6 +300,7 @@ const BLD=[
  {id:'univ',nm:'大學',ic:'ti-school',age:2,cost:{s:300,g:200},fx:'收復失地資源加倍'},
  {id:'castle',nm:'城堡',ic:'ti-building-castle',age:2,cost:{s:500,g:200},fx:'要塞戰黃金 +50'},
  {id:'kitchen',nm:'廚房',ic:'ti-tools-kitchen-2',age:0,reward:'F-02 戰役獎勵',cost:{},fx:'到期複習完成 糧食加成'},
+ {id:'workshop',nm:'木工坊',ic:'ti-hammer',age:0,reward:'F-03 戰役獎勵',cost:{},fx:'建築費用 -20%'},
  {id:'wonder',nm:'奇觀',ic:'ti-building-monument',age:3,cost:{f:1000,w:1000,s:1000,g:1000},fx:'終章：讓文字永不消失'}];
 const BUFF={f:'farm',w:'lumber',s:'quarry',g:'mine'};
 const P={nar:{nar:1},elin:{n:'艾琳',r:'村長',ic:'ti-feather'},farmer:{n:'老農夫',r:'格林菲爾德',ic:'ti-plant'},trav:{n:'旅人',r:'遠方來客',ic:'ti-backpack'},scout:{n:'斥候隊長',r:'前線',ic:'ti-binoculars'},foe:{n:'沉默帝國將軍',r:'敵軍',ic:'ti-skull'}};
@@ -346,6 +347,7 @@ const learned=lv=>ALL[lv].filter(c=>S.w[c.w]&&S.w[c.w].lv>0).length;
 const pop_=()=>Object.values(S.w).filter(x=>x.lv>0).length;
 const lost=()=>Object.keys(S.w).filter(w=>S.w[w].esc&&BYW[w]);
 const has=id=>!!S.bld[id];
+const bcost=b=>{const o={};Object.keys(b.cost).forEach(k=>o[k]=has('workshop')?Math.round(b.cost[k]*.8):b.cost[k]);return o};
 const afford=c=>Object.keys(c).every(k=>S.res[k]>=c[k]);
 const pay=c=>Object.keys(c).forEach(k=>S.res[k]-=c[k]);
 const costTxt=c=>Object.keys(c).map(k=>`<span style="color:${RES[k].c}"><i class="ti ${RES[k].ic}"></i>${c[k]}</span>`).join(' ');
@@ -412,12 +414,12 @@ function renderTown(){const a=S.age;let h='';
     const pool=ALL[AGES[a].lv].filter(c=>S.w[c.w]&&S.w[c.w].lv>0);if(a===0){dialog(SL(ST3.agePre),()=>runBattle({mode:'ageup',words:pick20(pool)}))}else runBattle({mode:'ageup',words:shuffle(pool).slice(0,15)})};
   const t=$('#town');t.innerHTML='';
   const tc=document.createElement('div');tc.className='bld built';tc.innerHTML='<i class="ti ti-building-community"></i><b>城鎮中心</b><small>帝國的起點</small>';t.append(tc);
-  BLD.forEach(b=>{if(b.reward&&!has(b.id)){const d=document.createElement('button');d.className='bld lock';d.innerHTML=`<i class="ti ti-gift"></i><b>${b.nm}</b><small>${b.reward}</small>`;d.onclick=()=>pop(b.reward,'#c2b292');t.append(d);return}const built=has(b.id),lockd=b.age>S.age,can=!built&&!lockd&&afford(b.cost);const d=document.createElement('button');
+  BLD.forEach(b=>{if(b.reward&&!has(b.id)){const d=document.createElement('button');d.className='bld lock';d.innerHTML=`<i class="ti ti-gift"></i><b>${b.nm}</b><small>${b.reward}</small>`;d.onclick=()=>pop(b.reward,'#c2b292');t.append(d);return}const built=has(b.id),lockd=b.age>S.age,can=!built&&!lockd&&afford(bcost(b));const d=document.createElement('button');
     d.className='bld'+(built?' built':lockd?' lock':can?' can':'');
-    d.innerHTML=`<i class="ti ${lockd?'ti-lock':b.ic}"></i><b>${b.nm}</b><small>${built?b.fx:lockd?AGES[b.age].nm+'解鎖':costTxt(b.cost)}</small>`;
+    d.innerHTML=`<i class="ti ${lockd?'ti-lock':b.ic}"></i><b>${b.nm}</b><small>${built?b.fx:lockd?AGES[b.age].nm+'解鎖':costTxt(bcost(b))}</small>`;
     d.onclick=()=>{if(built){pop(b.fx,'#e8b647');return}if(lockd){sfx.ng();pop(AGES[b.age].nm+'才能建造','#c2b292');return}
-      if(!afford(b.cost)){sfx.ng();vib(30);pop('資源不足','#d9534a');return}
-      pay(b.cost);S.bld[b.id]=1;save();sfx.build();vib([20,30,20]);pop(b.nm+' 完工！');renderRes();renderTown();
+      if(!afford(bcost(b))){sfx.ng();vib(30);pop('資源不足','#d9534a');return}
+      pay(bcost(b));S.bld[b.id]=1;save();sfx.build();vib([20,30,20]);pop(b.nm+' 完工！');renderRes();renderTown();
       if(b.id==='wonder')setTimeout(()=>dialog(ENDING),700)};t.append(d)})}
 
 /* campaigns L3 */
@@ -621,7 +623,7 @@ $('#resetBtn').onclick=()=>{$('#modalBody').innerHTML=`<p style="margin-top:0">�
   $('#modal').classList.add('on');$('#rNo').onclick=()=>$('#modal').classList.remove('on');$('#rYes').onclick=()=>{S=fresh();save();$('#modal').classList.remove('on');mapAge=null;go('map')}};
 
 $('#startBtn').onclick=()=>{sfx.horn();touchDay();if(!S.intro){S.intro=true;save();go('map');dialog(INTRO)}else go('map')};
-Promise.all([fetch('ceec-vocab-data.json').then(r=>r.json()),fetch('lexicon-empire-l3.json').then(r=>r.json())]).then(([d,st])=>{ST3=st;C3=st.campaigns;INTRO=SL(st.prologue);AGEUP[0]=SL(st.ageWin);[3,4,5,6].forEach(lv=>{ALL[lv]=d.filter(x=>x.lv===lv&&x.e).map(prep);ALL[lv].forEach(c=>{BYW[c.w]=c;(POOL[lv+c.g]=POOL[lv+c.g]||[]).push(c)});ORDER[lv]=shuffle(ALL[lv],rng(1000+lv))});
+Promise.all([fetch('ceec-vocab-data.json').then(r=>r.json()),fetch('lexicon-empire-l3.json').then(r=>r.json())]).then(([d,st])=>{ST3=st;C3=st.campaigns;(st.extra||[]).forEach(x=>d.push(x));INTRO=SL(st.prologue);AGEUP[0]=SL(st.ageWin);[3,4,5,6].forEach(lv=>{ALL[lv]=d.filter(x=>x.lv===lv&&x.e).map(prep);ALL[lv].forEach(c=>{BYW[c.w]=c;(POOL[lv+c.g]=POOL[lv+c.g]||[]).push(c)});ORDER[lv]=shuffle(ALL[lv],rng(1000+lv))});
   if(!S.c3){S.c3={};S.b3={};S.titles=[];C3.forEach(c=>c.chapters.forEach(x=>{if(x.words.every(w=>S.w[w]&&S.w[w].lv>0))S.c3[x.id]=1}));save()}go('title')})
  .catch(()=>{document.querySelector('.title-screen').innerHTML='<p>資料載入失敗，請確認網路後重新整理。</p>';go('title')});
 })();

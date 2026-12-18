@@ -23,7 +23,7 @@ b['reward']={'title':'豐年宴總管','bld':'kitchen','res':{'w':60,'g':40}}
 b.pop('boss',None)
 c['intro']=[{'s':'nar','zh':'麥田的收成已經入倉，村長決定舉辦第一場豐年宴。','en':'The harvest is safe in the barn. The village head decides to hold the first harvest feast.'}]
 c['hook']='收成變成食物，迎接第一場豐年宴';c['ic']='ti-tools-kitchen-2'
-c['next']='宴會上來了許多新客人，他們想留下，村莊要蓋更多房子。'
+c['next']=['宴會上來了許多新客人，他們想留下，村莊要蓋更多房子。','Many new guests came to the feast, and they want to stay. The village must build more houses.']
 del c['reward']
 json.dump(c,open('scripts/F-02.json','w'),ensure_ascii=False,indent=1)
 print(sum(len(ch['words']) for ch in c['chapters']))

@@ -1,0 +1,571 @@
+{
+ "chapters": [
+  {
+   "id": "F-03-01",
+   "nm": "第一間新屋",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "木匠一家是第一批留下來的客人。他們的新屋蓋好了,屋頂上有一根 chimney,屋裡有 couch 和嬰兒睡的 cradle,床上鋪著暖暖的 blanket。發明家倫先生送來一台 air-conditioner,說夏天一開,屋子就涼快。廚房裡的 faucet 一轉就有水。他笑著說:『英國人叫它 tap。』半夜,有人輕輕地 tap 著門,是鄰居來問候。",
+     "en": "The carpenter's family is the first to stay. Their new house is ready. It has a chimney on the roof, a couch, a cradle for the baby, and a warm blanket on the bed. The traveling inventor, Mr. Wren, gives them an air-conditioner and says it will keep the house cool in summer. The faucet in the kitchen gives water with one turn. He smiles and says, \"In British English, it is called a tap.\" Late at night, someone taps on the door gently. It is a neighbor saying hello."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "冊子上多了一張地圖,上面只有一間屋子。村長說:『別急,很快就不只一間了。』",
+     "en": "A map is added to your book. There is only one house on it. The chief says, \"Don't worry. Soon there will be many more.\""
+    }
+   ],
+   "words": [
+    "air-conditioner",
+    "blanket",
+    "couch",
+    "cradle",
+    "chimney",
+    "faucet",
+    "tap",
+    "tap (v.)"
+   ],
+   "q1": {
+    "air-conditioner": "The room is hot. Please turn on the ____.",
+    "blanket": "She covers the baby with a soft ____.",
+    "couch": "Dad is sleeping on the ____.",
+    "cradle": "The baby is sleeping in the ____.",
+    "chimney": "Smoke goes up through the ____.",
+    "faucet": "Turn off the ____. Water is dripping.",
+    "tap": "In British English, people say ____ for faucet.",
+    "tap (v.)": "I heard someone ____ on the door gently."
+   },
+   "q2": {
+    "t": "Smoke rises from the (1)____. Inside, a baby sleeps in a (2)____ under a soft (3)____. The father rests on the (4)____.",
+    "a": [
+     "chimney",
+     "cradle",
+     "blanket",
+     "couch"
+    ]
+   },
+   "q3": {
+    "s": [
+     "The carpenter's family moves into the new house.",
+     "The baby falls asleep in the cradle.",
+     "Mr. Wren turns on the air-conditioner.",
+     "The room becomes cool.",
+     "The neighbors come to say hello."
+    ],
+    "a": "ACDBE"
+   },
+   "apart": [
+    [
+     "faucet",
+     "tap"
+    ],
+    [
+     "tap",
+     "tap (v.)"
+    ]
+   ]
+  },
+  {
+   "id": "F-03-02",
+   "nm": "旅店的大廳",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "村長決定蓋一間旅店,讓往來的商人有地方住。屋子剛立起來,工人們就忙著搬 furniture。他們把外套掛在 hallway,用 ladder 爬上屋頂,在 lobby 裡鋪地板。門上的 knob 轉起來有點緊,工頭說:『手邊要有一把 handy 的工具。』屋外那片 lawn 雜草很多,地板上也都是灰塵,只好拿 mop 來擦。",
+     "en": "The chief decides to build an inn for the traders who come and go. As soon as the house stands, the workers move in the furniture. They hang their coats in the hallway, climb the ladder to the roof, and lay the floor of the lobby. The knob on the door is a little tight, and the foreman says, \"You should keep a handy tool nearby.\" The lawn outside is full of weeds, and the floor is covered in dust, so someone takes a mop to clean it."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "旅店的大門終於打開。第一個住客,是一位背著大包的商人。",
+     "en": "At last, the door of the inn opens. The first guest is a trader with a big bag on his back."
+    }
+   ],
+   "words": [
+    "furniture",
+    "hallway",
+    "handy",
+    "knob",
+    "ladder",
+    "lawn",
+    "lobby",
+    "mop"
+   ],
+   "q1": {
+    "furniture": "We need new ____ for the house: a table and four chairs.",
+    "hallway": "Please hang your coat in the ____.",
+    "handy": "The tool is very ____ when you need to fix something quickly.",
+    "knob": "Turn the ____ to open the door.",
+    "ladder": "He climbed the ____ to fix the roof.",
+    "lawn": "The children play on the green ____.",
+    "lobby": "Please wait for me in the ____ of the inn.",
+    "mop": "The floor is wet, so use a ____."
+   },
+   "q2": {
+    "t": "The workers put their coats in the (1)____. One of them climbs a (2)____ to the roof. The door (3)____ is too tight, so they have to fix it. In front of the inn, a green (4)____ is waiting for the guests.",
+    "a": [
+     "hallway",
+     "ladder",
+     "knob",
+     "lawn"
+    ]
+   },
+   "q3": {
+    "s": [
+     "The workers carry the furniture into the inn.",
+     "They put it in the lobby.",
+     "Then they find that the floor is dirty.",
+     "One of them uses a mop.",
+     "The lobby looks clean at last."
+    ],
+    "a": "ABCDE"
+   }
+  },
+  {
+   "id": "F-03-03",
+   "nm": "打掃日",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "旅店開張前,安娜帶著孩子們大掃除。她遞給米亞一把 broom,要她掃地;客房裡鋪好柔軟的 rug。老僕人拿著舊 rag 擦窗,小男孩坐在 stool 上看。洗腳用的 tub 要先放 plug 才能裝水。櫃台旁放著一本 pad,讓客人寫下名字,桌上還有一盒 tissue。",
+     "en": "Before the inn opens, Anna leads the children in a big cleaning day. She gives Mia a broom to sweep the floor, and a soft rug is laid in the guest room. An old servant wipes the window with a rag while a little boy sits on a stool and watches. The tub for washing feet needs a plug before it can hold water. Next to the desk there is a pad for guests to write their names, and a box of tissue on the table."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "冊子上寫下一條規則:好客的人,先把家整理乾淨。",
+     "en": "You write a new rule in your book: A good host keeps the house clean first."
+    }
+   ],
+   "words": [
+    "broom",
+    "rug",
+    "rag",
+    "stool",
+    "tub",
+    "plug",
+    "pad",
+    "tissue"
+   ],
+   "q1": {
+    "broom": "Sweep the floor with a ____.",
+    "rug": "A soft ____ lies on the floor.",
+    "rag": "He wiped the table with an old ____.",
+    "stool": "She sat on a small wooden ____.",
+    "tub": "The child washed his feet in a wooden ____.",
+    "plug": "Put the ____ in the tub before you fill it with water.",
+    "pad": "Write your name on the ____ of paper.",
+    "tissue": "I need a ____ to clean my nose."
+   },
+   "q2": {
+    "t": "Mia sweeps the floor with a (1)____. She puts a soft (2)____ in the guest room. A little boy sits on a (3)____ and watches. At the end of the day, the guests will wash their feet in a (4)____.",
+    "a": [
+     "broom",
+     "rug",
+     "stool",
+     "tub"
+    ]
+   },
+   "q3": {
+    "s": [
+     "Anna gives Mia a broom.",
+     "Mia sweeps the floor.",
+     "Then she lays a rug in the room.",
+     "The boy wipes the window with a rag.",
+     "The room is ready for the guests."
+    ],
+    "a": "ABCDE"
+   }
+  },
+  {
+   "id": "F-03-04",
+   "nm": "浴室與保姆",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "第一位住客是商人。他向 housekeeper 要熱水,拿出 shampoo 洗頭,又用 razor 去 shave。換下來的衣服,他請人拿去 laundry。孩子們很好奇,圍著他問東問西,年輕的 nanny 趕緊把孩子帶走。商人哈哈大笑:『我昨天睡在河邊一間小 hut 裡,今天終於可以好好休息了。』",
+     "en": "The first guest is a trader. He asks the housekeeper for hot water, washes his hair with shampoo, and shaves with a razor. He sends his dirty clothes to the laundry. The children are curious and crowd around him with questions, so the young nanny quickly takes them away. The trader laughs and says, \"Last night, I slept in a small hut by the river. Today, I can finally rest well.\""
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "商人睡了一個好覺。隔天早上,他說要帶更多朋友來。",
+     "en": "The trader sleeps well. The next morning, he says he will bring more friends."
+    }
+   ],
+   "words": [
+    "shampoo",
+    "razor",
+    "shave",
+    "laundry",
+    "housekeeper",
+    "nanny",
+    "hut"
+   ],
+   "q1": {
+    "shampoo": "She washes her hair with ____.",
+    "razor": "He uses a ____ every morning.",
+    "shave": "My father will ____ before work.",
+    "laundry": "Take the dirty clothes to the ____.",
+    "housekeeper": "The ____ manages the work in a big house.",
+    "nanny": "The ____ looks after the baby while the mother works.",
+    "hut": "They stayed in a small ____ near the river."
+   },
+   "q2": {
+    "t": "The trader washes his hair with (1)____. His dirty clothes go to the (2)____. The children are taken away by the (3)____. The trader says that last night he slept in a small (4)____.",
+    "a": [
+     "shampoo",
+     "laundry",
+     "nanny",
+     "hut"
+    ]
+   },
+   "q3": {
+    "s": [
+     "The trader asks for hot water.",
+     "He washes his hair and shaves.",
+     "Then he sends his clothes to the laundry.",
+     "The children gather around him.",
+     "The nanny takes them away."
+    ],
+    "a": "ABCDE"
+   }
+  },
+  {
+   "id": "F-03-05",
+   "nm": "新街區",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "旅店生意好,更多人搬來。村長畫了一張新地圖:舊村在中心,新屋在 suburb。老工匠看著新街區的 neighborhood,忍不住想念他的 hometown。村長計畫在這裡蓋學校的 campus、一間 gymnasium、一間畫家的 studio,還有一座 clinic。",
+     "en": "The inn does well, and more people move in. The chief draws a new map: the old village is in the center, and new houses are in the suburb. The old craftsman looks at the new neighborhood and cannot help missing his hometown. The chief plans a school campus, a gymnasium, a painter's studio, and a clinic."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "冊子上,小鎮的輪廓越來越清楚了。",
+     "en": "In your book, the shape of the town becomes clearer and clearer."
+    }
+   ],
+   "words": [
+    "hometown",
+    "neighborhood",
+    "suburb",
+    "campus",
+    "gymnasium",
+    "studio",
+    "clinic"
+   ],
+   "q1": {
+    "hometown": "He misses his ____ and wants to go back.",
+    "neighborhood": "Our ____ is quiet. Everyone knows each other.",
+    "suburb": "They live in the ____, far from the busy center.",
+    "campus": "The students walk across the ____.",
+    "gymnasium": "We play basketball in the ____.",
+    "studio": "The painter works in his ____.",
+    "clinic": "The doctor in the ____ gave her some medicine."
+   },
+   "q2": {
+    "t": "Many new houses are built in the (1)____. The school will have a big (2)____. A painter plans to open a (3)____ near the lake. A small (4)____ will help sick villagers.",
+    "a": [
+     "suburb",
+     "campus",
+     "studio",
+     "clinic"
+    ]
+   },
+   "q3": {
+    "s": [
+     "The chief draws a new map.",
+     "The old village is in the center.",
+     "New houses are built in the suburb.",
+     "The old craftsman misses his hometown.",
+     "The chief invites him to design the new gymnasium."
+    ],
+    "a": "ABCDE"
+   }
+  },
+  {
+   "id": "F-03-06",
+   "nm": "窯與陶器",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "新窯燒出了第一批陶器。老工匠教年輕人做 pottery,桌上有厚實的 ceramic 碗,也有薄薄白白的 porcelain 盤。門把是 brass 做的,窗簾是 linen 的。倫先生帶來一顆會發光的 bulb,還有一個很輕的 plastic 瓶子,工匠們都看呆了。",
+     "en": "The new kiln produces the first batch of pottery. The old craftsman teaches the young people to make it. On the table there are thick ceramic bowls and thin white porcelain plates. The door handles are made of brass, and the curtains are made of linen. Mr. Wren brings a glowing bulb and a very light plastic bottle, and the craftsmen stare in surprise."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "那一夜,村裡第一次有了不是火光的光。",
+     "en": "That night, for the first time, the village has a light that is not fire."
+    }
+   ],
+   "words": [
+    "bulb",
+    "plastic",
+    "ceramic",
+    "porcelain",
+    "pottery",
+    "brass",
+    "linen"
+   ],
+   "q1": {
+    "bulb": "The room is bright after he changes the light ____.",
+    "plastic": "This bottle is made of ____, and it is very light.",
+    "ceramic": "The ____ bowl is made of clay and is very strong.",
+    "porcelain": "The ____ plates are thin and white. They are very expensive.",
+    "pottery": "She learns to make ____ with clay.",
+    "brass": "The door handle is made of ____, a yellow metal.",
+    "linen": "The shirt is made of ____. It is cool in summer."
+   },
+   "q2": {
+    "t": "The new kiln makes (1)____. The door handle is made of (2)____. The curtains are made of (3)____. Mr. Wren takes out a small (4)____ that gives light.",
+    "a": [
+     "pottery",
+     "brass",
+     "linen",
+     "bulb"
+    ]
+   },
+   "q3": {
+    "s": [
+     "The old craftsman lights the kiln.",
+     "The young people make bowls and plates.",
+     "After a day, they take them out.",
+     "Mr. Wren shows a bulb.",
+     "Everyone stares at the light."
+    ],
+    "a": "ABCDE"
+   },
+   "apart": [
+    [
+     "ceramic",
+     "porcelain",
+     "pottery"
+    ]
+   ]
+  },
+  {
+   "id": "F-03-07",
+   "nm": "工具房",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "小鎮的廣場要立一座雕像,工人運來了白色的 marble。夜裡,人們點起 wax 做的蠟燭。木匠把每個 screw 都擰緊,用 tack 把告示貼在牆上。雪快來了,人們用 shovel 清出路面,小孩拿小 spade 在花圃裡種樹。每個家庭都分到一組 kit,放著簡單的修理工具。",
+     "en": "The workers bring white marble for a statue in the square. At night, people light candles made of wax. The carpenter tightens every screw and uses tacks to put notices on the wall. As snow comes, people clear the road with shovels, and children plant trees with small spades in the flower bed. Every family receives a repair kit with simple tools."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "廣場上有了第一座雕像,雕像的底座上,刻著一句話:『每一個字,都是一塊疆土。』",
+     "en": "The square has its first statue. On its base, these words are cut into the stone: \"Every word is a piece of land.\""
+    }
+   ],
+   "words": [
+    "marble",
+    "wax",
+    "screw",
+    "tack",
+    "shovel",
+    "spade",
+    "kit"
+   ],
+   "q1": {
+    "marble": "The statue is made of white ____.",
+    "wax": "The candle is made of ____.",
+    "screw": "He used a ____ to fix the board.",
+    "tack": "She put the paper on the wall with a ____.",
+    "shovel": "He cleared the snow with a big ____.",
+    "spade": "She planted a small tree with her little ____.",
+    "kit": "Every house needs a tool ____."
+   },
+   "q2": {
+    "t": "The statue is made of (1)____. At night, people light candles made of (2)____. The carpenter tightens each (3)____. Every family gets a repair (4)____.",
+    "a": [
+     "marble",
+     "wax",
+     "screw",
+     "kit"
+    ]
+   },
+   "q3": {
+    "s": [
+     "The workers bring the marble.",
+     "They put it in the center of the square.",
+     "At night, people light wax candles.",
+     "The carpenter checks every screw.",
+     "The statue stands firm in the dark."
+    ],
+    "a": "ABCDE"
+   },
+   "notes": [
+    "spade 也指撲克牌的黑桃;marble 另有「彈珠」的意思,可在後續複習時換義出題。"
+   ],
+   "apart": [
+    [
+     "shovel",
+     "spade"
+    ]
+   ]
+  },
+  {
+   "id": "F-03-08",
+   "nm": "新家人",
+   "open": [
+    {
+     "s": "nar",
+     "zh": "秋天結束前,又來了一戶人家:羅斯先生帶著新婚的妻子和兩個孩子。安娜是孩子們的 stepmother,羅斯先生是 stepfather,而湯姆是他們的 stepchild。湯姆有一個 twin 妹妹,兩個人長得一模一樣。年輕的 maid 負責打掃房間,她在窗邊放了一個 vase。倫先生拿出一張明信片,上面是遠方城市的 skyscraper,孩子們看得目瞪口呆。",
+     "en": "Before autumn ends, another family arrives. Mr. Ross comes with his new wife and two children. Anna becomes the children's stepmother, and Mr. Ross is the stepfather. Tom is a stepchild in the family, and he has a twin sister who looks just like him. A young maid cleans the rooms, and she puts a vase by the window. Mr. Wren takes out a postcard with a skyscraper from a far city, and the children stare in wonder."
+    }
+   ],
+   "end": [
+    {
+     "s": "nar",
+     "zh": "冊子寫到這裡,窗外的第一片雪落了下來。",
+     "en": "As you write this page, the first snowflake falls outside the window."
+    }
+   ],
+   "words": [
+    "maid",
+    "skyscraper",
+    "stepchild",
+    "stepfather",
+    "stepmother",
+    "twin",
+    "vase"
+   ],
+   "q1": {
+    "maid": "The ____ cleans the rooms in the inn.",
+    "skyscraper": "In the picture, a ____ is taller than a hundred houses.",
+    "stepchild": "Mr. Ross's new wife has a son from before. To Mr. Ross, the boy is a ____.",
+    "stepfather": "Tom's mother married Mr. Ross, so Mr. Ross is his ____.",
+    "stepmother": "Anna married Lily's father, so Anna is Lily's ____.",
+    "twin": "She has a ____ brother who looks just like her.",
+    "vase": "She put flowers in a ____."
+   },
+   "q2": {
+    "t": "The (1)____ cleans the room every morning. She puts a (2)____ of flowers by the window. Tom has a (3)____ sister. In Mr. Wren's postcard, they see a tall (4)____.",
+    "a": [
+     "maid",
+     "vase",
+     "twin",
+     "skyscraper"
+    ]
+   },
+   "q3": {
+    "s": [
+     "A new family arrives at the inn.",
+     "The children meet their new stepmother.",
+     "Tom introduces his twin sister.",
+     "Mr. Wren shows them a postcard.",
+     "They all look at the tall skyscraper."
+    ],
+    "a": "ABCDE"
+   }
+  }
+ ],
+ "notes": [
+  "faucet 與 tap1 同義,不放在同一題選項。tap1 是名詞,tap2 是動詞或名詞,出題時要看詞性。",
+  "ceramic、porcelain、pottery 意思相近,出題時各用不同情境:材料、價格、製作。",
+  "stepchild、stepfather、stepmother 處理家庭關係時用中性、溫暖的語氣,不放入負面刻板印象。maid 在字表的主要義是「少女」,故事中採「在家中幫忙的年輕女子」,審稿時請確認用法。"
+ ],
+ "id": "F-03",
+ "nm": "城鎮與家宅",
+ "boss": {
+  "nm": "迷路的夜風",
+  "open": [
+   {
+    "s": "nar",
+    "zh": "第一片雪落下的那一夜,一陣奇怪的風吹進小鎮。它吹歪了門,吹掉了屋瓦,把工具藏到屋頂。它不是壞風,只是想找回家的路。要讓它安靜,你得把房子一處一處修好。",
+    "en": "On the night the first snow falls, a strange wind blows into the town. It pushes the doors open, blows tiles off the roofs, and hides the tools on top of the houses. It is not a bad wind. It only wants to find its way home. To calm it, you must fix the houses one by one."
+   }
+  ],
+  "win": [
+   {
+    "s": "nar",
+    "zh": "風停了。屋子靜靜地站在雪裡,每一扇窗都亮著。風在屋頂轉了一圈,像是在說謝謝,然後安心地離開了。",
+    "en": "The wind stops. The houses stand quietly in the snow, and every window is bright. The wind goes around the roof once, as if to say thank you, and then leaves in peace."
+   }
+  ],
+  "q1": {
+   "furniture": "We need new ____ for the house: a table and four chairs.",
+   "ladder": "He climbed a ____ to fix the roof.",
+   "broom": "Sweep the floor with a ____.",
+   "nanny": "The ____ takes care of the baby while the parents work.",
+   "clinic": "The doctor in the ____ gave him some medicine.",
+   "shovel": "He cleared the snow with a ____."
+  },
+  "q2": {
+   "t": "Smoke rises from the (1)____. Guests wait in the (2)____ of the inn. Their coats hang in the (3)____. On the table by the window, there is a (4)____ of flowers.",
+   "a": [
+    "chimney",
+    "lobby",
+    "hallway",
+    "vase"
+   ]
+  },
+  "read": {
+   "t": "Mr. Wren shows the villagers a small bulb. In the evening, he turns it on in the lobby of the inn. The room becomes bright. The children are surprised, and the old craftsman says, \"Even a small light can make a house warm.\"",
+   "q": [
+    {
+     "q": "Where does Mr. Wren turn on the bulb?",
+     "o": [
+      "In the lobby of the inn.",
+      "In the hallway of a new house.",
+      "In the clinic.",
+      "In the gymnasium."
+     ]
+    },
+    {
+     "q": "What does the old craftsman say?",
+     "o": [
+      "Even a small light can make a house warm.",
+      "A bulb is better than a fire.",
+      "The children should go to bed early.",
+      "Every house needs a big window."
+     ]
+    }
+   ]
+  },
+  "ic": "ti-wind",
+  "reward": {
+   "title": "築城者",
+   "bld": "workshop",
+   "res": {
+    "w": 60,
+    "s": 60
+   }
+  }
+ },
+ "intro": [
+  {
+   "s": "nar",
+   "zh": "空盤王留下了金幣，宴會上的客人也想留在格林菲爾德。村長決定，把村莊蓋成小鎮。",
+   "en": "The Empty Plate King left his gold, and the guests from the feast want to stay in Greenfield. The chief decides to turn the village into a town."
+  }
+ ],
+ "hook": "新居民湧入，村莊要蓋成小鎮",
+ "ic": "ti-home",
+ "next": [
+  "第一場雪落下了，村民們需要冬衣。",
+  "The first snow has fallen. The villagers need winter clothes."
+ ],
+ "extra": [
+  {
+   "w": "tap (v.)",
+   "lv": 3,
+   "m": "vt.vi.輕拍，輕敲",
+   "c": "tap on the door 輕敲門；tap sb. on the shoulder 輕拍某人的肩膀",
+   "e": "Someone tapped on the window, and I looked up from my book."
+  }
+ ]
+}

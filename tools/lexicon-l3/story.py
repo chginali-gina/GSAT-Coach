@@ -90,11 +90,11 @@ dict(nm='旅人的動物故事',words='tortoise kangaroo beast creature tame paw
  q2=('The traveler has a dog that likes to (1)____ its tail. He also keeps an old (2)____ in a box. "It is a quiet (3)____," he says. "It is very (4)____, so it never bites."',['wag','tortoise','creature','tame']),
  q3=(['The traveler arrives at the village.','His dog runs to the children.','It wags its tail and gives them its paw.','The children laugh and sit around the traveler.','He begins to tell a story about a kangaroo.'],'ABCDE'),
  end=[('nar','冊子第七頁畫滿了動物。孩子們說，長大也要去遠方看看。','Page seven is full of animals. The children say they will travel far away when they grow up.')]),
-dict(nm='農具與磨坊',words='spade shovel mill load bait sack',
- open=[('nar','冬天快到了，麥子要送到 mill 磨成麵粉。大家拿起 spade 和 shovel 清出道路，麥子一次運一 load，磨好的麵粉裝進 sack。','Winter is near. The wheat must go to the mill to become flour. Everyone clears the road with spades and shovels. They move the wheat one load at a time and put the flour into sacks.'),
+dict(nm='農具與磨坊',words='mill load bait sack dust heap dump',
+ open=[('nar','冬天快到了，麥子要送到 mill 磨成麵粉。大家把麥子一次運一 load，dump 在磨坊旁堆成一大 heap。磨好的麵粉裝進 sack，空氣裡飄著白色的 dust。','Winter is near. The wheat must go to the mill to become flour. The farmers move the wheat one load at a time and dump it onto a big heap beside the mill. The flour goes into sacks, and white dust fills the air.'),
        ('nar','只有一個小男孩偷偷在挖蟲，想拿來當 bait 去河邊釣魚。','But one little boy is digging for worms. He wants to use them as bait at the river.')],
- q1={'sack':'They put the flour into a big ____ and carry it home.','spade':'He used a ____ to dig a hole for the young tree.','shovel':'After the snow stopped, we used a ____ to clear the road.','mill':'The farmers take their wheat to the ____ to make flour.','load':'The wagon is carrying a heavy ____ of wood.','bait':'My uncle puts a worm on the hook as ____.'},
- q2=('In the morning, the farmers put a big (1)____ of wheat on the wagon. They drive it to the (2)____ by the river. A boy holds open a (3)____ for the flour, and his father cleans the road with a (4)____.',['load','mill','sack','shovel']),
+ q1={'sack':'They put the flour into a big ____ and carry it home.','dust':'After the flour is made, white ____ covers everything in the mill.','heap':'There is a big ____ of wheat next to the mill.','dump':'Don\'t ____ the wheat on the wet ground. Put it on the dry floor.','mill':'The farmers take their wheat to the ____ to make flour.','load':'The wagon is carrying a heavy ____ of wood.','bait':'My uncle puts a worm on the hook as ____.'},
+ q2=('In the morning, the farmers put a big (1)____ of wheat on the wagon. They drive it to the (2)____ by the river. A boy holds open a (3)____ for the flour, and soon everyone is covered in white (4)____.',['load','mill','sack','dust']),
  q3=(['The farmers put the wheat on the wagon.','They drive to the mill.','The mill turns the wheat into flour.','They carry the flour bags home.','That night, the village has fresh bread.'],'ABCDE'),
  end=[('nar','麥子變成了麵粉，冊子也寫到第八頁。可是遠方的天空，吹來一陣冷風……','The wheat has become flour, and your book has reached page eight. But a cold wind is blowing from the far sky...')]),
 ]
@@ -102,12 +102,16 @@ f1words=[w for c in F1 for w in c['words'].split()]
 assert sorted(f1words)==sorted(w for w,k in asg.items() if k=='F-01'),(set(f1words)^set(w for w,k in asg.items() if k=='F-01'))
 for c in F1:
   for w in c['words'].split(): assert w in c['q1'],w
+AUTH={};EXTRA=[]
+import glob
+for f in sorted(glob.glob(os.path.join(H,'scripts/F-[0-9][0-9].json'))):
+  a=json.load(open(f));AUTH[a['id']]=a
 camps=[]
 for (cid,nm,hook,ic,izh,ien,bnm,bic,bin_,bwin) in CAMP:
   ws_=[w for w,k in asg.items() if k==cid]
   ch=[]
-  if cid=='F-02':
-    A=json.load(open(os.path.join(H,'scripts/F-02.json')));ch=A['chapters']
+  A=AUTH.get(cid)
+  if A:ch=A['chapters']
   elif cid=='F-01':
     for i,c in enumerate(F1):
       ch.append({'id':f'{cid}-{i+1:02d}','nm':c['nm'],'words':c['words'].split(),'open':[ln(*x) for x in c['open']],'end':[ln(*x) for x in c['end']],
@@ -117,14 +121,15 @@ for (cid,nm,hook,ic,izh,ien,bnm,bic,bin_,bwin) in CAMP:
     for i in range(n):ch.append({'id':f'{cid}-{i+1:02d}','nm':f'第 {i+1} 章','words':ws_[k:k+per[i]]});k+=per[i]
   c={'id':cid,'nm':nm,'hook':hook,'ic':ic,'chapters':ch,'boss':{'nm':bnm,'ic':bic,'open':[ln(*x) for x in bin_],'win':[ln(*x) for x in bwin] if bwin else None}}
   if izh:c['intro']=[ln('nar',izh,ien)]
-  if cid=='F-02':
-    c['intro']=A['intro'];c['hook']=A['hook'];c['boss']=A['boss'];c['boss']['win']=A['boss']['win']+[ln('elin',A['next'],'Many new guests came to the feast, and they want to stay. The village must build more houses.')];c['notes']=A['notes']
+  if A:
+    c['intro']=A['intro'];c['hook']=A['hook'];c['boss']=A['boss'];c['boss']['win']=A['boss']['win']+[ln('elin',*A['next'])];c['notes']=A['notes']
+    EXTRA.extend(A.get('extra',[]))
   if cid=='F-01':
     c['boss']['read']={'t':'It is the night before the frost. The farmers carry the last bags of wheat to the barn. A shepherd brings his flock into the stable. In the greenhouse, a small bud is still alive.',
       'q':[{'q':'Where do the farmers put the wheat?','o':['In the barn.','In the greenhouse.','In the stable.','At the mill.']},
            {'q':'What does the shepherd do?','o':['He brings his flock into the stable.','He cuts the last of the wheat.','He waters the bud in the greenhouse.','He fixes the scarecrow.']}]}
   camps.append(c)
-out={'level':3,'prologue':[ln('nar','春天來到王國邊境的小村莊格林菲爾德。你是新來的書記官，背包裡只有一支筆和一本空白的冊子。','Spring has come to Greenfield, a small village at the edge of the kingdom. You are the new clerk. You have only a pen and an empty book.'),
+out={'level':3,'extra':EXTRA,'prologue':[ln('nar','春天來到王國邊境的小村莊格林菲爾德。你是新來的書記官，背包裡只有一支筆和一本空白的冊子。','Spring has come to Greenfield, a small village at the edge of the kingdom. You are the new clerk. You have only a pen and an empty book.'),
   ln('elin','這裡缺糧、缺路，也缺會讀會寫的人。','The villagers say, "We need food, roads, and someone who can read and write."'),
   ln('elin','我是村長艾琳。你每學會一個字，冊子就多一頁，村裡也多一位幫手。','I am Elin, the village head. Each new word you learn adds a page to your book and a helper to our village.'),
   ln('elin','名詞帶回木材、動詞帶回糧食、形容詞帶回石材，其他詞帶回黃金。用它們到「城鎮」蓋農田和伐木場吧。','Nouns bring wood, verbs bring food, adjectives bring stone, and other words bring gold. Use them to build in the town.'),

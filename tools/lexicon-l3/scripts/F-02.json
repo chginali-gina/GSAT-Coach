@@ -440,5 +440,8 @@
  ],
  "hook": "收成變成食物，迎接第一場豐年宴",
  "ic": "ti-tools-kitchen-2",
- "next": "宴會上來了許多新客人，他們想留下，村莊要蓋更多房子。"
+ "next": [
+  "宴會上來了許多新客人，他們想留下，村莊要蓋更多房子。",
+  "Many new guests came to the feast, and they want to stay. The village must build more houses."
+ ]
 }
