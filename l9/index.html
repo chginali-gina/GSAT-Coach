@@ -487,7 +487,7 @@ const VOCAB=[
 ];
 const VMAP={}; VOCAB.forEach(v=>VMAP[v[0]]=v);
 VMAP['lunar calendar']=['lunar calendar','n.','a calendar based on the moon’s cycles','農曆'];
-VMAP['emerges']=VMAP.emerge; VMAP['throngs']=VMAP.throng; VMAP['designated']=VMAP.designate;
+VMAP['emerges']=VMAP.emerge; VMAP['unifies']=VMAP.unify; VMAP['throngs']=VMAP.throng; VMAP['designated']=VMAP.designate;
 
 /* ---------------- 五幕內容 ---------------- */
 // 課文片段：[文字] 或 ['w','詞'] 可點詞彙，['c','詞'] 關鍵線索
@@ -495,7 +495,7 @@ const ACTS=[
 {n:1,emb:'icon-jiaobei',title:['燈會擲筊','The Lantern Festival Oracle'],skill:['閱讀與字彙','Reading & Vocabulary'],
  goal:['了解進香日期怎麼決定，學會本幕關鍵字。','Learn how the pilgrimage date is decided and master the key words.'],
  guide:['歡迎來到鎮瀾宮，特使！點課文裡虛線的單字可以看意思。先看看進香的日子是怎麼決定的。','Welcome to Zhenlan Temple, Envoy! Tap any dashed word in the scroll to see its meaning. Let’s find out how the pilgrimage date is decided.'],
- scroll:['The annual ',['w','pilgrimage'],', which honors the sea goddess Mazu, sets out from Dajia’s Zhenlan Temple around her birthday on Taiwan’s ',['c','lunar calendar'],'. During the Lantern Festival, temple ',['c','authorities'],' ',['c','cast'],' two half-moon-shaped wooden blocks to decide the exact departure schedule. The journey lasts nine days and eight nights and covers about 300 kilometers on foot.'],
+ scroll:['The annual ',['w','pilgrimage'],', which honors the sea goddess Mazu, sets out from Dajia’s Zhenlan Temple around her birthday on Taiwan’s ',['c','lunar calendar'],'. During the Lantern Festival, temple ',['c','authorities'],' ',['c','cast'],' two half-moon-shaped wooden blocks to decide the exact departure schedule. The journey lasts nine days and eight nights and covers about 300 kilometers on foot. Year after year, this great pilgrimage ',['w','unifies'],' believers in deep ',['w','devotion'],'.'],
  items:[
   {id:'a1f',type:'fill',title:['字彙熱身','Word warm-up'],q:'Complete the envoy’s notes with the right words.',
    bank:['pilgrimage','authorities','cast','devotion','unify','pavement','explosive'],
@@ -503,8 +503,8 @@ const ACTS=[
     {id:'a1f1',pre:'Every year, thousands of believers join the ',post:' to honor Mazu.',ans:'pilgrimage',src:'The annual pilgrimage, which honors the sea goddess Mazu…',fb:['要一個名詞：「為了宗教目的的旅程」。','You need a noun: a journey for religious reasons.']},
     {id:'a1f2',pre:'Temple ',post:' decide when the journey will begin.',ans:'authorities',src:'During the Lantern Festival, temple authorities cast…',fb:['誰有權力做決定？要一個複數名詞。','Who has the power to decide? Use a plural noun.']},
     {id:'a1f3',pre:'They ',post:' two wooden blocks to ask for Mazu’s answer.',ans:'cast',src:'…cast two half-moon-shaped wooden blocks…',fb:['「擲」筊的動作是哪個動詞？','Which verb means "throw for a special purpose"?']},
-    {id:'a1f4',pre:'Walking for nine days shows the pilgrims’ deep ',post:'.',ans:'devotion',src:'(Act 2) …thousands of believers in deep devotion…',fb:['deep 後面接名詞，意思是「虔誠」。','After "deep," use a noun meaning strong religious love.']},
-    {id:'a1f5',pre:'The festival helps ',post:' people from many different towns.',ans:'unify',src:'(Title) A Great Pilgrimage That Unifies the People',fb:['helps 後面接原形動詞，意思是「使團結」。','After "helps," use a base verb meaning "bring together."']}
+    {id:'a1f4',pre:'Walking for nine days shows the pilgrims’ deep ',post:'.',ans:'devotion',src:'…this great pilgrimage unifies believers in deep devotion.',fb:['deep 後面接名詞，意思是「虔誠」。','After "deep," use a noun meaning strong religious love.']},
+    {id:'a1f5',pre:'The festival helps ',post:' people from many different towns.',ans:'unify',src:'Year after year, this great pilgrimage unifies believers…',fb:['helps 後面接原形動詞，意思是「使團結」。','After "helps," use a base verb meaning "bring together."']}
    ],
    hints:[{t:['先判斷空格要名詞還是動詞，看空格前後的字。','Decide whether each blank needs a noun or a verb.']},{t:['第一個還沒填對的空格，看這句：','For the first blank you haven’t got right, read this:'],quote:true},{t:['幫你揭曉一格。','One blank will be filled in for you.'],act:'reveal'}]},
   {id:'a1m',type:'mc',title:['閱讀理解','Comprehension'],q:'Who decides the exact departure schedule, and how?',
@@ -526,7 +526,7 @@ const ACTS=[
   {id:'a2s',type:'sort',title:['特徵分類','Sort the facts'],q:'Is each fact about Dajia, Baishatun, or both?',
    bins:[['大甲','Dajia'],['白沙屯','Baishatun'],['兩者皆是','Both']],
    cards:[['a2s1','Starts at Zhenlan Temple',0],['a2s2','Mazu rides in a pink sedan chair',1],['a2s3','Honors the sea goddess Mazu',2],
-          ['a2s4','Always lasts nine days and eight nights',0],['a2s5','Has no fixed route or duration',1],['a2s6','Takes place in the third lunar month',2],
+          ['a2s4','Always lasts nine days and eight nights',0],['a2s5','Has no fixed route or duration',1],['a2s6','Its date is decided by casting moon blocks',2],
           ['a2s7','Goes to Fengtian Temple in Xingang',0],['a2s8','Starts at Gongtian Temple in Miaoli',1],['a2s9','Unifies thousands of believers',2]],
    hints:[{t:['大甲 = 固定行程；白沙屯 = 粉紅轎、不固定。','Dajia = fixed schedule; Baishatun = pink sedan chair, nothing fixed.']},{t:['每一類剛好 3 張。「兩者皆是」是兩個進香共同的特點。','Each group has exactly 3 cards. "Both" means true for both pilgrimages.']},{t:['幫你放對一張卡。','One card will be placed for you.'],act:'reveal'}]},
   {id:'a2m',type:'mc',title:['對照句','Contrast sentence'],q:'Which sentence compares the two pilgrimages correctly?',
@@ -603,7 +603,7 @@ const ACTS=[
           ['a5s7','Burn fewer, eco-friendly incense sticks',0],['a5s8','Stop believers from kneeling for blessings',1],['a5s9','Use disposable plates at every stop',2]],
    hints:[{t:['好方案要同時保留 devotion 和 hospitality，又減少空污和垃圾。','A good idea keeps devotion and hospitality and also cuts pollution and waste.']},{t:['每一類剛好 3 張。','Each group has exactly 3 cards.']}]},
   {id:'a5m',type:'mc',title:['最佳方案','Best plan'],q:'Which plan best balances tradition and the environment?',
-   opts:['Keep all the firecrackers but ask pilgrims to wear masks.','Switch to paper cups and plates so the waste can be recycled.','Replace most firecrackers with digital sound effects and set up reusable tableware stations.','Let only temple staff walk the route to reduce the crowds.'],ans:2,
+   opts:['Keep every firecracker but ask all pilgrims to wear masks.','Switch to paper cups and plates so the waste can be recycled.','Use digital firecracker sounds and hand out reusable bowls.','Let only temple staff walk the route to reduce the crowds.'],ans:2,
    fb:{0:['口罩只保護個人，空氣還是被污染了。','Masks protect people a little, but the air is still polluted.'],1:['紙杯紙盤還是一次性用品，垃圾沒有變少。','Paper cups and plates are still single-use, so waste stays high.'],3:['這樣就失去「團結眾人」的意義，傷害了傳統。','That loses the spirit of unifying people and hurts the tradition.']},
    ok:['很棒的 SDGs 方案！保留熱鬧與款待，同時減少 PM2.5 和垃圾。','Great SDGs thinking! It keeps the festive spirit and hospitality while cutting PM2.5 and waste.'],
    hints:[{t:['想一想：哪一個同時處理「空污」和「垃圾」？','Which plan deals with both air pollution and waste?']},{t:['回到課文最後一句：','Go back to the last sentence:'],quote:'A good plan must protect public health and the environment while keeping the festival’s devotion and hospitality alive.'}]},
@@ -940,7 +940,7 @@ function openCodex(){const d=document.getElementById('drawer');d.classList.remov
  const vocab=VOCAB.filter(v=>!codexQ||v[0].includes(codexQ.toLowerCase())||v[3].includes(codexQ)).map(v=>`<div class="vcard"><b lang="en">${esc(v[0])}</b><i>${esc(v[1])}</i><div lang="en">${esc(v[2])}</div><div class="muted">${esc(v[3])}</div></div>`).join('');
  const body=codexTab==='vocab'?`<input id="vq" class="field" style="width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--gold);border-radius:12px" placeholder="${esc(S('搜尋單字…','Search words…'))}" value="${esc(codexQ)}"><div class="vgrid">${vocab||esc(S('找不到','No match'))}</div>`
   :codexTab==='routes'?`<table class="cmp"><tr><th></th><th>Dajia</th><th>Baishatun</th></tr><tr><td>Route</td><td>Zhenlan Temple (Dajia, Taichung) → Fengtian Temple (Xingang, Chiayi)</td><td>Gongtian Temple (Baishatun, Miaoli) → Chaotian Temple (Beigang, Yunlin)</td></tr>
-   <tr><td>Time</td><td>3rd lunar month; always 9 days, 8 nights (decided by casting moon blocks on the Lantern Festival)</td><td>3rd lunar month; no fixed duration</td></tr>
+   <tr><td>Time</td><td>3rd lunar month; always 9 days, 8 nights (decided by casting moon blocks on the Lantern Festival)</td><td>Date chosen by casting moon blocks each winter; no fixed duration</td></tr>
    <tr><td>Feature</td><td>About 300 km on foot; one of the world’s three major religious festivals</td><td>Mazu guides the route and speed; rides in a famous pink sedan chair</td></tr></table>`
   :`<div class="gram"><b>1. Negative Adverb Inversion</b><div class="formula">Never / Rarely / Seldom / Hardly + aux. (do / does / did / can…) + S + base verb</div><div lang="en"><i>Never do their passion and dedication fade.</i><br><i>Rarely can such generosity be seen during a religious event.</i></div><div class="muted" style="margin-top:6px">${esc(S('否定副詞放句首 → 助動詞移到主詞前；用 do/does/did 時，後面動詞回到原形。','Negative adverb first → helper before the subject; after do/does/did, use the base verb.'))}</div></div>
    <div class="gram"><b>2. Emphatic Pattern</b><div class="formula">It is no exaggeration to say that + S + V<br>= It is not too much to say that + S + V</div><div lang="en"><i>It is no exaggeration to say that this event might be the world’s largest birthday party.</i></div></div>`;
